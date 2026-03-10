@@ -6,6 +6,7 @@ import javax.imageio.*;
 
 /**
  * <p>
+ * Hello
  * Main class for A Non-Destructive Image Editor (ANDIE).
  * </p>
  *
