@@ -29,3 +29,6 @@ tmp/
 
 # Don't ignore gradle wrapper JAR
 !gradle-wrapper.jar
+
+#Ignore IntelliJ settings
+.idea/
