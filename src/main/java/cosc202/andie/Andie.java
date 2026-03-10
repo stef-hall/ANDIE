@@ -21,6 +21,7 @@ import javax.imageio.*;
  * </p>
  * Team C is the best
  * Hello!
+ * I C the Light !
  * @author Steven Mills
  * @version 1.0
  */
