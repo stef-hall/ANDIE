@@ -19,7 +19,7 @@ public class ColourChannelSwap implements ImageOperation, java.io.Serializable {
      * create a new ColourChannelSwap operation.
      * <p>
      * 
-     * 6 permutations: RGB, RBG, GRB, GBR, BRG, BGR
+     * 5sd permutations: RBG, GRB, GBR, BRG, BGR
      */
     ColourChannelSwap(String channel) {
         this.channel = channel;
@@ -41,11 +41,6 @@ public class ColourChannelSwap implements ImageOperation, java.io.Serializable {
         
         // set up order in which to switch
         switch (channel) {
-            case("RGB"):
-                break;
-            case("RBG"):
-                rIndex = 0; gIndex = 2; bIndex = 1;
-                break;
             case("GRB"):
                 rIndex = 1; gIndex = 0; bIndex = 2;
                 break;
