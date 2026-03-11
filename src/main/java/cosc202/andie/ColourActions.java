@@ -38,6 +38,12 @@ public class ColourActions {
     public ColourActions() {
         actions = new ArrayList<>();
         actions.add(new ConvertToGreyAction("Greyscale", null, "Convert to greyscale", KeyEvent.VK_G));
+        actions.add(new ColourChannelSwapAction("RGB", null, "Swap colour channel", KeyEvent.VK_C, "RGB"));
+        actions.add(new ColourChannelSwapAction("RBG", null, "Swap colour channel", KeyEvent.VK_C, "RBG"));
+        actions.add(new ColourChannelSwapAction("BRG", null, "Swap colour channel", KeyEvent.VK_C, "BRG"));
+        actions.add(new ColourChannelSwapAction("BGR", null, "Swap colour channel", KeyEvent.VK_C, "BGR"));
+        actions.add(new ColourChannelSwapAction("GRB", null, "Swap colour channel", KeyEvent.VK_C, "GRB"));
+        actions.add(new ColourChannelSwapAction("GBR", null, "Swap colour channel", KeyEvent.VK_C, "GBR"));
     }
 
     /**
@@ -96,6 +102,36 @@ public class ColourActions {
         @Override
         public void actionPerformed(ActionEvent e) {
             target.getImage().apply(new ConvertToGrey());
+            target.repaint();
+            target.getParent().revalidate();
+        }
+
+    }
+    
+    public class ColourChannelSwapAction extends ImageAction {
+        
+        private String channel;
+
+        /**
+         * <p>
+         * Create a new swap-colour-channel action.
+         * </p>
+         *
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         * null).
+         */
+        ColourChannelSwapAction(String name, ImageIcon icon, String desc, Integer mnemonic, String channel) {
+            super(name, icon, desc, mnemonic);
+            this.channel = channel;
+        }
+
+        
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            target.getImage().apply(new ColourChannelSwap(channel));
             target.repaint();
             target.getParent().revalidate();
         }
