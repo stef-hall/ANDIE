@@ -29,6 +29,7 @@ public class ColourActions {
      * A list of actions for the Colour menu.
      */
     protected ArrayList<Action> actions;
+    protected ArrayList<Action> channelSwapActions;
 
     /**
      * <p>
@@ -36,14 +37,18 @@ public class ColourActions {
      * </p>
      */
     public ColourActions() {
+        
+        // Primary list of actions
         actions = new ArrayList<>();
         actions.add(new ConvertToGreyAction("Greyscale", null, "Convert to greyscale", KeyEvent.VK_G));
-        actions.add(new ColourChannelSwapAction("RGB", null, "Swap colour channel", KeyEvent.VK_C, "RGB"));
-        actions.add(new ColourChannelSwapAction("RBG", null, "Swap colour channel", KeyEvent.VK_C, "RBG"));
-        actions.add(new ColourChannelSwapAction("BRG", null, "Swap colour channel", KeyEvent.VK_C, "BRG"));
-        actions.add(new ColourChannelSwapAction("BGR", null, "Swap colour channel", KeyEvent.VK_C, "BGR"));
-        actions.add(new ColourChannelSwapAction("GRB", null, "Swap colour channel", KeyEvent.VK_C, "GRB"));
-        actions.add(new ColourChannelSwapAction("GBR", null, "Swap colour channel", KeyEvent.VK_C, "GBR"));
+
+        // List of actions in the channel swap category
+        channelSwapActions = new ArrayList<>();
+        channelSwapActions.add(new ColourChannelSwapAction("RBG", null, "Swap colour channel", KeyEvent.VK_C, "RBG"));
+        channelSwapActions.add(new ColourChannelSwapAction("BRG", null, "Swap colour channel", KeyEvent.VK_C, "BRG"));
+        channelSwapActions.add(new ColourChannelSwapAction("BGR", null, "Swap colour channel", KeyEvent.VK_C, "BGR"));
+        channelSwapActions.add(new ColourChannelSwapAction("GRB", null, "Swap colour channel", KeyEvent.VK_C, "GRB"));
+        channelSwapActions.add(new ColourChannelSwapAction("GBR", null, "Swap colour channel", KeyEvent.VK_C, "GBR"));
     }
 
     /**
@@ -54,11 +59,22 @@ public class ColourActions {
      * @return The colour menu UI element.
      */
     public JMenu createMenu() {
+        
+        // create and add colour channel actions to colour channel swap submenu
+        JMenu channelSwapMenu = new JMenu("Colour Channel Swap");
+        
+        for(Action action: channelSwapActions) {
+            channelSwapMenu.add(new JMenuItem(action));
+        }
+        
+        // create and add primary actions to colour menu
         JMenu fileMenu = new JMenu("Colour");
-
+        
         for (Action action : actions) {
             fileMenu.add(new JMenuItem(action));
         }
+        
+        fileMenu.add(channelSwapMenu);
 
         return fileMenu;
     }
@@ -108,6 +124,13 @@ public class ColourActions {
 
     }
     
+    /**
+     * <p>
+     * Action to swap colour channels.
+     * </p>
+     *
+     * @see ColourChannelSwap
+     */
     public class ColourChannelSwapAction extends ImageAction {
         
         private String channel;
@@ -128,7 +151,18 @@ public class ColourActions {
             this.channel = channel;
         }
 
-        
+        /**
+         * <p>
+         * Callback for when the colour channel swap action is triggered.
+         * </p>
+         *
+         * <p>
+         * This method is called whenever the ColourChannelSwap is triggered.
+         * It swaps the colour channels of the image (RGB).
+         * </p>
+         *
+         * @param e The event triggering this callback.
+         */
         @Override
         public void actionPerformed(ActionEvent e) {
             target.getImage().apply(new ColourChannelSwap(channel));
