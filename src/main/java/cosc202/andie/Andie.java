@@ -8,6 +8,7 @@ import javax.imageio.*;
  * <p>
  * otago
  * Hello
+ * Wednesday
  * Main class for A Non-Destructive Image Editor (ANDIE).
  * </p>
  *
