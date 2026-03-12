@@ -38,10 +38,7 @@ public class EditActions {
     public EditActions() {
         actions = new ArrayList<>();
         actions.add(new UndoAction("Undo", null, "Undo", KeyEvent.VK_Z));
-        actions.add(new RedoAction("Redo", null, "Redo", KeyEvent.VK_Y));
-        actions.add(new FlipHorizontallyAction("Flip Horizontally", null, "Flip Horizontally", KeyEvent.VK_U));
-        actions.add(new FlipVerticallyAction("Flip Vertically", null, "Flip Vertically", KeyEvent.VK_R));
-        
+        actions.add(new RedoAction("Redo", null, "Redo", KeyEvent.VK_Y)); 
     }
 
     /**
@@ -148,33 +145,4 @@ public class EditActions {
             target.getParent().revalidate();
         }
     }
-    
-    public class FlipHorizontallyAction extends ImageAction {
-        
-        FlipHorizontallyAction(String name, ImageIcon icon, String desc, Integer mnemonic){
-            super(name, icon, desc, mnemonic);
-        }
-        
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            target.getImage().apply(new FlipImageHorizontally());
-            target.repaint();
-            target.getParent().revalidate();
-        }
-    }
-    
-    public class FlipVerticallyAction extends ImageAction {
-        
-        FlipVerticallyAction(String name, ImageIcon icon, String desc, Integer mnemonic){
-            super(name, icon, desc, mnemonic);
-        }
-        
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            target.getImage().apply(new FlipImageVertically());
-            target.repaint();
-            target.getParent().revalidate();
-        }
-    }
-
 }
