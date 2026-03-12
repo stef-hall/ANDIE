@@ -41,14 +41,15 @@ public class ColourActions {
         // Primary list of actions
         actions = new ArrayList<>();
         actions.add(new ConvertToGreyAction("Greyscale", null, "Convert to greyscale", KeyEvent.VK_G));
+        actions.add(new ImageInversionAction("Invert Colour", null, "Invert Images RGB", KeyEvent.VK_I));
 
         // List of actions in the channel swap category
         channelSwapActions = new ArrayList<>();
-        channelSwapActions.add(new ColourChannelSwapAction("RBG", null, "Swap colour channel", KeyEvent.VK_C, "RBG"));
-        channelSwapActions.add(new ColourChannelSwapAction("BRG", null, "Swap colour channel", KeyEvent.VK_C, "BRG"));
-        channelSwapActions.add(new ColourChannelSwapAction("BGR", null, "Swap colour channel", KeyEvent.VK_C, "BGR"));
-        channelSwapActions.add(new ColourChannelSwapAction("GRB", null, "Swap colour channel", KeyEvent.VK_C, "GRB"));
-        channelSwapActions.add(new ColourChannelSwapAction("GBR", null, "Swap colour channel", KeyEvent.VK_C, "GBR"));
+        channelSwapActions.add(new ColourChannelSwapAction("RBG", null, "Swap colour channel (RBG)", KeyEvent.VK_C, "RBG"));
+        channelSwapActions.add(new ColourChannelSwapAction("BRG", null, "Swap colour channel (BRG)", KeyEvent.VK_C, "BRG"));
+        channelSwapActions.add(new ColourChannelSwapAction("BGR", null, "Swap colour channel (BGR)", KeyEvent.VK_C, "BGR"));
+        channelSwapActions.add(new ColourChannelSwapAction("GRB", null, "Swap colour channel (GRB)", KeyEvent.VK_C, "GRB"));
+        channelSwapActions.add(new ColourChannelSwapAction("GBR", null, "Swap colour channel (GBR)", KeyEvent.VK_C, "GBR"));
     }
 
     /**
@@ -166,6 +167,51 @@ public class ColourActions {
         @Override
         public void actionPerformed(ActionEvent e) {
             target.getImage().apply(new ColourChannelSwap(channel));
+            target.repaint();
+            target.getParent().revalidate();
+        }
+
+    }
+    
+    /**
+     * <p>
+     * Action to invert images colour.
+     * </p>
+     *
+     * @see ImageInversion
+     */
+    public class ImageInversionAction extends ImageAction {
+
+        /**
+         * <p>
+         * Create a new image-inversion action.
+         * </p>
+         *
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         * null).
+         */
+        ImageInversionAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        /**
+         * <p>
+         * Callback for when the image-inversion action is triggered.
+         * </p>
+         *
+         * <p>
+         * This method is called whenever the ImageIversion is triggered.
+         * It inverts the colour of the image (RGB).
+         * </p>
+         *
+         * @param e The event triggering this callback.
+         */
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            target.getImage().apply(new ImageInversion());
             target.repaint();
             target.getParent().revalidate();
         }
