@@ -38,6 +38,7 @@ public class ColourActions {
     public ColourActions() {
         actions = new ArrayList<>();
         actions.add(new ConvertToGreyAction("Greyscale", null, "Convert to greyscale", KeyEvent.VK_G));
+        actions.add(new ImageThresholdingAction("Image Thresholding", null, "Convert to threshold image", KeyEvent.VK_G));
     }
 
     /**
@@ -100,6 +101,35 @@ public class ColourActions {
             target.getParent().revalidate();
         }
 
+    }
+    
+    public class ImageThresholdingAction extends ImageAction{
+        
+        ImageThresholdingAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+            super(name, icon, desc, mnemonic);
+        }
+        
+        @Override
+        public void actionPerformed(ActionEvent e){
+            
+            int threshold = 1;
+            
+            // Pop-up dialog box to ask for the threshold value.
+            SpinnerNumberModel thresholdModel = new SpinnerNumberModel(1, 0, 255, 1);
+            JSpinner thresholdSpinner = new JSpinner(thresholdModel);
+            int option = JOptionPane.showOptionDialog(null, thresholdSpinner, "Enter threshold value between 0 and 255", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+            // Check the return value from the dialog box.
+            if (option == JOptionPane.CANCEL_OPTION) {
+                return;
+            } else if (option == JOptionPane.OK_OPTION) {
+                threshold = thresholdModel.getNumber().intValue();
+            }
+            
+            target.getImage().apply(new ImageThresholding(threshold));
+            target.repaint();
+            target.getParent().revalidate();
+        }
     }
 
 }
