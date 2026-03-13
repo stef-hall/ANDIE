@@ -42,7 +42,6 @@ public class ColourActions {
         actions = new ArrayList<>();
         actions.add(new ConvertToGreyAction("Greyscale", null, "Convert to greyscale", KeyEvent.VK_G));
         actions.add(new ImageInversionAction("Invert Colour", null, "Invert Images RGB", KeyEvent.VK_I));
-        actions.add(new ImageResizeAction("resize", null, "resize", KeyEvent.VK_R, 0.3));
 
         // List of actions in the channel swap category
         channelSwapActions = new ArrayList<>();
@@ -217,46 +216,4 @@ public class ColourActions {
             target.getParent().revalidate();
         }
     }
-    
-    public class ImageResizeAction extends ImageAction {
-        
-        private double scale;
-
-        /**
-         * <p>
-         * Create a new image-inversion action.
-         * </p>
-         *
-         * @param name The name of the action (ignored if null).
-         * @param icon An icon to use to represent the action (ignored if null).
-         * @param desc A brief description of the action (ignored if null).
-         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
-         * null).
-         */
-        ImageResizeAction(String name, ImageIcon icon, String desc, Integer mnemonic, double scale) {
-            super(name, icon, desc, mnemonic);
-            this.scale = scale;
-        }
-
-        /**
-         * <p>
-         * Callback for when the image-inversion action is triggered.
-         * </p>
-         *
-         * <p>
-         * This method is called whenever the ImageIversion is triggered.
-         * It inverts the colour of the image (RGB).
-         * </p>
-         *
-         * @param e The event triggering this callback.
-         */
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            target.getImage().apply(new ImageResize(0.5));
-            target.repaint();
-            target.getParent().revalidate();
-        }
-
-    }
-
 }
