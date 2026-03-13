@@ -102,13 +102,42 @@ public class ColourActions {
         }
 
     }
-    
+    /**
+     * <p>
+     * Action to apply thresholding technique to an image
+     * </p>
+     *
+     * @see ImageThresholding
+     */
     public class ImageThresholdingAction extends ImageAction{
         
+        /**
+         * <p>
+         * Create a new image-thresholding action.
+         * </p>
+         *
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         * null).
+         */
         ImageThresholdingAction(String name, ImageIcon icon, String desc, Integer mnemonic){
             super(name, icon, desc, mnemonic);
         }
         
+        /**
+         * <p>
+         * Callback for when the image-thresholding action is triggered.
+         * </p>
+         *
+         * <p>
+         * This method is called whenever the ImageThresholdingAction is triggered.
+         * It applies a thresholding technique to an image.
+         * </p>
+         *
+         * @param e The event triggering this callback.
+         */
         @Override
         public void actionPerformed(ActionEvent e){
             
