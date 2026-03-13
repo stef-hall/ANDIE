@@ -13,14 +13,14 @@ import java.awt.image.*;
  */
 public class ImageResize implements ImageOperation, java.io.Serializable {
     
-    private int scale;
+    private double scale;
     
     /**
      * <p>
      * create a new ImageResize operation.
      * <p>
      */
-    ImageResize(int scale) {
+    ImageResize(double scale) {
         this.scale = scale;
     }
     
@@ -35,18 +35,22 @@ public class ImageResize implements ImageOperation, java.io.Serializable {
     public BufferedImage apply(BufferedImage input) {
         
         // get new x and y by scaling original
-        int newWidth = input.getWidth() * scale;
-        int newHeight = input.getHeight() * scale;
+        double newWidth = input.getWidth() * scale;
+        double newHeight = input.getHeight() * scale;
         
         // create new image
-        BufferedImage output = new BufferedImage(newWidth, newHeight, input.getType());
+        BufferedImage output = new BufferedImage((int)newWidth, (int)newHeight, input.getType());
         
         // create instance of Graphics2d
         Graphics2D g2d = output.createGraphics();
         
-        g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        // draw image
+        g2d.drawImage(input, 0, 0, (int)newWidth, (int)newHeight, null);
+        
+        // free memory
+        g2d.dispose();
                 
-        return input;
+        return output;
     }
 }
 
