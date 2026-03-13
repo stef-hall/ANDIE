@@ -38,7 +38,7 @@ public class EditActions {
     public EditActions() {
         actions = new ArrayList<>();
         actions.add(new UndoAction("Undo", null, "Undo", KeyEvent.VK_Z));
-        actions.add(new RedoAction("Redo", null, "Redo", KeyEvent.VK_Y)); 
+        actions.add(new RedoAction("Redo", null, "Redo", KeyEvent.VK_Y));
     }
 
     /**
@@ -145,4 +145,5 @@ public class EditActions {
             target.getParent().revalidate();
         }
     }
+
 }

@@ -8,6 +8,7 @@ import javax.imageio.*;
  * <p>
  * otago
  * Hello
+ * Wednesday
  * Main class for A Non-Destructive Image Editor (ANDIE).
  * </p>
  *
@@ -89,10 +90,6 @@ public class Andie {
         // Actions that affect the representation of colour in the image
         ColourActions colourActions = new ColourActions();
         menuBar.add(colourActions.createMenu());
-        
-        // Actions that affect the rotation of position of the image
-        TransformActions transformActions = new TransformActions();
-        menuBar.add(transformActions.createMenu());
 
         frame.setJMenuBar(menuBar);
         frame.pack();
