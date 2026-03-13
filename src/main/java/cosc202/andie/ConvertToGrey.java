@@ -55,7 +55,7 @@ public class ConvertToGrey implements ImageOperation, java.io.Serializable {
                 int argb = input.getRGB(x, y);
                 /* >> sets shifted-in bits to match the sign (high order) bit
                 * >>> sets shifted-in bits to zero always
-                 */
+                */
                 int a = (argb & 0xFF000000) >>> 24;
                 int r = (argb & 0x00FF0000) >> 16;
                 int g = (argb & 0x0000FF00) >> 8;
