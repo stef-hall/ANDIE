@@ -1,5 +1,6 @@
 package cosc202.andie;
 
+import java.awt.image.Kernel;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -39,6 +40,7 @@ public class FilterActions {
         actions = new ArrayList<>();
         actions.add(new MeanFilterAction("Mean filter", null, "Apply a mean filter", KeyEvent.VK_M));
         actions.add(new SharpenFilterAction("Sharpen filter", null, "Apply a sharpen filter", KeyEvent.VK_S));
+        actions.add(new GaussianBlurFilterAction("Gaussian filter", null, "Apply a gaussian filter", KeyEvent.VK_G));
     }
 
     /**
@@ -160,6 +162,56 @@ public class FilterActions {
         public void actionPerformed(ActionEvent e) {
             // Create and apply the filter
             target.getImage().apply(new SharpenFilter());
+            target.repaint();
+            target.getParent().revalidate();
+        }
+    }
+    public class GaussianBlurFilterAction extends ImageAction {
+
+        /**
+         * <p>
+         * Create a new Gaussian-Blur-filter action.
+         * </p>
+         *
+         * @param name     The name of the action (ignored if null).
+         * @param icon     An icon to use to represent the action (ignored if null).
+         * @param desc     A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         *                 null).
+         */
+        public GaussianBlurFilterAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+            super(name, icon, desc, mnemonic);
+        }
+
+        /**
+         * <p>
+         * Callback for when the convert-to-grey action is triggered.
+         * </p>
+         *
+         * <p>
+         * This method is called whenever the GaussianBlurFilterAction is triggered. It prompts
+         * the user for a raidus then applies an appropriatly sized {@link GaussianBlurFilter}.
+         * </p>
+         *
+         * @param e The event triggering this callback.
+         */
+        @Override
+        public void actionPerformed(ActionEvent e){
+            int radius = 1; // Default
+
+            // Pop-up dialog box to ask for the radius value.
+            SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
+            JSpinner radiusSpinner = new JSpinner(radiusModel);
+            int option = JOptionPane.showOptionDialog(null, radiusSpinner, "Enter filter radius", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+            // Check the return value from the dialog box.
+            if (option == JOptionPane.CANCEL_OPTION) {
+                return;
+            } else if (option == JOptionPane.OK_OPTION) {
+                radius = radiusModel.getNumber().intValue();
+            }
+
+            target.getImage().apply(new GaussianBlurFilter(radius));
             target.repaint();
             target.getParent().revalidate();
         }
