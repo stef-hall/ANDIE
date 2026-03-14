@@ -26,6 +26,20 @@ public class ImageResize implements ImageOperation, java.io.Serializable {
     
     /**
      * <p>
+     * create a new ImageResize operation with the default scale.
+     * </p
+     * >
+     * <p>
+     * By default, the image resize operation has a scale of 1 which does nothing.
+     * </p>
+     **/
+    @SuppressWarnings("unused")
+    ImageResize(){
+        this.scale = 1;
+    }
+    
+    /**
+     * <p>
      * Apply a resizing to an image
      * <p>
      * @param input the image to be resized
