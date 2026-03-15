@@ -12,6 +12,9 @@ import javax.swing.Action;
 import javax.swing.ImageIcon;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+import javax.swing.JSpinner;
+import javax.swing.SpinnerNumberModel;
 
 /**
  *
@@ -25,7 +28,7 @@ public class TransformActions {
         actions = new ArrayList<>();
         actions.add(new FlipHorizontallyAction("Flip Horizontally", null, "Flip Horizontally", KeyEvent.VK_U));
         actions.add(new FlipVerticallyAction("Flip Vertically", null, "Flip Vertically", KeyEvent.VK_R));
-        actions.add(new ImageResizeAction("Resize Image", null, "Resize Image", KeyEvent.VK_R, 0));
+        actions.add(new ImageResizeAction("Resize Image", null, "Resize Image", KeyEvent.VK_R));
     }
     
     public JMenu createMenu() {
@@ -73,8 +76,6 @@ public class TransformActions {
      */
     public class ImageResizeAction extends ImageAction {
         
-        private double scale;
-        
         /**
          * <p>
          * Create a new image-resize action.
@@ -86,7 +87,7 @@ public class TransformActions {
          * @param mnemonic A mnemonic key to use as a shortcut (ignored if
          * null).
          */
-        ImageResizeAction(String name, ImageIcon icon, String desc, Integer mnemonic, double scale) {
+        ImageResizeAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
         }
 
@@ -104,6 +105,21 @@ public class TransformActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+            
+            double scale = 1; // Default
+
+            // Pop-up dialog box to ask for the scale value.
+            SpinnerNumberModel scaleModel = new SpinnerNumberModel(1, 0.05, 10, 0.05);
+            JSpinner scaleSpinner = new JSpinner(scaleModel);
+            int option = JOptionPane.showOptionDialog(null, scaleSpinner, "Scale resize", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+            // Check the return value from the dialog box.
+            if (option == JOptionPane.CANCEL_OPTION) {
+                return;
+            } else if (option == JOptionPane.OK_OPTION) {
+                scale = scaleModel.getNumber().doubleValue();
+            }
+            
             target.getImage().apply(new ImageResize(scale));
             target.repaint();
             target.getParent().revalidate();
