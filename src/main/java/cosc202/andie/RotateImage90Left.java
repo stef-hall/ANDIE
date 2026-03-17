@@ -61,11 +61,11 @@ public class RotateImage90Left implements ImageOperation, java.io.Serializable {
         
         BufferedImage rotatedImage = new BufferedImage(height, width, input.getType());
         
-        AffineTransform transform = AffineTransform.getQuadrantRotateInstance(
-            -1, 
-            width / 2.0, 
-            height / 2.0
-        );
+        AffineTransform transform = new AffineTransform();
+        
+        transform.translate(height / 2.0, width / 2.0);
+        transform.rotate(Math.toRadians(-90)); // or use -Math.PI/2 for -90 degrees
+        transform.translate(-width / 2.0, -height / 2.0);
         
         AffineTransformOp op = new AffineTransformOp(transform, AffineTransformOp.TYPE_BILINEAR);
         return op.filter(input, rotatedImage);
