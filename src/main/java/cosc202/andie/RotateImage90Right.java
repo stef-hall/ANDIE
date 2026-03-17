@@ -62,8 +62,8 @@ public class RotateImage90Right implements ImageOperation, java.io.Serializable 
         
         AffineTransform transform = AffineTransform.getQuadrantRotateInstance(
             1, 
-            width / 2.0, 
-            height / 2.0
+            width / 2, 
+            height / 2
         );
         
         AffineTransformOp op = new AffineTransformOp(transform, AffineTransformOp.TYPE_BILINEAR);
