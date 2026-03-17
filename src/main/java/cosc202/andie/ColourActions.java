@@ -215,7 +215,5 @@ public class ColourActions {
             target.repaint();
             target.getParent().revalidate();
         }
-
     }
-
 }

@@ -41,6 +41,7 @@ public class FilterActions {
         actions.add(new MeanFilterAction("Mean filter", null, "Apply a mean filter", KeyEvent.VK_M));
         actions.add(new SharpenFilterAction("Sharpen filter", null, "Apply a sharpen filter", KeyEvent.VK_S));
         actions.add(new GaussianBlurFilterAction("Gaussian filter", null, "Apply a gaussian filter", KeyEvent.VK_G));
+        actions.add(new MedianFilterAction("Median filter", null, "Apply a median filter", KeyEvent.VK_M));
     }
 
     /**
@@ -212,6 +213,32 @@ public class FilterActions {
             }
 
             target.getImage().apply(new GaussianBlurFilter(radius));
+            target.repaint();
+            target.getParent().revalidate();
+        }
+    }
+    public class MedianFilterAction extends ImageAction {
+        public MedianFilterAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+            super(name, icon, desc, mnemonic);
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e){
+            int radius = 1; // Default
+
+            // Pop-up dialog box to ask for the radius value.
+            SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
+            JSpinner radiusSpinner = new JSpinner(radiusModel);
+            int option = JOptionPane.showOptionDialog(null, radiusSpinner, "Enter filter radius", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+            // Check the return value from the dialog box.
+            if (option == JOptionPane.CANCEL_OPTION) {
+                return;
+            } else if (option == JOptionPane.OK_OPTION) {
+                radius = radiusModel.getNumber().intValue();
+            }
+
+            target.getImage().apply(new MedianFilter(radius));
             target.repaint();
             target.getParent().revalidate();
         }
