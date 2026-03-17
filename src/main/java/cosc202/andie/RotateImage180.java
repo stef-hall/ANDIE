@@ -61,7 +61,7 @@ public class RotateImage180 implements ImageOperation, java.io.Serializable {
         AffineTransform transform = new AffineTransform();
         
         transform.translate(width / 2.0, height / 2.0);
-        transform.rotate(Math.PI); // 180 degrees in radians
+        transform.rotate(Math.PI);
         transform.translate(-width / 2.0, -height / 2.0);
         
         AffineTransformOp op = new AffineTransformOp(transform, AffineTransformOp.TYPE_BILINEAR);

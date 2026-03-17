@@ -64,7 +64,7 @@ public class RotateImage90Left implements ImageOperation, java.io.Serializable {
         AffineTransform transform = new AffineTransform();
         
         transform.translate(height / 2.0, width / 2.0);
-        transform.rotate(Math.toRadians(-90)); // or use -Math.PI/2 for -90 degrees
+        transform.rotate(Math.toRadians(-90));
         transform.translate(-width / 2.0, -height / 2.0);
         
         AffineTransformOp op = new AffineTransformOp(transform, AffineTransformOp.TYPE_BILINEAR);
