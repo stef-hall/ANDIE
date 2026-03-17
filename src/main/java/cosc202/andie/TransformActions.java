@@ -26,6 +26,9 @@ public class TransformActions {
     
     public TransformActions(){
         actions = new ArrayList<>();
+        actions.add(new Rotate90LeftAction("Rotate 90° Left", null, "Rotate 90° Left", KeyEvent.VK_U));
+        actions.add(new Rotate90RightAction("Rotate 90° Right", null, "Rotate 90° Right", KeyEvent.VK_U));
+        actions.add(new Rotate180Action("Rotate 180°", null, "Rotate 180° Right", KeyEvent.VK_U));
         actions.add(new FlipHorizontallyAction("Flip Horizontally", null, "Flip Horizontally", KeyEvent.VK_U));
         actions.add(new FlipVerticallyAction("Flip Vertically", null, "Flip Vertically", KeyEvent.VK_R));
         actions.add(new ImageResizeAction("Resize Image", null, "Resize Image", KeyEvent.VK_R));
@@ -126,5 +129,43 @@ public class TransformActions {
         }
     }
     
+    public class Rotate90LeftAction extends ImageAction{
+        Rotate90LeftAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+            super(name, icon, desc, mnemonic);
+        }
+        
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            target.getImage().apply(new RotateImage90Left());
+            target.repaint();
+            target.getParent().revalidate();
+        }
+    }
+    
+    public class Rotate90RightAction extends ImageAction{
+        Rotate90RightAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+            super(name, icon, desc, mnemonic);
+        }
+        
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            target.getImage().apply(new RotateImage90Right());
+            target.repaint();
+            target.getParent().revalidate();
+        }
+    }
+    
+    public class Rotate180Action extends ImageAction{
+        Rotate180Action(String name, ImageIcon icon, String desc, Integer mnemonic){
+            super(name, icon, desc, mnemonic);
+        }
+        
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            target.getImage().apply(new RotateImage180());
+            target.repaint();
+            target.getParent().revalidate();
+        }
+    }
     
 }
