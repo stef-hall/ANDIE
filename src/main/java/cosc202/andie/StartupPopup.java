@@ -8,7 +8,7 @@ import com.formdev.flatlaf.FlatDarkLaf;
 public class StartupPopup {
 
     public static void chooseOptionsOnStartup() {
-        
+           
         String[] languageOptions = {"English", "Māori"};
 
         String languageChoice = (String) JOptionPane.showInputDialog(
