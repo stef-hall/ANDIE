@@ -1,5 +1,6 @@
 package cosc202.andie;
 
+import cosc202.andie.util.LanguageUtil;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -24,6 +25,8 @@ import javax.swing.*;
  * @version 1.0
  */
 public class EditActions {
+    
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
     /**
      * A list of actions for the Edit menu.
@@ -37,8 +40,8 @@ public class EditActions {
      */
     public EditActions() {
         actions = new ArrayList<>();
-        actions.add(new UndoAction("Undo", null, "Undo", KeyEvent.VK_Z));
-        actions.add(new RedoAction("Redo", null, "Redo", KeyEvent.VK_Y)); 
+        actions.add(new UndoAction(bundle.getString("edit.undo"), null, bundle.getString("edit.undo"), KeyEvent.VK_Z));
+        actions.add(new RedoAction(bundle.getString("edit.redo"), null, bundle.getString("edit.redo"), KeyEvent.VK_Y)); 
     }
 
     /**
@@ -49,7 +52,7 @@ public class EditActions {
      * @return The edit menu UI element.
      */
     public JMenu createMenu() {
-        JMenu editMenu = new JMenu("Edit");
+        JMenu editMenu = new JMenu(bundle.getString("menu.edit"));
 
         for (Action action : actions) {
             editMenu.add(new JMenuItem(action));
