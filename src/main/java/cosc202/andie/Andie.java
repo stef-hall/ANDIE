@@ -115,7 +115,7 @@ public class Andie {
      */
     public static void main(String[] args) throws Exception {
         
-        StartupPopup.chooseLanguageOnStartup();
+        StartupPopup.chooseOptionsOnStartup();
         
         javax.swing.SwingUtilities.invokeLater(() -> {
             try {

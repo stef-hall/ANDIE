@@ -5,7 +5,8 @@ import javax.swing.JOptionPane;
 
 public class StartupPopup {
 
-    public static void chooseLanguageOnStartup() {
+    public static void chooseOptionsOnStartup() {
+        
         String[] languageOptions = {"English", "Māori"};
 
         String languageChoice = (String) JOptionPane.showInputDialog(
@@ -17,6 +18,7 @@ public class StartupPopup {
                 languageOptions,
                 languageOptions[0]
         );
+        
         
         String[] themeOptions = {"Light", "Dark"};
                 
@@ -30,12 +32,20 @@ public class StartupPopup {
                 themeOptions[0]
         );
         
-        if (languageChoice == null) {
+        if(languageChoice == null) {
             LanguageUtil.setLanguage("NZ", "en");
-        } else if (languageChoice.equals("English")) {
+        } else if(languageChoice.equals("English")) {
             LanguageUtil.setLanguage("NZ", "eg");
-        } else if (languageChoice.equals("Māori")) {
+        } else if(languageChoice.equals("Māori")) {
             LanguageUtil.setLanguage("NZ", "mi");
+        }
+        
+        if(themeChoice == null) {
+            
+        } else if(themeChoice.equals("Light")) {
+            
+        } else if(themeChoice.equals("Dark")) {
+            
         }
     }
 }
