@@ -114,6 +114,9 @@ public class Andie {
      * @see #createAndShowGUI()
      */
     public static void main(String[] args) throws Exception {
+        
+        StartupPopup.chooseLanguageOnStartup();
+        
         javax.swing.SwingUtilities.invokeLater(() -> {
             try {
                 createAndShowGUI();

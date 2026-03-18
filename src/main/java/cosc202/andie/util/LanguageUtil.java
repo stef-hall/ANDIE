@@ -64,7 +64,7 @@ public class LanguageUtil {
 		// create locale from region/language
 		Locale locale = new Locale.Builder()
 			 .setRegion(region)
-			 .setLanguage("mi")
+			 .setLanguage(language)
 			 .build();
 
 		// load bundle for locale
