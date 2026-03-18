@@ -53,7 +53,7 @@ public class ImageResize implements ImageOperation, java.io.Serializable {
         double newHeight = input.getHeight() * scale;
         
         // create new image
-        BufferedImage output = new BufferedImage((int)newWidth, (int)newHeight, input.getType());
+        BufferedImage output = new BufferedImage((int)newWidth, (int)newHeight, BufferedImage.TYPE_INT_ARGB);
         
         // create instance of Graphics2d
         Graphics2D g2d = output.createGraphics();
