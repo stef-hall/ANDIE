@@ -1,7 +1,7 @@
 package cosc202.andie;
 
 import cosc202.andie.util.LanguageUtil;
-
+import javax.swing.JOptionPane;
 
 public class StartupPopup {
 
