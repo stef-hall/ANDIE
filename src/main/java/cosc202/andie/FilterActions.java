@@ -1,5 +1,6 @@
 package cosc202.andie;
 
+import cosc202.andie.util.LanguageUtil;
 import java.awt.image.Kernel;
 import java.util.*;
 import java.awt.event.*;
@@ -25,6 +26,8 @@ import javax.swing.*;
  * @version 1.0
  */
 public class FilterActions {
+    
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
     /**
      * A list of actions for the Filter menu.
@@ -38,10 +41,10 @@ public class FilterActions {
      */
     public FilterActions() {
         actions = new ArrayList<>();
-        actions.add(new MeanFilterAction("Mean filter", null, "Apply a mean filter", KeyEvent.VK_M));
-        actions.add(new SharpenFilterAction("Sharpen filter", null, "Apply a sharpen filter", KeyEvent.VK_S));
-        actions.add(new GaussianBlurFilterAction("Gaussian filter", null, "Apply a gaussian filter", KeyEvent.VK_G));
-        actions.add(new MedianFilterAction("Median filter", null, "Apply a median filter", KeyEvent.VK_M));
+        actions.add(new MeanFilterAction(bundle.getString("filter.mean"), null, bundle.getString("filter.mean.desc"), KeyEvent.VK_M));
+        actions.add(new SharpenFilterAction(bundle.getString("filter.sharpen"), null, bundle.getString("filter.sharpen.desc"), KeyEvent.VK_S));
+        actions.add(new GaussianBlurFilterAction(bundle.getString("filter.gaussian"), null, bundle.getString("filter.gaussian.desc"), KeyEvent.VK_G));
+        actions.add(new MedianFilterAction(bundle.getString("filter.median"), null, bundle.getString("filter.median.desc"), KeyEvent.VK_M));
     }
 
     /**
@@ -52,7 +55,7 @@ public class FilterActions {
      * @return The filter menu UI element.
      */
     public JMenu createMenu() {
-        JMenu fileMenu = new JMenu("Filter");
+        JMenu fileMenu = new JMenu(bundle.getString("menu.filter"));
 
         for (Action action : actions) {
             fileMenu.add(new JMenuItem(action));
@@ -107,7 +110,7 @@ public class FilterActions {
             // Pop-up dialog box to ask for the radius value.
             SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
             JSpinner radiusSpinner = new JSpinner(radiusModel);
-            int option = JOptionPane.showOptionDialog(null, radiusSpinner, "Enter filter radius", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            int option = JOptionPane.showOptionDialog(null, radiusSpinner, bundle.getString("filter.radius"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
             // Check the return value from the dialog box.
             if (option == JOptionPane.CANCEL_OPTION) {
@@ -203,7 +206,7 @@ public class FilterActions {
             // Pop-up dialog box to ask for the radius value.
             SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
             JSpinner radiusSpinner = new JSpinner(radiusModel);
-            int option = JOptionPane.showOptionDialog(null, radiusSpinner, "Enter filter radius", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            int option = JOptionPane.showOptionDialog(null, radiusSpinner, bundle.getString("filter.radius"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
             // Check the return value from the dialog box.
             if (option == JOptionPane.CANCEL_OPTION) {
@@ -229,7 +232,7 @@ public class FilterActions {
             // Pop-up dialog box to ask for the radius value.
             SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
             JSpinner radiusSpinner = new JSpinner(radiusModel);
-            int option = JOptionPane.showOptionDialog(null, radiusSpinner, "Enter filter radius", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            int option = JOptionPane.showOptionDialog(null, radiusSpinner, bundle.getString("filter.radius"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
             // Check the return value from the dialog box.
             if (option == JOptionPane.CANCEL_OPTION) {
