@@ -2,6 +2,8 @@ package cosc202.andie;
 
 import java.util.*;
 import java.awt.event.*;
+import java.awt.image.BufferedImage;
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
@@ -298,13 +300,16 @@ public class FileActions {
         @Override
            public void actionPerformed(ActionEvent e) {
                //System.exit(0);
+               String format;
                String typeselected = getValue(NAME).toString();
         
                FileNameExtensionFilter filter;
                if (typeselected.equals(".PNG")) {
                   filter = new FileNameExtensionFilter("PNG Image", "png");
+                  format = ".png";
                 } else {
                   filter = new FileNameExtensionFilter("JPEG Image", "jpg", "jpeg");
+                  format = ".jpg";
                }
                
                JFileChooser fileChooser = new JFileChooser();
@@ -312,8 +317,8 @@ public class FileActions {
                int result = fileChooser.showSaveDialog(target);
                if (result == JFileChooser.APPROVE_OPTION) {
                  try {
-                     
-                     String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
+                     String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath() + format; 
+                     System.out.println(imageFilepath);
                      target.getImage().saveAs(imageFilepath);
                  }catch (Exception ex) {
                      //pass
