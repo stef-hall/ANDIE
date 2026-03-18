@@ -2,6 +2,8 @@ package cosc202.andie;
 
 import cosc202.andie.util.LanguageUtil;
 import javax.swing.JOptionPane;
+import com.formdev.flatlaf.FlatLightLaf;
+import com.formdev.flatlaf.FlatDarkLaf;
 
 public class StartupPopup {
 
@@ -35,17 +37,17 @@ public class StartupPopup {
         if(languageChoice == null) {
             LanguageUtil.setLanguage("NZ", "en");
         } else if(languageChoice.equals("English")) {
-            LanguageUtil.setLanguage("NZ", "eg");
+            LanguageUtil.setLanguage("NZ", "en");
         } else if(languageChoice.equals("Māori")) {
             LanguageUtil.setLanguage("NZ", "mi");
         }
         
         if(themeChoice == null) {
-            
+            FlatLightLaf.setup();
         } else if(themeChoice.equals("Light")) {
-            
+            FlatLightLaf.setup();
         } else if(themeChoice.equals("Dark")) {
-            
+            FlatDarkLaf.setup();
         }
     }
 }
