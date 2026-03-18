@@ -6,23 +6,35 @@ import javax.swing.JOptionPane;
 public class StartupPopup {
 
     public static void chooseLanguageOnStartup() {
-        String[] options = {"English", "Māori"};
+        String[] languageOptions = {"English", "Māori"};
 
-        String choice = (String) JOptionPane.showInputDialog(
+        String languageChoice = (String) JOptionPane.showInputDialog(
                 null,
                 "Choose your language:",
                 "ANDIE Launcher",
                 JOptionPane.QUESTION_MESSAGE,
                 null,
-                options,
-                options[0]
+                languageOptions,
+                languageOptions[0]
         );
         
-        if (choice == null) {
+        String[] themeOptions = {"Light", "Dark"};
+                
+        String themeChoice = (String) JOptionPane.showInputDialog(
+                null,
+                "Choose your theme:",
+                "ANDIE Launcher",
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                themeOptions,
+                themeOptions[0]
+        );
+        
+        if (languageChoice == null) {
             LanguageUtil.setLanguage("NZ", "en");
-        } else if (choice.equals("English")) {
+        } else if (languageChoice.equals("English")) {
             LanguageUtil.setLanguage("NZ", "eg");
-        } else if (choice.equals("Māori")) {
+        } else if (languageChoice.equals("Māori")) {
             LanguageUtil.setLanguage("NZ", "mi");
         }
     }
