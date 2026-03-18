@@ -43,14 +43,11 @@ public class ColourActions {
         
         // Primary list of actions
         actions = new ArrayList<>();
-<<<<<<< HEAD
+
         actions.add(new ConvertToGreyAction(bundle.getString("colour.greyscale"), null, bundle.getString("colour.greyscale.desc"), KeyEvent.VK_G));
         actions.add(new ImageInversionAction(bundle.getString("colour.invert"), null, bundle.getString("colour.invert.desc"), KeyEvent.VK_I));
-=======
-        actions.add(new ConvertToGreyAction("Greyscale", null, "Convert to greyscale", KeyEvent.VK_G));
-        actions.add(new ImageInversionAction("Invert Colour", null, "Invert Images RGB", KeyEvent.VK_I));
-        actions.add(new ImageThresholdingAction("Image Thresholding", null, "Apply threshold to image", KeyEvent.VK_I));
->>>>>>> 025662bf28924ed2102ba9dc2429609b7bd483fb
+        actions.add(new ImageThresholdingAction(bundle.getString("colour.threshold"), null, bundle.getString("colour.threshold.desc"), KeyEvent.VK_T));
+
 
         // List of actions in the channel swap category
         channelSwapActions = new ArrayList<>();
@@ -270,7 +267,7 @@ public class ColourActions {
             // Pop-up dialog box to ask for the threshold value.
             SpinnerNumberModel thresholdModel = new SpinnerNumberModel(1, 0, 255, 1);
             JSpinner thresholdSpinner = new JSpinner(thresholdModel);
-            int option = JOptionPane.showOptionDialog(null, thresholdSpinner, "Enter threshold value between 0 and 255", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            int option = JOptionPane.showOptionDialog(null, thresholdSpinner, bundle.getString("colour.threshold.prompt"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
             // Check the return value from the dialog box.
             if (option == JOptionPane.CANCEL_OPTION) {
