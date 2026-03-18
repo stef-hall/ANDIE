@@ -3,6 +3,7 @@ package cosc202.andie;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
  * <p>
@@ -291,11 +292,33 @@ public class FileActions {
          */
         FileExport(String name, ImageIcon icon, String desc, Integer mnemonic){
             super(name, icon, desc, mnemonic);
+            
         }
         
         @Override
            public void actionPerformed(ActionEvent e) {
-               System.exit(0);
+               //System.exit(0);
+               String typeselected = getValue(NAME).toString();
+        
+               FileNameExtensionFilter filter;
+               if (typeselected.equals(".PNG")) {
+                  filter = new FileNameExtensionFilter("PNG Image", "png");
+                } else {
+                  filter = new FileNameExtensionFilter("JPEG Image", "jpg", "jpeg");
+               }
+               
+               JFileChooser fileChooser = new JFileChooser();
+               fileChooser.setFileFilter(filter);
+               int result = fileChooser.showSaveDialog(target);
+               if (result == JFileChooser.APPROVE_OPTION) {
+                 try {
+                     
+                     String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
+                     target.getImage().saveAs(imageFilepath);
+                 }catch (Exception ex) {
+                     //pass
+                 }
+               }
            }
 
     }
