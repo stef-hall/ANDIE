@@ -29,6 +29,7 @@ public class FileActions {
      * A list of actions for the File menu.
      */
     protected ArrayList<Action> actions;
+    protected ArrayList<Action> exportOptions;
 
     /**
      * <p>
@@ -40,7 +41,15 @@ public class FileActions {
         actions.add(new FileOpenAction("Open", null, "Open a file", KeyEvent.VK_O));
         actions.add(new FileSaveAction("Save", null, "Save the file", KeyEvent.VK_S));
         actions.add(new FileSaveAsAction("Save As", null, "Save a copy", KeyEvent.VK_A));
+        //actions.add(new FileExport("Export As", null, "Export file", KeyEvent.VK_E));
         actions.add(new FileExitAction("Exit", null, "Exit the program", 0));
+
+        
+        exportOptions = new ArrayList<>();
+        exportOptions.add(new FileExport(".PNG", null, ".PNG", 0));
+        exportOptions.add(new FileExport(".JPEG", null, ".JPEG", 0));
+        
+        
     }
 
     /**
@@ -51,11 +60,18 @@ public class FileActions {
      * @return The File menu UI element.
      */
     public JMenu createMenu() {
+        
+        JMenu exportAsMenu = new JMenu("Export As");
+        for(Action action: exportOptions) {
+            exportAsMenu.add(new JMenuItem(action));
+        }
+        
         JMenu fileMenu = new JMenu("File");
-
         for (Action action : actions) {
             fileMenu.add(new JMenuItem(action));
         }
+        
+        fileMenu.add(exportAsMenu);
 
         return fileMenu;
     }
@@ -215,6 +231,7 @@ public class FileActions {
         }
 
     }
+    
 
     /**
      * <p>
@@ -258,5 +275,30 @@ public class FileActions {
         }
 
     }
+    
+    
+    public class FileExport extends ImageAction {
+        /**
+         * <p>
+         * Export file as an Image.
+         * </p>
+         *
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         * null).
+         */
+        FileExport(String name, ImageIcon icon, String desc, Integer mnemonic){
+            super(name, icon, desc, mnemonic);
+        }
+        
+        @Override
+           public void actionPerformed(ActionEvent e) {
+               System.exit(0);
+           }
+
+    }
+    
 
 }
