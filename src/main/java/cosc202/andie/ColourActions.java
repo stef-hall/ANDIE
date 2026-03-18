@@ -43,8 +43,14 @@ public class ColourActions {
         
         // Primary list of actions
         actions = new ArrayList<>();
+<<<<<<< HEAD
         actions.add(new ConvertToGreyAction(bundle.getString("colour.greyscale"), null, bundle.getString("colour.greyscale.desc"), KeyEvent.VK_G));
         actions.add(new ImageInversionAction(bundle.getString("colour.invert"), null, bundle.getString("colour.invert.desc"), KeyEvent.VK_I));
+=======
+        actions.add(new ConvertToGreyAction("Greyscale", null, "Convert to greyscale", KeyEvent.VK_G));
+        actions.add(new ImageInversionAction("Invert Colour", null, "Invert Images RGB", KeyEvent.VK_I));
+        actions.add(new ImageThresholdingAction("Image Thresholding", null, "Apply threshold to image", KeyEvent.VK_I));
+>>>>>>> 025662bf28924ed2102ba9dc2429609b7bd483fb
 
         // List of actions in the channel swap category
         channelSwapActions = new ArrayList<>();
@@ -217,6 +223,67 @@ public class ColourActions {
             target.getImage().apply(new ImageInversion());
             target.repaint();
             target.getParent().revalidate();
+        }
+    }
+    
+    /**
+     * <p>
+     * Action to apply image thresholding.
+     * </p>
+     *
+     * @see ImageThresholding
+     */
+    public class ImageThresholdingAction extends ImageAction{
+        
+        /**
+         * <p>
+         * Create a new ImageThresholding action.
+         * </p>
+         *
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         * null).
+         */
+        ImageThresholdingAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+            super(name, icon, desc, mnemonic);
+        }
+        
+        /**
+         * <p>
+         * Callback for when the image thresholding action is triggered.
+         * </p>
+         *
+         * <p>
+         * This method is called whenever the ImageThresholdngAction is triggered.
+         * It applies an image threshold technique to the image
+         * </p>
+         *
+         * @param e The event triggering this callback.
+         */
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            // Determine the threshold - ask the user.
+            int threshold = 1;
+
+            // Pop-up dialog box to ask for the threshold value.
+            SpinnerNumberModel thresholdModel = new SpinnerNumberModel(1, 0, 255, 1);
+            JSpinner thresholdSpinner = new JSpinner(thresholdModel);
+            int option = JOptionPane.showOptionDialog(null, thresholdSpinner, "Enter threshold value between 0 and 255", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+            // Check the return value from the dialog box.
+            if (option == JOptionPane.CANCEL_OPTION) {
+                return;
+            } else if (option == JOptionPane.OK_OPTION) {
+                threshold = thresholdModel.getNumber().intValue();
+            }
+
+            // Create and apply the filter
+            target.getImage().apply(new ImageThresholding(threshold));
+            target.repaint();
+            target.getParent().revalidate();
+
         }
     }
 }
