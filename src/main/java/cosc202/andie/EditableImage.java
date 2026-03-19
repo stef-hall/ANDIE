@@ -1,5 +1,7 @@
 package cosc202.andie;
 
+import java.awt.Color;
+import java.awt.Graphics2D;
 import java.util.*;
 import java.io.*;
 import java.awt.image.*;
@@ -207,6 +209,13 @@ class EditableImage {
      *
      * @throws Exception If something goes wrong.
      */
+    
+    public void export(String imageFilename) throws Exception{
+        String extension = imageFilename.substring(1 + imageFilename.lastIndexOf(".")).toLowerCase();
+        ImageIO.write(current, extension, new File(imageFilename));
+    }
+    
+    
     public void save() throws Exception {
         if (this.opsFilename == null) {
             this.opsFilename = this.imageFilename + ".ops";
@@ -240,6 +249,7 @@ class EditableImage {
     public void saveAs(String imageFilename) throws Exception {
         this.imageFilename = imageFilename;
         this.opsFilename = imageFilename + ".ops";
+        
         save();
     }
 
@@ -251,8 +261,9 @@ class EditableImage {
      * @param op The operation to apply.
      */
     public void apply(ImageOperation op) {
-        current = op.apply(current);
+        current = op.apply(current); //returns buffered image
         ops.add(op);
+        
     }
 
     /**
@@ -286,6 +297,31 @@ class EditableImage {
     public BufferedImage getCurrentImage() {
         return current;
     }
+    
+    
+    public EditableImage Flatten(){
+        EditableImage result = new EditableImage();
+        BufferedImage src = current;
+        BufferedImage rgb = new BufferedImage(
+            src.getWidth(),
+            src.getHeight(),
+            BufferedImage.TYPE_INT_RGB
+        );
+        Graphics2D g = rgb.createGraphics();
+        g.setColor(Color.WHITE);
+        g.fillRect(0, 0, rgb.getWidth(), rgb.getHeight());
+        g.drawImage(src, 0, 0, null);
+        g.dispose();
+        
+        result.update(rgb);
+        return result;
+    }
+    
+    public void update(BufferedImage up){
+        current = up;
+    }
+    
+    
 
     /**
      * <p>

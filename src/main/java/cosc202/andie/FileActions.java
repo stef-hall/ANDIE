@@ -1,9 +1,10 @@
 package cosc202.andie;
 
+import java.awt.Color;
+import java.awt.Graphics2D;
 import java.util.*;
 import java.awt.event.*;
 import java.awt.image.BufferedImage;
-import javax.imageio.ImageIO;
 import javax.swing.*;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
@@ -302,14 +303,18 @@ public class FileActions {
                //System.exit(0);
                String format;
                String typeselected = getValue(NAME).toString();
-        
+               EditableImage toSave = target.getImage();
                FileNameExtensionFilter filter;
                if (typeselected.equals(".PNG")) {
                   filter = new FileNameExtensionFilter("PNG Image", "png");
                   format = ".png";
                 } else {
-                  filter = new FileNameExtensionFilter("JPEG Image", "jpg", "jpeg");
-                  format = ".jpg";
+                  filter = new FileNameExtensionFilter("JPEG Image","jpeg");
+                  format = ".jpeg";
+                  if (target.getImage().getCurrentImage().getColorModel().hasAlpha()) {
+                    // Have to Convert .PNG (rgba) to .JPEG (rgb)
+                    toSave = target.getImage().Flatten();
+                  }
                }
                
                JFileChooser fileChooser = new JFileChooser();
@@ -318,10 +323,9 @@ public class FileActions {
                if (result == JFileChooser.APPROVE_OPTION) {
                  try {
                      String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath() + format; 
-                     System.out.println(imageFilepath);
-                     target.getImage().saveAs(imageFilepath);
+                     toSave.export(imageFilepath);
                  }catch (Exception ex) {
-                     //pass
+                     System.out.println(ex);
                  }
                }
            }
