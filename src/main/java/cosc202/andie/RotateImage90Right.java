@@ -58,7 +58,7 @@ public class RotateImage90Right implements ImageOperation, java.io.Serializable 
         int width = input.getWidth();
         int height = input.getHeight();
         
-        BufferedImage rotatedImage = new BufferedImage(height, width, input.getType());
+        BufferedImage rotatedImage = new BufferedImage(height, width, BufferedImage.TYPE_INT_ARGB);
         
         AffineTransform transform = new AffineTransform();
         

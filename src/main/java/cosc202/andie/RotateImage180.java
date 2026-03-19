@@ -66,7 +66,7 @@ public class RotateImage180 implements ImageOperation, java.io.Serializable {
         
         AffineTransformOp op = new AffineTransformOp(transform, AffineTransformOp.TYPE_BILINEAR);
         
-        BufferedImage rotatedImage = new BufferedImage(width, height, input.getType());
+        BufferedImage rotatedImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
         
         return op.filter(input, rotatedImage);
     }
