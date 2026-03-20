@@ -1,9 +1,13 @@
 package cosc202.andie;
 
+import java.awt.Color;
+import java.awt.Graphics2D;
 import cosc202.andie.util.LanguageUtil;
 import java.util.*;
 import java.awt.event.*;
+import java.awt.image.BufferedImage;
 import javax.swing.*;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
  * <p>
@@ -32,6 +36,7 @@ public class FileActions {
      * A list of actions for the File menu.
      */
     protected ArrayList<Action> actions;
+    protected ArrayList<Action> exportOptions;
 
     /**
      * <p>
@@ -44,6 +49,11 @@ public class FileActions {
         actions.add(new FileSaveAction(bundle.getString("file.save"), null, bundle.getString("file.save.desc"), KeyEvent.VK_S));
         actions.add(new FileSaveAsAction(bundle.getString("file.saveas"), null, bundle.getString("file.saveas.desc"), KeyEvent.VK_A));
         actions.add(new FileExitAction(bundle.getString("file.exit"), null, bundle.getString("file.exit.desc"), 0));
+        
+        exportOptions = new ArrayList<>();
+        exportOptions.add(new FileExport(".PNG", null, ".PNG", 0));
+        exportOptions.add(new FileExport(".JPEG", null, ".JPEG", 0));
+
     }
 
     /**
@@ -54,11 +64,19 @@ public class FileActions {
      * @return The File menu UI element.
      */
     public JMenu createMenu() {
+        
+        JMenu exportAsMenu = new JMenu("Export As");
+        for(Action action: exportOptions) {
+            exportAsMenu.add(new JMenuItem(action));
+        }
+        
         JMenu fileMenu = new JMenu(bundle.getString("menu.file"));
 
         for (Action action : actions) {
             fileMenu.add(new JMenuItem(action));
         }
+        
+        fileMenu.add(exportAsMenu);
 
         return fileMenu;
     }
@@ -218,6 +236,7 @@ public class FileActions {
         }
 
     }
+    
 
     /**
      * <p>
@@ -261,5 +280,58 @@ public class FileActions {
         }
 
     }
+    
+    
+    public class FileExport extends ImageAction {
+        /**
+         * <p>
+         * Export file as an Image.
+         * </p>
+         *
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         * null).
+         */
+        FileExport(String name, ImageIcon icon, String desc, Integer mnemonic){
+            super(name, icon, desc, mnemonic);
+            
+        }
+        
+        @Override
+           public void actionPerformed(ActionEvent e) {
+               //System.exit(0);
+               String format;
+               String typeselected = getValue(NAME).toString();
+               EditableImage toSave = target.getImage();
+               FileNameExtensionFilter filter;
+               if (typeselected.equals(".PNG")) {
+                  filter = new FileNameExtensionFilter("PNG Image", "png");
+                  format = ".png";
+                } else {
+                  filter = new FileNameExtensionFilter("JPEG Image","jpeg");
+                  format = ".jpeg";
+                  if (target.getImage().getCurrentImage().getColorModel().hasAlpha()) {
+                    // Have to Convert .PNG (rgba) to .JPEG (rgb)
+                    toSave = target.getImage().Flatten();
+                  }
+               }
+               
+               JFileChooser fileChooser = new JFileChooser();
+               fileChooser.setFileFilter(filter);
+               int result = fileChooser.showSaveDialog(target);
+               if (result == JFileChooser.APPROVE_OPTION) {
+                 try {
+                     String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath() + format; 
+                     toSave.export(imageFilepath);
+                 }catch (Exception ex) {
+                     System.out.println(ex);
+                 }
+               }
+           }
+
+    }
+    
 
 }

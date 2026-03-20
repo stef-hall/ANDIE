@@ -33,7 +33,7 @@ public class Andie {
      * <p>
      * Launches the main GUI for the ANDIE program.
      * </p>
-     *
+     *  
      * <p>
      * This method sets up an interface consisting of an active image (an
      * {@code ImagePanel}) and various menus which can be used to trigger
