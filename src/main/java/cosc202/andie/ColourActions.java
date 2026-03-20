@@ -1,5 +1,6 @@
 package cosc202.andie;
 
+import cosc202.andie.util.LanguageUtil;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -24,6 +25,8 @@ import javax.swing.*;
  * @version 1.0
  */
 public class ColourActions {
+    
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
     /**
      * A list of actions for the Colour menu.
@@ -40,17 +43,19 @@ public class ColourActions {
         
         // Primary list of actions
         actions = new ArrayList<>();
-        actions.add(new ConvertToGreyAction("Greyscale", null, "Convert to greyscale", KeyEvent.VK_G));
-        actions.add(new ImageInversionAction("Invert Colour", null, "Invert Images RGB", KeyEvent.VK_I));
-        actions.add(new ImageThresholdingAction("Image Thresholding", null, "Apply threshold to image", KeyEvent.VK_I));
+
+        actions.add(new ConvertToGreyAction(bundle.getString("colour.greyscale"), null, bundle.getString("colour.greyscale.desc"), KeyEvent.VK_G));
+        actions.add(new ImageInversionAction(bundle.getString("colour.invert"), null, bundle.getString("colour.invert.desc"), KeyEvent.VK_I));
+        actions.add(new ImageThresholdingAction(bundle.getString("colour.threshold"), null, bundle.getString("colour.threshold.desc"), KeyEvent.VK_T));
+
 
         // List of actions in the channel swap category
         channelSwapActions = new ArrayList<>();
-        channelSwapActions.add(new ColourChannelSwapAction("RBG", null, "Swap colour channel (RBG)", KeyEvent.VK_C, "RBG"));
-        channelSwapActions.add(new ColourChannelSwapAction("BRG", null, "Swap colour channel (BRG)", KeyEvent.VK_C, "BRG"));
-        channelSwapActions.add(new ColourChannelSwapAction("BGR", null, "Swap colour channel (BGR)", KeyEvent.VK_C, "BGR"));
-        channelSwapActions.add(new ColourChannelSwapAction("GRB", null, "Swap colour channel (GRB)", KeyEvent.VK_C, "GRB"));
-        channelSwapActions.add(new ColourChannelSwapAction("GBR", null, "Swap colour channel (GBR)", KeyEvent.VK_C, "GBR"));
+        channelSwapActions.add(new ColourChannelSwapAction("RBG", null, bundle.getString("colour.swap.rbg.desc"), KeyEvent.VK_C, "RBG"));
+        channelSwapActions.add(new ColourChannelSwapAction("BRG", null, bundle.getString("colour.swap.brg.desc"), KeyEvent.VK_C, "BRG"));
+        channelSwapActions.add(new ColourChannelSwapAction("BGR", null, bundle.getString("colour.swap.bgr.desc"), KeyEvent.VK_C, "BGR"));
+        channelSwapActions.add(new ColourChannelSwapAction("GRB", null, bundle.getString("colour.swap.grb.desc"), KeyEvent.VK_C, "GRB"));
+        channelSwapActions.add(new ColourChannelSwapAction("GBR", null, bundle.getString("colour.swap.gbr.desc"), KeyEvent.VK_C, "GBR"));
     }
 
     /**
@@ -63,14 +68,14 @@ public class ColourActions {
     public JMenu createMenu() {
         
         // create and add colour channel actions to colour channel swap submenu
-        JMenu channelSwapMenu = new JMenu("Colour Channel Swap");
+        JMenu channelSwapMenu = new JMenu(bundle.getString("menu.colour.channelswap"));
         
         for(Action action: channelSwapActions) {
             channelSwapMenu.add(new JMenuItem(action));
         }
         
         // create and add primary actions to colour menu
-        JMenu fileMenu = new JMenu("Colour");
+        JMenu fileMenu = new JMenu(bundle.getString("menu.colour"));
         
         for (Action action : actions) {
             fileMenu.add(new JMenuItem(action));
@@ -262,7 +267,7 @@ public class ColourActions {
             // Pop-up dialog box to ask for the threshold value.
             SpinnerNumberModel thresholdModel = new SpinnerNumberModel(1, 0, 255, 1);
             JSpinner thresholdSpinner = new JSpinner(thresholdModel);
-            int option = JOptionPane.showOptionDialog(null, thresholdSpinner, "Enter threshold value between 0 and 255", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            int option = JOptionPane.showOptionDialog(null, thresholdSpinner, bundle.getString("colour.threshold.prompt"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
             // Check the return value from the dialog box.
             if (option == JOptionPane.CANCEL_OPTION) {

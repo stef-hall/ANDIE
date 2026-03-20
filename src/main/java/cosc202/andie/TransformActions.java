@@ -5,9 +5,11 @@
 package cosc202.andie;
 
 import static cosc202.andie.ImageAction.target;
+import cosc202.andie.util.LanguageUtil;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 import javax.swing.Action;
 import javax.swing.ImageIcon;
 import javax.swing.JMenu;
@@ -22,20 +24,22 @@ import javax.swing.SpinnerNumberModel;
  */
 public class TransformActions {
     
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
+    
     protected ArrayList<Action> actions;
     
     public TransformActions(){
         actions = new ArrayList<>();
-        actions.add(new Rotate90LeftAction("Rotate 90° Left", null, "Rotate 90° Left", KeyEvent.VK_U));
-        actions.add(new Rotate90RightAction("Rotate 90° Right", null, "Rotate 90° Right", KeyEvent.VK_U));
-        actions.add(new Rotate180Action("Rotate 180°", null, "Rotate 180° Right", KeyEvent.VK_U));
-        actions.add(new FlipHorizontallyAction("Flip Horizontally", null, "Flip Horizontally", KeyEvent.VK_U));
-        actions.add(new FlipVerticallyAction("Flip Vertically", null, "Flip Vertically", KeyEvent.VK_R));
-        actions.add(new ImageResizeAction("Resize Image", null, "Resize Image", KeyEvent.VK_R));
+        actions.add(new Rotate90LeftAction(bundle.getString("transform.rotate90left"), null, bundle.getString("transform.rotate90left.desc"), KeyEvent.VK_U));
+        actions.add(new Rotate90RightAction(bundle.getString("transform.rotate90right"), null, bundle.getString("transform.rotate90right.desc"), KeyEvent.VK_U));
+        actions.add(new Rotate180Action(bundle.getString("transform.rotate180"), null, bundle.getString("transform.rotate180.desc"), KeyEvent.VK_U));
+        actions.add(new FlipHorizontallyAction(bundle.getString("transform.fliph"), null, bundle.getString("transform.fliph.desc"), KeyEvent.VK_U));
+        actions.add(new FlipVerticallyAction(bundle.getString("transform.flipv"), null, bundle.getString("transform.flipv.desc"), KeyEvent.VK_R));
+        actions.add(new ImageResizeAction(bundle.getString("transform.resize"), null, bundle.getString("transform.resize.desc"), KeyEvent.VK_R));
     }
     
     public JMenu createMenu() {
-        JMenu transformMenu = new JMenu("Transform");
+        JMenu transformMenu = new JMenu(bundle.getString("menu.transform"));
 
         for (Action action : actions) {
             transformMenu.add(new JMenuItem(action));
@@ -114,7 +118,7 @@ public class TransformActions {
             // Pop-up dialog box to ask for the scale value.
             SpinnerNumberModel scaleModel = new SpinnerNumberModel(1, 0.05, 10, 0.05);
             JSpinner scaleSpinner = new JSpinner(scaleModel);
-            int option = JOptionPane.showOptionDialog(null, scaleSpinner, "Scale resize", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            int option = JOptionPane.showOptionDialog(null, scaleSpinner, bundle.getString("transform.scale"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
             // Check the return value from the dialog box.
             if (option == JOptionPane.CANCEL_OPTION) {

@@ -1,5 +1,6 @@
 package cosc202.andie;
 
+import cosc202.andie.util.LanguageUtil;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -24,6 +25,8 @@ import javax.swing.*;
  * @version 1.0
  */
 public class ViewActions {
+    
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
     /**
      * A list of actions for the View menu.
@@ -37,9 +40,9 @@ public class ViewActions {
      */
     public ViewActions() {
         actions = new ArrayList<>();
-        actions.add(new ZoomInAction("Zoom In", null, "Zoom In", KeyEvent.VK_PLUS));
-        actions.add(new ZoomOutAction("Zoom Out", null, "Zoom Out", KeyEvent.VK_MINUS));
-        actions.add(new ZoomFullAction("Zoom Full", null, "Zoom Full", KeyEvent.VK_1));
+        actions.add(new ZoomInAction(bundle.getString("view.zoomin"), null, bundle.getString("view.zoomin.desc"), KeyEvent.VK_PLUS));
+        actions.add(new ZoomOutAction(bundle.getString("view.zoomout"), null, bundle.getString("view.zoomout.desc"), KeyEvent.VK_MINUS));
+        actions.add(new ZoomFullAction(bundle.getString("view.zoomfull"), null, bundle.getString("view.zoomfull.desc"), KeyEvent.VK_1));
     }
 
     /**
@@ -50,7 +53,7 @@ public class ViewActions {
      * @return The view menu UI element.
      */
     public JMenu createMenu() {
-        JMenu viewMenu = new JMenu("View");
+        JMenu viewMenu = new JMenu(bundle.getString("menu.view"));
 
         for (Action action : actions) {
             viewMenu.add(new JMenuItem(action));

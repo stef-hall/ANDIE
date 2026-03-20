@@ -2,6 +2,7 @@ package cosc202.andie;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
+import cosc202.andie.util.LanguageUtil;
 import java.util.*;
 import java.awt.event.*;
 import java.awt.image.BufferedImage;
@@ -28,6 +29,8 @@ import javax.swing.filechooser.FileNameExtensionFilter;
  * @version 1.0
  */
 public class FileActions {
+    
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
     /**
      * A list of actions for the File menu.
@@ -42,18 +45,15 @@ public class FileActions {
      */
     public FileActions() {
         actions = new ArrayList<>();
-        actions.add(new FileOpenAction("Open", null, "Open a file", KeyEvent.VK_O));
-        actions.add(new FileSaveAction("Save", null, "Save the file", KeyEvent.VK_S));
-        actions.add(new FileSaveAsAction("Save As", null, "Save a copy", KeyEvent.VK_A));
-        //actions.add(new FileExport("Export As", null, "Export file", KeyEvent.VK_E));
-        actions.add(new FileExitAction("Exit", null, "Exit the program", 0));
-
+        actions.add(new FileOpenAction(bundle.getString("file.open"), null, bundle.getString("file.open.desc"), KeyEvent.VK_O));
+        actions.add(new FileSaveAction(bundle.getString("file.save"), null, bundle.getString("file.save.desc"), KeyEvent.VK_S));
+        actions.add(new FileSaveAsAction(bundle.getString("file.saveas"), null, bundle.getString("file.saveas.desc"), KeyEvent.VK_A));
+        actions.add(new FileExitAction(bundle.getString("file.exit"), null, bundle.getString("file.exit.desc"), 0));
         
         exportOptions = new ArrayList<>();
         exportOptions.add(new FileExport(".PNG", null, ".PNG", 0));
         exportOptions.add(new FileExport(".JPEG", null, ".JPEG", 0));
-        
-        
+
     }
 
     /**
@@ -70,7 +70,8 @@ public class FileActions {
             exportAsMenu.add(new JMenuItem(action));
         }
         
-        JMenu fileMenu = new JMenu("File");
+        JMenu fileMenu = new JMenu(bundle.getString("menu.file"));
+
         for (Action action : actions) {
             fileMenu.add(new JMenuItem(action));
         }

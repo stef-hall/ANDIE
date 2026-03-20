@@ -114,6 +114,9 @@ public class Andie {
      * @see #createAndShowGUI()
      */
     public static void main(String[] args) throws Exception {
+        
+        StartupPopup.chooseOptionsOnStartup();
+        
         javax.swing.SwingUtilities.invokeLater(() -> {
             try {
                 createAndShowGUI();
