@@ -65,7 +65,7 @@ public class FileActions {
      */
     public JMenu createMenu() {
         
-        JMenu exportAsMenu = new JMenu("Export As");
+        JMenu exportAsMenu = new JMenu(bundle.getString("file.exportas"));
         for(Action action: exportOptions) {
             exportAsMenu.add(new JMenuItem(action));
         }
