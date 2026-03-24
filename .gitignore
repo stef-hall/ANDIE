@@ -32,3 +32,6 @@ tmp/
 
 #Ignore IntelliJ settings
 .idea/
+
+#Ignore Language Properties
+language.properties
