@@ -235,10 +235,6 @@ public class FilterActions {
     }
 
     public class MedianFilterAction extends ImageAction {
-<<<<<<< HEAD
-
-=======
->>>>>>> 49005d96e592f77bfcd350739e790b534a1a26c7
         /**
          * <p>
          * Create a new Median-filter action.
