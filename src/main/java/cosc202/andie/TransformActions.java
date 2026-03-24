@@ -8,11 +8,14 @@ import static cosc202.andie.ImageAction.target;
 import cosc202.andie.util.LanguageUtil;
 import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
+import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 import javax.swing.Action;
 import javax.swing.ImageIcon;
+import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
@@ -121,8 +124,12 @@ public class TransformActions {
             // Pop-up dialog box to ask for the scale value.
             JLabel label = new JLabel(bundle.getString("transform.resize.prompt"));
             SpinnerNumberModel scaleModel = new SpinnerNumberModel(1, 0.05, 10, 0.05);
-            JSpinner scaleSpinner = new JSpinner(scaleModel);
-            
+            JSpinnerValid scaleSpinner = new JSpinnerValid(scaleModel);
+            JFormattedTextField tf = ((JSpinner.DefaultEditor)scaleSpinner.getEditor()).getTextField();
+            tf.addKeyListener(new KeyAdapter() {
+                @Override public void keyReleased(KeyEvent e) {System.out.println("Typed: " + tf.getText());}
+            });
+
             JPanel panel = new JPanel(new BorderLayout());
             
             panel.add(label, BorderLayout.NORTH);
@@ -134,7 +141,12 @@ public class TransformActions {
             if (option == JOptionPane.CANCEL_OPTION) {
                 return;
             } else if (option == JOptionPane.OK_OPTION) {
-                scale = scaleModel.getNumber().doubleValue();
+                try {
+                    scaleSpinner.commitEdit();
+                    //scale = scaleModel.getNumber().doubleValue();
+                } catch (ParseException ex) {
+                    System.out.println("Caught invalid input");
+                } 
             }
             
             target.getImage().apply(new ImageResize(scale));
