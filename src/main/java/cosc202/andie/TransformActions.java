@@ -119,7 +119,7 @@ public class TransformActions {
             double scale = 1; // Default
 
             // Pop-up dialog box to ask for the scale value.
-            JLabel label = new JLabel("Please enter scale factor (0.05 - 10)");
+            JLabel label = new JLabel(bundle.getString("transform.resize.prompt"));
             SpinnerNumberModel scaleModel = new SpinnerNumberModel(1, 0.05, 10, 0.05);
             JSpinner scaleSpinner = new JSpinner(scaleModel);
             

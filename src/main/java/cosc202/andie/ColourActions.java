@@ -1,6 +1,7 @@
 package cosc202.andie;
 
 import cosc202.andie.util.LanguageUtil;
+import java.awt.BorderLayout;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -265,9 +266,15 @@ public class ColourActions {
             int threshold = 1;
 
             // Pop-up dialog box to ask for the threshold value.
+            JLabel label = new JLabel(bundle.getString("colour.threshold.prompt"));
             SpinnerNumberModel thresholdModel = new SpinnerNumberModel(1, 0, 255, 1);
             JSpinner thresholdSpinner = new JSpinner(thresholdModel);
-            int option = JOptionPane.showOptionDialog(null, thresholdSpinner, bundle.getString("colour.threshold.prompt"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            
+            JPanel panel = new JPanel(new BorderLayout());
+            panel.add(label, BorderLayout.NORTH);
+            panel.add(thresholdSpinner, BorderLayout.CENTER);
+            
+            int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("colour.threshold"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
             // Check the return value from the dialog box.
             if (option == JOptionPane.CANCEL_OPTION) {
