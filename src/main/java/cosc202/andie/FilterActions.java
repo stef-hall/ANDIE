@@ -235,7 +235,6 @@ public class FilterActions {
     }
 
     public class MedianFilterAction extends ImageAction {
-<<<<<<< HEAD
         /**
          * <p>
          * Create a new Median-filter action.
@@ -247,9 +246,6 @@ public class FilterActions {
          * @param mnemonic A mnemonic key to use as a shortcut (ignored if
          *                 null).
          */
-=======
-        
->>>>>>> user-experience/units
         public MedianFilterAction(String name, ImageIcon icon, String desc, Integer mnemonic){
             super(name, icon, desc, mnemonic);
         }
