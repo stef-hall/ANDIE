@@ -6,15 +6,18 @@ package cosc202.andie;
 
 import static cosc202.andie.ImageAction.target;
 import cosc202.andie.util.LanguageUtil;
+import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 import javax.swing.Action;
 import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 
@@ -116,9 +119,16 @@ public class TransformActions {
             double scale = 1; // Default
 
             // Pop-up dialog box to ask for the scale value.
+            JLabel label = new JLabel(bundle.getString("transform.resize.prompt"));
             SpinnerNumberModel scaleModel = new SpinnerNumberModel(1, 0.05, 10, 0.05);
             JSpinner scaleSpinner = new JSpinner(scaleModel);
-            int option = JOptionPane.showOptionDialog(null, scaleSpinner, bundle.getString("transform.scale"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            
+            JPanel panel = new JPanel(new BorderLayout());
+            
+            panel.add(label, BorderLayout.NORTH);
+            panel.add(scaleSpinner, BorderLayout.CENTER);
+                    
+            int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("transform.scale"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
             // Check the return value from the dialog box.
             if (option == JOptionPane.CANCEL_OPTION) {

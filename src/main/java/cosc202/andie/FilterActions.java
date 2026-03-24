@@ -1,6 +1,7 @@
 package cosc202.andie;
 
 import cosc202.andie.util.LanguageUtil;
+import java.awt.BorderLayout;
 import java.awt.image.Kernel;
 import java.util.*;
 import java.awt.event.*;
@@ -108,9 +109,15 @@ public class FilterActions {
             int radius = 1;
 
             // Pop-up dialog box to ask for the radius value.
+            JLabel label = new JLabel(bundle.getString("filter.radius"));
             SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
             JSpinner radiusSpinner = new JSpinner(radiusModel);
-            int option = JOptionPane.showOptionDialog(null, radiusSpinner, bundle.getString("filter.radius"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            
+            JPanel panel = new JPanel(new BorderLayout());
+            panel.add(label, BorderLayout.NORTH);
+            panel.add(radiusSpinner, BorderLayout.CENTER);
+            
+            int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("filter.mean"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
             // Check the return value from the dialog box.
             if (option == JOptionPane.CANCEL_OPTION) {
@@ -204,9 +211,15 @@ public class FilterActions {
             int radius = 1; // Default
 
             // Pop-up dialog box to ask for the radius value.
+            JLabel label = new JLabel(bundle.getString("filter.radius"));
             SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
             JSpinner radiusSpinner = new JSpinner(radiusModel);
-            int option = JOptionPane.showOptionDialog(null, radiusSpinner, bundle.getString("filter.radius"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            
+            JPanel panel = new JPanel(new BorderLayout());
+            panel.add(label, BorderLayout.NORTH);
+            panel.add(radiusSpinner, BorderLayout.CENTER);
+            
+            int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("filter.gaussian"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
             // Check the return value from the dialog box.
             if (option == JOptionPane.CANCEL_OPTION) {
@@ -222,6 +235,7 @@ public class FilterActions {
     }
 
     public class MedianFilterAction extends ImageAction {
+<<<<<<< HEAD
         /**
          * <p>
          * Create a new Median-filter action.
@@ -233,6 +247,9 @@ public class FilterActions {
          * @param mnemonic A mnemonic key to use as a shortcut (ignored if
          *                 null).
          */
+=======
+        
+>>>>>>> user-experience/units
         public MedianFilterAction(String name, ImageIcon icon, String desc, Integer mnemonic){
             super(name, icon, desc, mnemonic);
         }
@@ -252,9 +269,15 @@ public class FilterActions {
         public void actionPerformed(ActionEvent e){
             int radius = 1; // Default
             // Pop-up dialog box to ask for the radius value.
+            JLabel label = new JLabel(bundle.getString("filter.radius"));
             SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
             JSpinner radiusSpinner = new JSpinner(radiusModel);
-            int option = JOptionPane.showOptionDialog(null, radiusSpinner, bundle.getString("filter.radius"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            
+            JPanel panel = new JPanel(new BorderLayout());
+            panel.add(label, BorderLayout.NORTH);
+            panel.add(radiusSpinner, BorderLayout.CENTER);
+            
+            int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("filter.median"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
             // Check the return value from the dialog box.
             if (option == JOptionPane.CANCEL_OPTION) {
