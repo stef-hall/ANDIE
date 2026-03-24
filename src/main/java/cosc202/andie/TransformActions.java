@@ -127,7 +127,10 @@ public class TransformActions {
             JSpinnerValid scaleSpinner = new JSpinnerValid(scaleModel);
             JFormattedTextField tf = ((JSpinner.DefaultEditor)scaleSpinner.getEditor()).getTextField();
             tf.addKeyListener(new KeyAdapter() {
-                @Override public void keyReleased(KeyEvent e) {System.out.println("Typed: " + tf.getText());}
+                public void keyTyped(KeyEvent e) {
+                    char c = e.getKeyChar();
+                    if (!Character.isDigit(c) && c != '.' && c != '-') e.consume();
+                }
             });
 
             JPanel panel = new JPanel(new BorderLayout());
