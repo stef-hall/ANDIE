@@ -127,7 +127,8 @@ public class FileActions {
                     String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
                     target.getImage().open(imageFilepath);
                 } catch (Exception ex) {
-                    System.exit(1);
+                    JPanel panel = new JPanel();
+                    JOptionPane.showMessageDialog(panel, "Please choose a PNG or JPG", "Error", JOptionPane.ERROR_MESSAGE);
                 }
             }
 
