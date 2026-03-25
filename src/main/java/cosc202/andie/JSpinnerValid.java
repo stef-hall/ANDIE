@@ -42,8 +42,9 @@ public class JSpinnerValid extends JSpinner {
         tf.setFormatterFactory(new DefaultFormatterFactory(formatter));
     }
     
-    public void error(){
-        JOptionPane.showMessageDialog(null,bundle.getString("out.of.range"),bundle.getString("error"),JOptionPane.WARNING_MESSAGE);
+    public void OORerror(double min, double max){
+        String range = " " + String.valueOf(min) + " - " + String.valueOf(max) + "";
+        JOptionPane.showMessageDialog(null,bundle.getString("OOR.msg") + range,bundle.getString("OOR.error"),JOptionPane.WARNING_MESSAGE);
     }
     
 }

@@ -122,15 +122,17 @@ public class TransformActions {
             double scale = 1; // Default
 
             // Pop-up dialog box to ask for the scale value.
+            JLabel label = new JLabel(bundle.getString("transform.resize.prompt"));
+            double min = 0.05;
+            double max = 10;
+            SpinnerNumberModel scaleModel = new SpinnerNumberModel(1, min, max, 0.05);
+            JSpinnerValid scaleSpinner = new JSpinnerValid(scaleModel);
+
+            JPanel panel = new JPanel(new BorderLayout());
+            panel.add(label, BorderLayout.NORTH);
+            panel.add(scaleSpinner, BorderLayout.CENTER);
+            
             while (true) {
-                JLabel label = new JLabel(bundle.getString("transform.resize.prompt"));
-                SpinnerNumberModel scaleModel = new SpinnerNumberModel(1, 0.05, 10, 0.05);
-                JSpinnerValid scaleSpinner = new JSpinnerValid(scaleModel);
-
-                JPanel panel = new JPanel(new BorderLayout());
-                panel.add(label, BorderLayout.NORTH);
-                panel.add(scaleSpinner, BorderLayout.CENTER);
-
                 int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("transform.scale"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
                 // Check the return value from the dialog box.
@@ -138,9 +140,8 @@ public class TransformActions {
                     return;
                 } else if (option == JOptionPane.OK_OPTION) {
                     scale = scaleModel.getNumber().doubleValue();
-                    if (scale > 10 || scale < 0) {
-                        System.out.println("OUT OF RANGE");
-                        scaleSpinner.error();
+                    if ( min > scale || scale > max ) {
+                        scaleSpinner.OORerror(min, max);
                     } else {break;}
                 }
             }
