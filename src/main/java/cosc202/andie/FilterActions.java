@@ -110,22 +110,28 @@ public class FilterActions {
 
             // Pop-up dialog box to ask for the radius value.
             JLabel label = new JLabel(bundle.getString("filter.radius"));
-            SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
-            JSpinner radiusSpinner = new JSpinner(radiusModel);
+            double min = 1;
+            double max = 10;
+            SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, min, max, 1);
+            JSpinnerValid radiusSpinner = new JSpinnerValid(radiusModel);
             
             JPanel panel = new JPanel(new BorderLayout());
             panel.add(label, BorderLayout.NORTH);
             panel.add(radiusSpinner, BorderLayout.CENTER);
             
-            int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("filter.mean"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            while (true){
+                int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("filter.mean"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
-            // Check the return value from the dialog box.
-            if (option == JOptionPane.CANCEL_OPTION) {
-                return;
-            } else if (option == JOptionPane.OK_OPTION) {
-                radius = radiusModel.getNumber().intValue();
+                // Check the return value from the dialog box.
+                if (option == JOptionPane.CANCEL_OPTION) {
+                    return;
+                } else if (option == JOptionPane.OK_OPTION) {
+                    radius = radiusModel.getNumber().intValue();
+                    if ( min > radius || radius > max ) {
+                        radiusSpinner.OORerror(min, max);
+                    } else {break;}
+                }
             }
-
             // Create and apply the filter
             target.getImage().apply(new MeanFilter(radius));
             target.repaint();
@@ -212,20 +218,27 @@ public class FilterActions {
 
             // Pop-up dialog box to ask for the radius value.
             JLabel label = new JLabel(bundle.getString("filter.radius"));
+            double min = 1;
+            double max = 10;
             SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
-            JSpinner radiusSpinner = new JSpinner(radiusModel);
+            JSpinnerValid radiusSpinner = new JSpinnerValid(radiusModel);
             
             JPanel panel = new JPanel(new BorderLayout());
             panel.add(label, BorderLayout.NORTH);
             panel.add(radiusSpinner, BorderLayout.CENTER);
             
-            int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("filter.gaussian"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            while (true){
+                int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("filter.gaussian"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
-            // Check the return value from the dialog box.
-            if (option == JOptionPane.CANCEL_OPTION) {
-                return;
-            } else if (option == JOptionPane.OK_OPTION) {
-                radius = radiusModel.getNumber().intValue();
+                // Check the return value from the dialog box.
+                if (option == JOptionPane.CANCEL_OPTION) {
+                    return;
+                } else if (option == JOptionPane.OK_OPTION) {
+                    radius = radiusModel.getNumber().intValue();
+                    if ( min > radius || radius > max ) {
+                        radiusSpinner.OORerror(min, max);
+                    } else {break;}
+                }
             }
 
             target.getImage().apply(new GaussianBlurFilter(radius));
@@ -266,20 +279,27 @@ public class FilterActions {
             int radius = 1; // Default
             // Pop-up dialog box to ask for the radius value.
             JLabel label = new JLabel(bundle.getString("filter.radius"));
-            SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
-            JSpinner radiusSpinner = new JSpinner(radiusModel);
+            double min = 1;
+            double max = 10;
+            SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, min, max, 1);
+            JSpinnerValid radiusSpinner = new JSpinnerValid(radiusModel);
             
             JPanel panel = new JPanel(new BorderLayout());
             panel.add(label, BorderLayout.NORTH);
             panel.add(radiusSpinner, BorderLayout.CENTER);
             
-            int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("filter.median"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            while (true){
+                int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("filter.median"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
-            // Check the return value from the dialog box.
-            if (option == JOptionPane.CANCEL_OPTION) {
-                return;
-            } else if (option == JOptionPane.OK_OPTION) {
-                radius = radiusModel.getNumber().intValue();
+                // Check the return value from the dialog box.
+                if (option == JOptionPane.CANCEL_OPTION) {
+                    return;
+                } else if (option == JOptionPane.OK_OPTION) {
+                    radius = radiusModel.getNumber().intValue();
+                    if ( min > radius || radius > max ) {
+                        radiusSpinner.OORerror(min, max);
+                    } else {break;}
+                }
             }
 
             target.getImage().apply(new MedianFilter(radius));

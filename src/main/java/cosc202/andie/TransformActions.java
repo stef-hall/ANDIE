@@ -8,11 +8,14 @@ import static cosc202.andie.ImageAction.target;
 import cosc202.andie.util.LanguageUtil;
 import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
+import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 import javax.swing.Action;
 import javax.swing.ImageIcon;
+import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
@@ -177,21 +180,27 @@ public class TransformActions {
 
             // Pop-up dialog box to ask for the scale value.
             JLabel label = new JLabel(bundle.getString("transform.resize.prompt"));
-            SpinnerNumberModel scaleModel = new SpinnerNumberModel(1, 0.05, 10, 0.05);
-            JSpinner scaleSpinner = new JSpinner(scaleModel);
-            
+            double min = 0.05;
+            double max = 10;
+            SpinnerNumberModel scaleModel = new SpinnerNumberModel(1, min, max, 0.05);
+            JSpinnerValid scaleSpinner = new JSpinnerValid(scaleModel);
+
             JPanel panel = new JPanel(new BorderLayout());
-            
             panel.add(label, BorderLayout.NORTH);
             panel.add(scaleSpinner, BorderLayout.CENTER);
-                    
-            int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("transform.scale"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            
+            while (true) {
+                int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("transform.scale"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
-            // Check the return value from the dialog box.
-            if (option == JOptionPane.CANCEL_OPTION) {
-                return;
-            } else if (option == JOptionPane.OK_OPTION) {
-                scale = scaleModel.getNumber().doubleValue();
+                // Check the return value from the dialog box.
+                if (option == JOptionPane.CANCEL_OPTION) {
+                    return;
+                } else if (option == JOptionPane.OK_OPTION) {
+                    scale = scaleModel.getNumber().doubleValue();
+                    if ( min > scale || scale > max ) {
+                        scaleSpinner.OORerror(min, max);
+                    } else {break;}
+                }
             }
             
             target.getImage().apply(new ImageResize(scale));

@@ -267,22 +267,28 @@ public class ColourActions {
 
             // Pop-up dialog box to ask for the threshold value.
             JLabel label = new JLabel(bundle.getString("colour.threshold.prompt"));
-            SpinnerNumberModel thresholdModel = new SpinnerNumberModel(1, 0, 255, 1);
-            JSpinner thresholdSpinner = new JSpinner(thresholdModel);
+            double min = 0;
+            double max = 255;
+            SpinnerNumberModel thresholdModel = new SpinnerNumberModel(1, min, max, 1);
+            JSpinnerValid thresholdSpinner = new JSpinnerValid(thresholdModel);
             
             JPanel panel = new JPanel(new BorderLayout());
             panel.add(label, BorderLayout.NORTH);
             panel.add(thresholdSpinner, BorderLayout.CENTER);
             
-            int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("colour.threshold"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            while (true) {
+                int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("colour.threshold"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
-            // Check the return value from the dialog box.
-            if (option == JOptionPane.CANCEL_OPTION) {
-                return;
-            } else if (option == JOptionPane.OK_OPTION) {
-                threshold = thresholdModel.getNumber().intValue();
+                // Check the return value from the dialog box.
+                if (option == JOptionPane.CANCEL_OPTION) {
+                    return;
+                } else if (option == JOptionPane.OK_OPTION) {
+                    threshold = thresholdModel.getNumber().intValue();
+                    if ( min > threshold || threshold > max ) {
+                        thresholdSpinner.OORerror(min, max);
+                    } else {break;}
+                }
             }
-
             // Create and apply the filter
             target.getImage().apply(new ImageThresholding(threshold));
             target.repaint();
