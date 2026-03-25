@@ -45,6 +45,8 @@ __Rotate__ has three different options in the __Transform__ menu. __Rotate 90° 
 
 __Flip__ has two options in the __Transform__ menu. __Flip Horizontally__ maintains the _y_ axis position of the pixels and inverts their _x_ value. Conversely, __Flip Vertically__ maintains the _x_ axis position of the pixels and inverts their _y_ value.
 
+#### Exporting
+
 ### Testing
 To test the functionality of the additional features, we used the provided test image which has the full colour spectrum, transperency and graphical elements. This helped us to observe whether the feature was working as intended or was making unexpected changes. Particularly, this was important for checking whether the alpha channel was correctly maintained after altering the image.
 
