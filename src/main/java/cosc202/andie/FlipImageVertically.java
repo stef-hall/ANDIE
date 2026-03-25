@@ -18,7 +18,7 @@ import java.awt.image.BufferedImage;
  *     affine transformation with a negative y-scale factor.
  * </p>
  * 
- * @author maste
+ * @author Sam Tyndall
  * @version 1.0
  */
 public class FlipImageVertically implements ImageOperation, java.io.Serializable{
