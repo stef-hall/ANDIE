@@ -22,7 +22,7 @@ import java.awt.image.BufferedImage;
  * 
  * @see java.awt.geom.AffineTransform
  * @see java.awt.image.AffineTransformOp
- * @author Your Name (replace with actual author)
+ * @author Sam Tyndall
  * @version 1.0
  */
 public class RotateImage180 implements ImageOperation, java.io.Serializable {

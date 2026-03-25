@@ -18,7 +18,7 @@ import java.awt.image.BufferedImage;
  *     transformation with a negative x-scale factor.
  * </p>
  * 
- * @author maste
+ * @author Sam Tyndall
  * @version 1.0
  */
 public class FlipImageHorizontally implements ImageOperation, java.io.Serializable {
