@@ -41,9 +41,9 @@ __Colour Channel Swapping__
 
 __Resize__
 
-__Rotate__
+__Rotate__ Three buttons that rotate the image 90 degrees to the left or right and  a 180 degree turn.
 
-__Flip__
+__Flip__ Two buttons that flip the image vertically or horizontally.
 
 ### Testing
 To test the functionality of the additional features, we used the provided test image which has the full colour spectrum, transperency and graphical elements. This helped us to observe whether the feature was working as intended or was making unexpected changes.
