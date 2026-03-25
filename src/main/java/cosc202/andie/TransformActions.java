@@ -122,21 +122,27 @@ public class TransformActions {
             double scale = 1; // Default
 
             // Pop-up dialog box to ask for the scale value.
-            JLabel label = new JLabel(bundle.getString("transform.resize.prompt"));
-            SpinnerNumberModel scaleModel = new SpinnerNumberModel(1, 0.05, 10, 0.05);
-            JSpinnerValid scaleSpinner = new JSpinnerValid(scaleModel);
+            while (true) {
+                JLabel label = new JLabel(bundle.getString("transform.resize.prompt"));
+                SpinnerNumberModel scaleModel = new SpinnerNumberModel(1, 0.05, 10, 0.05);
+                JSpinnerValid scaleSpinner = new JSpinnerValid(scaleModel);
 
-            JPanel panel = new JPanel(new BorderLayout());
-            panel.add(label, BorderLayout.NORTH);
-            panel.add(scaleSpinner, BorderLayout.CENTER);
-                    
-            int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("transform.scale"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+                JPanel panel = new JPanel(new BorderLayout());
+                panel.add(label, BorderLayout.NORTH);
+                panel.add(scaleSpinner, BorderLayout.CENTER);
 
-            // Check the return value from the dialog box.
-            if (option == JOptionPane.CANCEL_OPTION) {
-                return;
-            } else if (option == JOptionPane.OK_OPTION) {
-                scale = scaleModel.getNumber().doubleValue();
+                int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("transform.scale"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+                // Check the return value from the dialog box.
+                if (option == JOptionPane.CANCEL_OPTION) {
+                    return;
+                } else if (option == JOptionPane.OK_OPTION) {
+                    scale = scaleModel.getNumber().doubleValue();
+                    if (scale > 10 || scale < 0) {
+                        System.out.println("OUT OF RANGE");
+                        scaleSpinner.error();
+                    } else {break;}
+                }
             }
             
             target.getImage().apply(new ImageResize(scale));

@@ -4,9 +4,14 @@
  */
 package cosc202.andie;
 
+import cosc202.andie.util.LanguageUtil;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
+import java.text.ParseException;
+import java.util.ResourceBundle;
 import javax.swing.JFormattedTextField;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.text.DefaultFormatterFactory;
@@ -17,9 +22,13 @@ import javax.swing.text.NumberFormatter;
  * @author stefan
  */
 public class JSpinnerValid extends JSpinner {
+    SpinnerNumberModel model;
+    
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
     
     public JSpinnerValid(SpinnerNumberModel model) {
         super(model);
+        this.model = model;
         AddValidation();
     }
     
@@ -31,6 +40,10 @@ public class JSpinnerValid extends JSpinner {
         formatter.setAllowsInvalid(false);         // Doesnt allow text
         formatter.setCommitsOnValidEdit(true); 
         tf.setFormatterFactory(new DefaultFormatterFactory(formatter));
+    }
+    
+    public void error(){
+        JOptionPane.showMessageDialog(null,bundle.getString("out.of.range"),bundle.getString("error"),JOptionPane.WARNING_MESSAGE);
     }
     
 }
