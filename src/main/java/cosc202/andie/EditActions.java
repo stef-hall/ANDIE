@@ -103,7 +103,7 @@ public class EditActions {
                 target.getImage().undo();
             } catch (Exception ex) {
                 JPanel panel = new JPanel();
-                JOptionPane.showMessageDialog(panel, "Nothing to Undo", "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(panel, bundle.getString("edit.undo.errormessage"), bundle.getString("edit.error"), JOptionPane.ERROR_MESSAGE);
             }
             target.repaint();
             target.getParent().revalidate();
@@ -152,7 +152,7 @@ public class EditActions {
                 target.getImage().redo();
             } catch (Exception ex) {
                 JPanel panel = new JPanel();
-                JOptionPane.showMessageDialog(panel, "Nothing to Redo", "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(panel, bundle.getString("edit.redo.errormessage"), bundle.getString("edit.error"), JOptionPane.ERROR_MESSAGE);
             }
             target.repaint();
             target.getParent().revalidate();
