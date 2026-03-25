@@ -1,11 +1,13 @@
 package cosc202.andie;
 
+import cosc202.andie.util.LanguageUtil;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.util.*;
 import java.io.*;
 import java.awt.image.*;
 import javax.imageio.*;
+import javax.swing.JOptionPane;
 
 /**
  * <p>
@@ -36,6 +38,7 @@ import javax.imageio.*;
  * @version 1.0
  */
 class EditableImage {
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
     /**
      * The original image. This should never be altered by ANDIE.
@@ -261,8 +264,12 @@ class EditableImage {
      * @param op The operation to apply.
      */
     public void apply(ImageOperation op) {
+        try {
         current = op.apply(current); //returns buffered image
         ops.add(op);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(null,bundle.getString("no.image.msg"),bundle.getString("no.image.error"),JOptionPane.ERROR_MESSAGE);
+        }
         
     }
 
