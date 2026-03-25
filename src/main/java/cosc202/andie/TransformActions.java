@@ -53,11 +53,41 @@ public class TransformActions {
 
         return transformMenu;
     }
-    public class FlipHorizontallyAction extends ImageAction {        
+    /**
+     * <p>
+     * Action to flip image horizontally.
+     * </p>
+     *
+     * @see ImageOperation 
+     */
+    public class FlipHorizontallyAction extends ImageAction {      
+        
+        /**
+         * <p>
+         * Create a new flipHorizontally action.
+         * </p>
+         *
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         * null).
+         */
         FlipHorizontallyAction(String name, ImageIcon icon, String desc, Integer mnemonic){
             super(name, icon, desc, mnemonic);
         }
-        
+        /**
+         * <p>
+         * Callback for when the flipHorizontally action is triggered.
+         * </p>
+         *
+         * <p>
+         * This method is called whenever the fliphorizontally is triggered.
+         * it flips the image horizontally
+         * </p>
+         *
+         * @param e The event triggering this callback.
+         */
         @Override
         public void actionPerformed(ActionEvent e) {
             target.getImage().apply(new FlipImageHorizontally());
@@ -65,13 +95,40 @@ public class TransformActions {
             target.getParent().revalidate();
         }
     }
-    
+    /**
+     * <p>
+     * Action to flip image vertically.
+     * </p>
+     *
+     * @see ImageOperation 
+     */
     public class FlipVerticallyAction extends ImageAction {
-        
+        /**
+         * <p>
+         * Create a new flipVertically action.
+         * </p>
+         *
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         * null).
+         */
         FlipVerticallyAction(String name, ImageIcon icon, String desc, Integer mnemonic){
             super(name, icon, desc, mnemonic);
         }
-        
+        /**
+         * <p>
+         * Callback for when the flipVertically action is triggered.
+         * </p>
+         *
+         * <p>
+         * This method is called whenever the flipVertically is triggered.
+         * it flips the image vertically
+         * </p>
+         *
+         * @param e The event triggering this callback.
+         */
         @Override
         public void actionPerformed(ActionEvent e) {
             target.getImage().apply(new FlipImageVertically());
@@ -152,11 +209,40 @@ public class TransformActions {
         }
     }
     
+    /**
+     * <p>
+     * Action to rotate image 90 degrees to the left.
+     * </p>
+     *
+     * @see ImageOperation 
+     */
     public class Rotate90LeftAction extends ImageAction{
+        /**
+         * <p>
+         * Create a new rotate90Left action.
+         * </p>
+         *
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         * null).
+         */
         Rotate90LeftAction(String name, ImageIcon icon, String desc, Integer mnemonic){
             super(name, icon, desc, mnemonic);
         }
-        
+        /**
+         * <p>
+         * Callback for when the rotate90left action is triggered.
+         * </p>
+         *
+         * <p>
+         * This method is called whenever the rotate90left is triggered.
+         * it resizes the image by the provided scale factor
+         * </p>
+         *
+         * @param e The event triggering this callback.
+         */
         @Override
         public void actionPerformed(ActionEvent e) {
             target.getImage().apply(new RotateImage90Left());
@@ -164,12 +250,40 @@ public class TransformActions {
             target.getParent().revalidate();
         }
     }
-    
+    /**
+     * <p>
+     * Action to rotate image 90 degrees to the right.
+     * </p>
+     *
+     * @see ImageOperation 
+     */
     public class Rotate90RightAction extends ImageAction{
+        /**
+         * <p>
+         * Create a new rotate90right action.
+         * </p>
+         *
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         * null).
+         */
         Rotate90RightAction(String name, ImageIcon icon, String desc, Integer mnemonic){
             super(name, icon, desc, mnemonic);
         }
-        
+        /**
+         * <p>
+         * Callback for when the rotate90right action is triggered.
+         * </p>
+         *
+         * <p>
+         * This method is called whenever the rotate90right is triggered.
+         * it resizes the image by the provided scale factor
+         * </p>
+         *
+         * @param e The event triggering this callback.
+         */
         @Override
         public void actionPerformed(ActionEvent e) {
             target.getImage().apply(new RotateImage90Right());
@@ -177,12 +291,40 @@ public class TransformActions {
             target.getParent().revalidate();
         }
     }
-    
+    /**
+     * <p>
+     * Action to rotate image 180 degrees.
+     * </p>
+     *
+     * @see ImageOperation 
+     */
     public class Rotate180Action extends ImageAction{
+        /**
+         * <p>
+         * Create a new rotate180 action.
+         * </p>
+         *
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         * null).
+         */
         Rotate180Action(String name, ImageIcon icon, String desc, Integer mnemonic){
             super(name, icon, desc, mnemonic);
         }
-        
+        /**
+         * <p>
+         * Callback for when the rotate180 action is triggered.
+         * </p>
+         *
+         * <p>
+         * This method is called whenever the rotate180 is triggered.
+         * it resizes the image by the provided scale factor
+         * </p>
+         *
+         * @param e The event triggering this callback.
+         */
         @Override
         public void actionPerformed(ActionEvent e) {
             target.getImage().apply(new RotateImage180());

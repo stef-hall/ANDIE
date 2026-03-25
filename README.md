@@ -11,43 +11,50 @@
 * Hunter Lynch
 
 ## ANDIE
-When you run the ANDIE application, you will be first prompted to select your language preference between English and Maori. Another prompt will ask you to select either a dark or light theme for your viewing preference.
+When you run the ANDIE application, you will be first prompted to select your language preference between English and Maori. Another prompt will ask you to select either a dark or light theme for the graphical interface.
 
-To open an image to edit within the ANDIE interface, navigate to the __File__ menu in the toolbar and select __Open__. Find the image you want to edit and once you have it selected, click __Open__ and the image will appear in the interface.
+To open an image to edit within ANDIE, navigate to __File__ in the menu bar and select __Open__. Find the image you want to edit and once you have it selected, click __Open__ and the image will appear in the interface.
 
 From here you can edit your image using the features within the __Filter__, __Colour__ and __Transform__ menus. (see below for a description of the features) 
 If you make a change to your image that you would like to reverse, navigate to the __Edit__ menu and select __Undo__. You can reverse as many changes as you need. Selecting the __Redo__ option in the __Edit__ menu will add back the change that was reversed.
 
-In the __View__ menu, you can select __Zoom In__ or __Zoom Out__ do change your view of the image. __Zoom Full__ will take you back to the original scale of the image.
+In the __View__ menu, you can select __Zoom In__ or __Zoom Out__ to change your view of the image without altering it. __Zoom Full__ will take you back to the original scale of the image.
 
 When you are happy with your image, navigate to the __File__ menu. __Save__ will save your changes to the original file. __Save As__ will save your image as a separate _copy_ of the original. To export the image, select __Export As__ and select the file type you would like the image to be.
 
 
 ### New Features
 #### Filters
-__Sharpen Filter__
+The __Sharpen Filter__ will enhance the difference between the neighbouring pixels. 
 
-__Gaussian Blur__ and __Median Filter__ will both prompt you to enter a radius value between 1 and 10.
+__Gaussian Blur__ and __Median Filter__ will both prompt you to enter a radius value between 1 and 10. This radius will affect how to filter is applied to the image.
 
 #### Colour
 
-__Image Inversion__
+__Image Inversion__ will invert the values of the three colour channels according to the calculation 255 minus the origianl value.
 
-__Image Thresholding__ will prompt you to enter a threshold value between 0 and 255.
+__Image Thresholding__ will prompt you to enter a threshold value between 0 and 255. Pixels with intensity values above the threshold will be changed to white, and below to black.
 
-__Colour Channel Swapping__
+__Colour Channel Swapping__ will open another drop-down menu with the five different combinations of swapping the red, green and blue colour channels of the image.
 
 #### Transform
 
-__Resize__
+__Resize__ will prompt the user to enter a scale factor between 0.05 and 10. Choosing a scale factor less than one will reduce the resolution of the image to match the scale. 
 
-__Rotate__
+__Rotate__ has three different options in the __Transform__ menu. __Rotate 90° Left__, __Rotate 90° Right__ and __Rotate 180°__. These functions maintain the relation between the images pixels while changing its orientation.
 
-__Flip__
+__Flip__ has two options in the __Transform__ menu. __Flip Horizontally__ maintains the _y_ axis position of the pixels and inverts their _x_ value. Conversely, __Flip Vertically__ maintains the _x_ axis position of the pixels and inverts their _y_ value.
+
+#### Exporting
 
 ### Testing
-To test the functionality of the additional features, we used the provided test image which has the full colour spectrum, transperency and graphical elements. This helped us to observe whether the feature was working as intended or was making unexpected changes.
+To test the functionality of the additional features, we used the provided test image which has the full colour spectrum, transperency and graphical elements. This helped us to observe whether the feature was working as intended or was making unexpected changes. Particularly, this was important for checking whether the alpha channel was correctly maintained after altering the image.
 
-(including known bugs)
+
+
+#### Bugs
+* Opening a non-supported file type will cause the application to shut down. 
+* During __Save As__ the user can try and save the image as an unsupported file type. In this instance, only the ops file will be saved.
+
 
 ### Refactoring

@@ -99,7 +99,12 @@ public class EditActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-            target.getImage().undo();
+            try {
+                target.getImage().undo();
+            } catch (Exception ex) {
+                JPanel panel = new JPanel();
+                JOptionPane.showMessageDialog(panel, bundle.getString("edit.undo.errormessage"), bundle.getString("edit.error"), JOptionPane.ERROR_MESSAGE);
+            }
             target.repaint();
             target.getParent().revalidate();
         }
@@ -143,7 +148,12 @@ public class EditActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-            target.getImage().redo();
+            try {
+                target.getImage().redo();
+            } catch (Exception ex) {
+                JPanel panel = new JPanel();
+                JOptionPane.showMessageDialog(panel, bundle.getString("edit.redo.errormessage"), bundle.getString("edit.error"), JOptionPane.ERROR_MESSAGE);
+            }
             target.repaint();
             target.getParent().revalidate();
         }
