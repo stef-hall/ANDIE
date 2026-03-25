@@ -268,7 +268,7 @@ public class ColourActions {
             // Pop-up dialog box to ask for the threshold value.
             JLabel label = new JLabel(bundle.getString("colour.threshold.prompt"));
             SpinnerNumberModel thresholdModel = new SpinnerNumberModel(1, 0, 255, 1);
-            JSpinner thresholdSpinner = new JSpinner(thresholdModel);
+            JSpinner thresholdSpinner = new JSpinnerValid(thresholdModel);
             
             JPanel panel = new JPanel(new BorderLayout());
             panel.add(label, BorderLayout.NORTH);

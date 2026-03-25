@@ -4,36 +4,33 @@
  */
 package cosc202.andie;
 
-import java.text.ParseException;
+import java.text.DecimalFormat;
+import java.text.NumberFormat;
+import javax.swing.JFormattedTextField;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
+import javax.swing.text.DefaultFormatterFactory;
+import javax.swing.text.NumberFormatter;
 
 /**
  *
  * @author stefan
  */
 public class JSpinnerValid extends JSpinner {
-    String error_message = "Error";
-    SpinnerNumberModel model;
     
     public JSpinnerValid(SpinnerNumberModel model) {
-        
         super(model);
-        this.model = model;
-        
-        
-        
+        AddValidation();
     }
     
-    public void setError(String error_msg){
-        error_message = error_msg;
+    private void AddValidation() {
+        JFormattedTextField tf = ((DefaultEditor) getEditor()).getTextField();
+        NumberFormat format = DecimalFormat.getInstance();
+        NumberFormatter formatter = new NumberFormatter(format);
+        formatter.setValueClass(Double.class);     // Allows only Doubles
+        formatter.setAllowsInvalid(false);         // Doesnt allow text
+        formatter.setCommitsOnValidEdit(true); 
+        tf.setFormatterFactory(new DefaultFormatterFactory(formatter));
     }
     
-    
-    @Override
-    public void commitEdit() throws ParseException {
-        //super.commitEdit(); // optional, if you still want the normal commit
-        String input = model.getValue().toString();
-        System.out.println("User typed: " + input);
-    }
 }

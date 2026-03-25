@@ -111,7 +111,7 @@ public class FilterActions {
             // Pop-up dialog box to ask for the radius value.
             JLabel label = new JLabel(bundle.getString("filter.radius"));
             SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
-            JSpinner radiusSpinner = new JSpinner(radiusModel);
+            JSpinner radiusSpinner = new JSpinnerValid(radiusModel);
             
             JPanel panel = new JPanel(new BorderLayout());
             panel.add(label, BorderLayout.NORTH);
@@ -213,7 +213,7 @@ public class FilterActions {
             // Pop-up dialog box to ask for the radius value.
             JLabel label = new JLabel(bundle.getString("filter.radius"));
             SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
-            JSpinner radiusSpinner = new JSpinner(radiusModel);
+            JSpinner radiusSpinner = new JSpinnerValid(radiusModel);
             
             JPanel panel = new JPanel(new BorderLayout());
             panel.add(label, BorderLayout.NORTH);
@@ -267,7 +267,7 @@ public class FilterActions {
             // Pop-up dialog box to ask for the radius value.
             JLabel label = new JLabel(bundle.getString("filter.radius"));
             SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
-            JSpinner radiusSpinner = new JSpinner(radiusModel);
+            JSpinner radiusSpinner = new JSpinnerValid(radiusModel);
             
             JPanel panel = new JPanel(new BorderLayout());
             panel.add(label, BorderLayout.NORTH);

@@ -125,16 +125,8 @@ public class TransformActions {
             JLabel label = new JLabel(bundle.getString("transform.resize.prompt"));
             SpinnerNumberModel scaleModel = new SpinnerNumberModel(1, 0.05, 10, 0.05);
             JSpinnerValid scaleSpinner = new JSpinnerValid(scaleModel);
-            JFormattedTextField tf = ((JSpinner.DefaultEditor)scaleSpinner.getEditor()).getTextField();
-            tf.addKeyListener(new KeyAdapter() {
-                public void keyTyped(KeyEvent e) {
-                    char c = e.getKeyChar();
-                    if (!Character.isDigit(c) && c != '.' && c != '-') e.consume();
-                }
-            });
 
             JPanel panel = new JPanel(new BorderLayout());
-            
             panel.add(label, BorderLayout.NORTH);
             panel.add(scaleSpinner, BorderLayout.CENTER);
                     
@@ -144,12 +136,7 @@ public class TransformActions {
             if (option == JOptionPane.CANCEL_OPTION) {
                 return;
             } else if (option == JOptionPane.OK_OPTION) {
-                try {
-                    scaleSpinner.commitEdit();
-                    //scale = scaleModel.getNumber().doubleValue();
-                } catch (ParseException ex) {
-                    System.out.println("Caught invalid input");
-                } 
+                scale = scaleModel.getNumber().doubleValue();
             }
             
             target.getImage().apply(new ImageResize(scale));
