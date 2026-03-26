@@ -46,6 +46,7 @@ __Rotate__ has three different options in the __Transform__ menu. __Rotate 90° 
 __Flip__ has two options in the __Transform__ menu. __Flip Horizontally__ maintains the _y_ axis position of the pixels and inverts their _x_ value. Conversely, __Flip Vertically__ maintains the _x_ axis position of the pixels and inverts their _y_ value.
 
 #### Exporting
+When a user decides to Export their final image, they are prompted with either ".Png" or ".Jpeg". This is the two file types a user can decide to export the finished image to. If there is any transparency in the image, saving to .Png raises no issues and exports normally. However, if a user decides to export to .Jpeg which doesnt support transparency - the image will first be "flattened" as in placed over a solid white background to remove any transparency.
 
 ### Testing
 To test the functionality of the additional features, we used the provided test image which has the full colour spectrum, transperency and graphical elements. This helped us to observe whether the feature was working as intended or was making unexpected changes. Particularly, this was important for checking whether the alpha channel was correctly maintained after altering the image.
@@ -58,3 +59,4 @@ To test the functionality of the additional features, we used the provided test 
 
 
 ### Refactoring
+During the writing of the Export function there was a few functions added to the EditableImage.java class, along side the functions that were already there like "Save" and "SaveAs". This handles flattening if nessacary, and saves the file to the desired file location and type.
