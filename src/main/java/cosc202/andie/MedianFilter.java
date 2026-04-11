@@ -58,15 +58,26 @@ public class MedianFilter implements ImageOperation, java.io.Serializable{
 
         int index = 0;
         // Loops through every pixel in the array
-        for(int x = radius; x < image.getWidth() - radius; x++){
-            for(int y = radius; y < image.getHeight() - radius; y++){
+        for(int x = 0; x < image.getWidth() - radius; x++){
+            for(int y = 0; y < image.getHeight() - radius; y++){
 
                 index = 0;
                 // Loops through the local neighborhood
                 for(int i = x - radius; i <= x + radius; i++){
                     for(int j = y - radius; j <= y + radius; j++){
+                        int tempX = i, tempY = j;
+                        if (i < 0){
+                            tempX = 0;
+                        } else if (i > image.getHeight()){
+                            tempX = image.getWidth();
+                        }
+                        if(j < 0){
+                            tempY = 0;
+                        } else if(j > image.getHeight()){
+                            tempY = image.getHeight();
+                        }
                         // Extracts the colour channels from the pixel
-                        int argb = pixels[j * image.getWidth() + i];
+                        int argb = pixels[tempY * image.getWidth() + tempX];
                         int a = (argb & 0xFF000000) >>> 24;
                         int r = (argb & 0x00FF0000) >> 16;
                         int g = (argb & 0x0000FF00) >> 8;
