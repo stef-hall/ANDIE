@@ -1,7 +1,7 @@
 package cosc202.andie;
 
+import cosc202.andie.util.ImageConvolution;
 import java.awt.image.BufferedImage;
-import java.awt.image.ConvolveOp;
 import java.awt.image.Kernel;
 import java.util.HashMap;
 import java.util.Map;
@@ -32,7 +32,7 @@ public class EmbossFilter implements ImageOperation, java.io.Serializable{
         // Hardcoded size for height and width
         float[] array = embossKernels.get(directionOfEmboss);
         Kernel kernel = new Kernel(3, 3, array);
-        ConvolveOp convOp = new ConvolveOp(kernel);
+        ImageConvolution convOp = new ImageConvolution(kernel, true);
         BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
         convOp.filter(input, output);
         return output;
