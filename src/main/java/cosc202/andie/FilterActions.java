@@ -220,7 +220,7 @@ public class FilterActions {
             JLabel label = new JLabel(bundle.getString("filter.radius"));
             double min = 1;
             double max = 10;
-            SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
+            SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, min, max, 1);
             JSpinnerValid radiusSpinner = new JSpinnerValid(radiusModel);
             
             JPanel panel = new JPanel(new BorderLayout());
