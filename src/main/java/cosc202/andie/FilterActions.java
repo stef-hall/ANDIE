@@ -374,7 +374,7 @@ public class FilterActions {
         private String type;
         /**
          * <p>
-         * Create a new emboss-filter action.
+         * Create a new sobel-edge-filter action.
          * </p>
          *
          * @param name     The name of the action (ignored if null).
@@ -394,7 +394,7 @@ public class FilterActions {
          * </p>
          *
          * <p>
-         * This method is called whenever the SombelEdgeFilterAction is triggered.
+         * This method is called whenever the SobelEdgeFilterAction is triggered.
          * @param e The event triggering this callback.
          */
         @Override

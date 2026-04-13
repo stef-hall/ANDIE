@@ -6,12 +6,22 @@ import java.awt.image.Kernel;
 public class ImageConvolution {
     private Kernel kernel;
     private boolean applyOffset;
-
+    /**
+     * Applies a convolution filter to an image using a given kernel.
+     * Optionally adds an offset (used for effects like embossing).
+     * @param kernel The kernel to use for convolution.
+     * @param applyOffset Whether to apply an offset to the result.
+     */
     public ImageConvolution(Kernel kernel, boolean applyOffset) {
         this.kernel = kernel;
         this.applyOffset = applyOffset;
     }
 
+    /**
+     * Applies the kernel to the input image and stores the result in the output image.
+     * @param inputImage The input image to apply the kernel to.
+     * @param outputImage The output image where the result will be stored.
+     */
     public final BufferedImage filter(BufferedImage inputImage, BufferedImage outputImage) {
         int radius = kernel.getWidth() / 2;
         int diameter = 2 * radius + 1;
