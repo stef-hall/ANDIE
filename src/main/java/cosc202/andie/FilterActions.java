@@ -34,6 +34,8 @@ public class FilterActions {
      * A list of actions for the Filter menu.
      */
     protected ArrayList<Action> actions;
+    protected ArrayList<Action> embossDirectionActions;
+    protected ArrayList<Action> sombelEdgeDetectionActions;
 
     /**
      * <p>
@@ -46,6 +48,21 @@ public class FilterActions {
         actions.add(new SharpenFilterAction(bundle.getString("filter.sharpen"), null, bundle.getString("filter.sharpen.desc"), KeyEvent.VK_S));
         actions.add(new GaussianBlurFilterAction(bundle.getString("filter.gaussian"), null, bundle.getString("filter.gaussian.desc"), KeyEvent.VK_G));
         actions.add(new MedianFilterAction(bundle.getString("filter.median"), null, bundle.getString("filter.median.desc"), KeyEvent.VK_M));
+
+        embossDirectionActions = new ArrayList<>();
+        embossDirectionActions.add(new EmbossFilterAction("N",  null, "Emboss - North",      null, "N"));
+        embossDirectionActions.add(new EmbossFilterAction("NE", null, "Emboss - North-East", null, "NE"));
+        embossDirectionActions.add(new EmbossFilterAction("E",  null, "Emboss - East",       null, "E"));
+        embossDirectionActions.add(new EmbossFilterAction("SE", null, "Emboss - South-East", null, "SE"));
+        embossDirectionActions.add(new EmbossFilterAction("S",  null, "Emboss - South",      null, "S"));
+        embossDirectionActions.add(new EmbossFilterAction("SW", null, "Emboss - South-West", null, "SW"));
+        embossDirectionActions.add(new EmbossFilterAction("W",  null, "Emboss - West",       null, "W"));
+        embossDirectionActions.add(new EmbossFilterAction("NW", null, "Emboss - North-West", null, "NW"));
+
+        sombelEdgeDetectionActions = new ArrayList<>();
+        sombelEdgeDetectionActions.add(new EmbossFilterAction("H",  null, "Sombel - Horizontal",null, "H"));
+        sombelEdgeDetectionActions.add(new EmbossFilterAction("V",  null, "Sombel - Vertical",  null, "V"));
+        sombelEdgeDetectionActions.add(new EmbossFilterAction("C", null, "Sombel - Combined", null, "C"));
     }
 
     /**
@@ -56,11 +73,23 @@ public class FilterActions {
      * @return The filter menu UI element.
      */
     public JMenu createMenu() {
-        JMenu fileMenu = new JMenu(bundle.getString("menu.filter"));
 
+        JMenu embossDirectionMenu = new JMenu(bundle.getString("menu.filter.emboss"));
+        for(Action action: embossDirectionActions) {
+            embossDirectionMenu.add(new JMenuItem(action));
+        }
+
+        JMenu sombelEdgeDetectionMenu = new JMenu(bundle.getString("menu.filter.sombel"));
+        for(Action action: sombelEdgeDetectionActions) {
+            sombelEdgeDetectionMenu.add(new JMenuItem(action));
+        }
+
+        JMenu fileMenu = new JMenu(bundle.getString("menu.filter"));
         for (Action action : actions) {
             fileMenu.add(new JMenuItem(action));
         }
+        fileMenu.add(embossDirectionMenu);
+        fileMenu.add(sombelEdgeDetectionMenu);
 
         return fileMenu;
     }
@@ -220,7 +249,7 @@ public class FilterActions {
             JLabel label = new JLabel(bundle.getString("filter.radius"));
             double min = 1;
             double max = 10;
-            SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, min, max, 1);
+            SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
             JSpinnerValid radiusSpinner = new JSpinnerValid(radiusModel);
             
             JPanel panel = new JPanel(new BorderLayout());
@@ -303,6 +332,40 @@ public class FilterActions {
             }
 
             target.getImage().apply(new MedianFilter(radius));
+            target.repaint();
+            target.getParent().revalidate();
+        }
+    }
+    public class EmbossFilterAction extends ImageAction {
+        private String embossDirection;
+        /**
+         * <p>
+         * Create a new emboss-filter action.
+         * </p>
+         *
+         * @param name     The name of the action (ignored if null).
+         * @param icon     An icon to use to represent the action (ignored if null).
+         * @param desc     A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         *                 null).
+         * @param embossDirection The direction of the emboss effect.
+         */
+        public EmbossFilterAction(String name, ImageIcon icon, String desc, Integer mnemonic, String embossDirection){
+            super(name, icon, desc, mnemonic);
+            this.embossDirection = embossDirection;
+        }
+        /**
+         * <p>
+         * Callback for when the emboss filter action is triggered.
+         * </p>
+         *
+         * <p>
+         * This method is called whenever the EmbossFilterAction is triggered.
+         * @param e The event triggering this callback.
+         */
+        @Override
+        public void actionPerformed(ActionEvent e){
+            target.getImage().apply(new EmbossFilter(embossDirection));
             target.repaint();
             target.getParent().revalidate();
         }
