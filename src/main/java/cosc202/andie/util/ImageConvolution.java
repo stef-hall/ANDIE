@@ -61,6 +61,12 @@ public class ImageConvolution {
                 rSum = Math.clamp(rSum, 0, 255);
                 gSum = Math.clamp(gSum, 0, 255);
                 bSum = Math.clamp(bSum, 0, 255);
+
+                if(applyOffset){
+                    rSum += 128;
+                    gSum += 128;
+                    bSum += 128;
+                }
                 outputImage.setRGB(x, y, aChannel << 24 | ((int) (rSum) << 16) | ((int) (gSum) << 8) | (int) (bSum));
             }
         }
