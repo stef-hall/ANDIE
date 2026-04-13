@@ -5,12 +5,12 @@ import cosc202.andie.util.ImageConvolution;
 import java.awt.image.BufferedImage;
 import java.awt.image.Kernel;
 
-public class SombelEdgeFilter implements ImageOperation, java.io.Serializable {
+public class SobelEdgeFilter implements ImageOperation, java.io.Serializable {
     private final String type;
     private final Kernel verticalKernel = new Kernel(3, 3, new float[]{-1 / 2f, -1, -1 / 2f, 0, 0, 0, 1 / 2f, 1f, 1 / 2f});
     private final Kernel horizontalKernel = new Kernel(3, 3, new float[]{-1 / 2f, 0, 1 / 2f, -1, 0, 1, -1 / 2f, 0, 1 / 2f});
 
-    public SombelEdgeFilter(String type) {
+    public SobelEdgeFilter(String type) {
         this.type = type;
     }
 

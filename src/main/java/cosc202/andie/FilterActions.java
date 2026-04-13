@@ -35,7 +35,7 @@ public class FilterActions {
      */
     protected ArrayList<Action> actions;
     protected ArrayList<Action> embossDirectionActions;
-    protected ArrayList<Action> sombelEdgeDetectionActions;
+    protected ArrayList<Action> sobelEdgeDetectionActions;
 
     /**
      * <p>
@@ -59,10 +59,10 @@ public class FilterActions {
         embossDirectionActions.add(new EmbossFilterAction("W",  null, "Emboss - West",       null, "W"));
         embossDirectionActions.add(new EmbossFilterAction("NW", null, "Emboss - North-West", null, "NW"));
 
-        sombelEdgeDetectionActions = new ArrayList<>();
-        sombelEdgeDetectionActions.add(new SombelEdgeFilterAction("H",  null, "Sombel - Horizontal",null, "H"));
-        sombelEdgeDetectionActions.add(new SombelEdgeFilterAction("V",  null, "Sombel - Vertical",  null, "V"));
-        sombelEdgeDetectionActions.add(new SombelEdgeFilterAction("C", null, "Sombel - Combined", null, "C"));
+        sobelEdgeDetectionActions = new ArrayList<>();
+        sobelEdgeDetectionActions.add(new SobelEdgeFilterAction("H",  null, "Sombel - Horizontal",null, "H"));
+        sobelEdgeDetectionActions.add(new SobelEdgeFilterAction("V",  null, "Sombel - Vertical",  null, "V"));
+        sobelEdgeDetectionActions.add(new SobelEdgeFilterAction("C", null, "Sombel - Combined", null, "C"));
     }
 
     /**
@@ -80,7 +80,7 @@ public class FilterActions {
         }
 
         JMenu sombelEdgeDetectionMenu = new JMenu(bundle.getString("menu.filter.sombel"));
-        for(Action action: sombelEdgeDetectionActions) {
+        for(Action action: sobelEdgeDetectionActions) {
             sombelEdgeDetectionMenu.add(new JMenuItem(action));
         }
 
@@ -370,7 +370,7 @@ public class FilterActions {
             target.getParent().revalidate();
         }
     }
-    public class SombelEdgeFilterAction extends ImageAction {
+    public class SobelEdgeFilterAction extends ImageAction {
         private String type;
         /**
          * <p>
@@ -382,24 +382,24 @@ public class FilterActions {
          * @param desc     A brief description of the action (ignored if null).
          * @param mnemonic A mnemonic key to use as a shortcut (ignored if
          *                 null).
-         * @param type The type of edge detection.
+         * @param type The type of Sombel-edge detection.
          */
-        public SombelEdgeFilterAction(String name, ImageIcon icon, String desc, Integer mnemonic, String type){
+        public SobelEdgeFilterAction(String name, ImageIcon icon, String desc, Integer mnemonic, String type){
             super(name, icon, desc, mnemonic);
             this.type = type;
         }
         /**
          * <p>
-         * Callback for when the emboss filter action is triggered.
+         * Callback for when the sombel-edge filter action is triggered.
          * </p>
          *
          * <p>
-         * This method is called whenever the EmbossFilterAction is triggered.
+         * This method is called whenever the SombelEdgeFilterAction is triggered.
          * @param e The event triggering this callback.
          */
         @Override
         public void actionPerformed(ActionEvent e){
-            target.getImage().apply(new SombelEdgeFilter(type));
+            target.getImage().apply(new SobelEdgeFilter(type));
             target.repaint();
             target.getParent().revalidate();
         }
