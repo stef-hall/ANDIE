@@ -1,5 +1,7 @@
 package cosc202.andie;
 
+import cosc202.andie.util.ImageConvolution;
+
 import java.awt.image.*;
 import java.util.*;
 
@@ -41,7 +43,7 @@ public class SharpenFilter implements ImageOperation, java.io.Serializable {
         float[] array = {0f , -1/2f, 0f, -1/2f, 3f, -1/2f, 0f, -1/2f, 0f};
 
         Kernel kernel = new Kernel(size, size, array);
-        ConvolveOp convOp = new ConvolveOp(kernel);
+        ImageConvolution convOp = new ImageConvolution(kernel, false);
         BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
         convOp.filter(input, output);
 

@@ -1,5 +1,7 @@
 package cosc202.andie;
 
+import cosc202.andie.util.ImageConvolution;
+
 import java.awt.image.*;
 import java.util.*;
 
@@ -95,7 +97,7 @@ public class GaussianBlurFilter implements ImageOperation, java.io.Serializable{
         }
 
         Kernel kernel = new Kernel(diameter, diameter, array);
-        ConvolveOp convOp = new ConvolveOp(kernel);
+        ImageConvolution convOp = new ImageConvolution(kernel, false);
         BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
         convOp.filter(input, output);
         return output;

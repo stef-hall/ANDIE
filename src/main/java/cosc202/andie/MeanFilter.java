@@ -1,5 +1,7 @@
 package cosc202.andie;
 
+import cosc202.andie.util.ImageConvolution;
+
 import java.awt.image.*;
 import java.util.*;
 
@@ -85,7 +87,7 @@ public class MeanFilter implements ImageOperation, java.io.Serializable {
         Arrays.fill(array, 1.0f / size);
 
         Kernel kernel = new Kernel(2 * radius + 1, 2 * radius + 1, array);
-        ConvolveOp convOp = new ConvolveOp(kernel);
+        ImageConvolution convOp = new ImageConvolution(kernel, false);
         BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
         convOp.filter(input, output);
 
