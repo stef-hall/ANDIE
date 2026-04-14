@@ -10,13 +10,31 @@ import java.awt.image.BufferedImage;
  * @author halst863
  */
 public class CropAction implements ImageOperation {
+    private final int left;
+    private final int top;
+    private final int right;
+    private final int bottom;
     
-    CropAction () {}
+    CropAction (int left, int top, int right, int bottom) {
+        this.left = left;
+        this.top = top;
+        this.right = right;
+        this.bottom = bottom;
+    }
     
     @Override
     public BufferedImage apply(BufferedImage input) {
-        // Temp
-        return input;
+        int clampedLeft = Math.max(0, Math.min(left, input.getWidth() - 1));
+        int clampedTop = Math.max(0, Math.min(top, input.getHeight() - 1));
+        int clampedRight = Math.max(clampedLeft + 1, Math.min(right, input.getWidth()));
+        int clampedBottom = Math.max(clampedTop + 1, Math.min(bottom, input.getHeight()));
+        
+        return input.getSubimage(
+                clampedLeft,
+                clampedTop,
+                clampedRight - clampedLeft,
+                clampedBottom - clampedTop
+        );
     }
     
 }

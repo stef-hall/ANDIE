@@ -50,9 +50,10 @@ public class TransformActions {
 
         return transformMenu;
     }
+    
     /**
      * <p>
-     * Action to flip image horizontally.
+     * Action to Crop Image.
      * </p>
      *
      * @see ImageOperation 
@@ -78,8 +79,10 @@ public class TransformActions {
         @Override
         public void actionPerformed(ActionEvent e) {
             int[] coords = MouseSelection.select(target);
-            System.out.println(coords);
-            target.getImage().apply(new CropAction());
+            if (coords == null) {
+                return;
+            }
+            target.getImage().apply(new CropAction(coords[0], coords[1], coords[2], coords[3]));
             target.repaint();
             target.getParent().revalidate();
         }
