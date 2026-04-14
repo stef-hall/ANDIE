@@ -8,20 +8,16 @@ import static cosc202.andie.ImageAction.target;
 import cosc202.andie.util.LanguageUtil;
 import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
-import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 import javax.swing.Action;
 import javax.swing.ImageIcon;
-import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 
 /**
@@ -42,6 +38,7 @@ public class TransformActions {
         actions.add(new FlipHorizontallyAction(bundle.getString("transform.fliph"), null, bundle.getString("transform.fliph.desc"), KeyEvent.VK_U));
         actions.add(new FlipVerticallyAction(bundle.getString("transform.flipv"), null, bundle.getString("transform.flipv.desc"), KeyEvent.VK_R));
         actions.add(new ImageResizeAction(bundle.getString("transform.resize"), null, bundle.getString("transform.resize.desc"), KeyEvent.VK_R));
+        actions.add(new CropAction("Crop", null, "Crop", KeyEvent.VK_C));
     }
     
     public JMenu createMenu() {
@@ -60,6 +57,31 @@ public class TransformActions {
      *
      * @see ImageOperation 
      */
+    public class CropAction extends ImageAction {      
+        
+        /**
+         * <p>
+         * Create a new flipHorizontally action.
+         * </p>
+         *
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         * null).
+         */
+        CropAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+            super(name, icon, desc, mnemonic);
+        }
+        
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            target.getImage().apply(new FlipImageHorizontally());
+            target.repaint();
+            target.getParent().revalidate();
+        }
+    }
+    
     public class FlipHorizontallyAction extends ImageAction {      
         
         /**
