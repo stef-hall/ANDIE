@@ -27,6 +27,11 @@ public class ImagePanel extends JPanel {
      * The image to display in the ImagePanel.
      */
     private EditableImage image;
+    
+    /**
+     * The current selection preview shown while the user is dragging.
+     */
+    private Rectangle selectionRectangle;
 
     /**
      * <p>
@@ -106,6 +111,33 @@ public class ImagePanel extends JPanel {
         }
         scale = zoomPercent / 100;
     }
+    
+    /**
+     * Get the scale multiplier currently being used to draw the image.
+     *
+     * @return The image scale multiplier.
+     */
+    public double getScaleFactor() {
+        return scale;
+    }
+    
+    /**
+     * Update the current selection preview rectangle.
+     *
+     * @param selectionRectangle The selection rectangle to display.
+     */
+    public void setSelectionRectangle(Rectangle selectionRectangle) {
+        this.selectionRectangle = selectionRectangle;
+        repaint();
+    }
+    
+    /**
+     * Clear any selection preview rectangle.
+     */
+    public void clearSelectionRectangle() {
+        this.selectionRectangle = null;
+        repaint();
+    }
 
     /**
      * <p>
@@ -143,6 +175,13 @@ public class ImagePanel extends JPanel {
             Graphics2D g2 = (Graphics2D) g.create();
             g2.scale(scale, scale);
             g2.drawImage(image.getCurrentImage(), null, 0, 0);
+            if (selectionRectangle != null) {
+                g2.setColor(new Color(255, 255, 255, 80));
+                g2.fill(selectionRectangle);
+                g2.setColor(new Color(0, 102, 204));
+                g2.setStroke(new BasicStroke((float) (2.0 / scale)));
+                g2.draw(selectionRectangle);
+            }
             g2.dispose();
         }
     }
