@@ -83,7 +83,7 @@ public class ColourActions {
         }
         
         fileMenu.add(channelSwapMenu);
-
+        fileMenu.setMnemonic(KeyEvent.VK_C);
         return fileMenu;
     }
 

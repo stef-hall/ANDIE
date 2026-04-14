@@ -40,8 +40,8 @@ public class EditActions {
      */
     public EditActions() {
         actions = new ArrayList<>();
-        actions.add(new UndoAction(bundle.getString("edit.undo"), null, bundle.getString("edit.undo"), KeyEvent.VK_Z));
-        actions.add(new RedoAction(bundle.getString("edit.redo"), null, bundle.getString("edit.redo"), KeyEvent.VK_Y)); 
+        actions.add(new UndoAction(bundle.getString("edit.undo"), null, bundle.getString("edit.undo"), KeyEvent.VK_Z, KeyStroke.getKeyStroke(KeyEvent.VK_Z, KeyEvent.CTRL_DOWN_MASK)));
+        actions.add(new RedoAction(bundle.getString("edit.redo"), null, bundle.getString("edit.redo"), KeyEvent.VK_Y, KeyStroke.getKeyStroke(KeyEvent.VK_Y, KeyEvent.CTRL_DOWN_MASK)));
     }
 
     /**
@@ -57,7 +57,7 @@ public class EditActions {
         for (Action action : actions) {
             editMenu.add(new JMenuItem(action));
         }
-
+        editMenu.setMnemonic(KeyEvent.VK_E);
         return editMenu;
     }
 
@@ -81,8 +81,11 @@ public class EditActions {
          * @param mnemonic A mnemonic key to use as a shortcut (ignored if
          * null).
          */
-        UndoAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+        UndoAction(String name, ImageIcon icon, String desc, Integer mnemonic, KeyStroke keyStroke) {
             super(name, icon, desc, mnemonic);
+            if(keyStroke != null) {
+                putValue(ACCELERATOR_KEY, keyStroke);
+            }
         }
 
         /**
@@ -130,8 +133,11 @@ public class EditActions {
          * @param mnemonic A mnemonic key to use as a shortcut (ignored if
          * null).
          */
-        RedoAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+        RedoAction(String name, ImageIcon icon, String desc, Integer mnemonic, KeyStroke keyStroke) {
             super(name, icon, desc, mnemonic);
+            if(keyStroke != null) {
+                putValue(ACCELERATOR_KEY, keyStroke);
+            }
         }
 
         /**

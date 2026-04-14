@@ -40,8 +40,8 @@ public class ViewActions {
      */
     public ViewActions() {
         actions = new ArrayList<>();
-        actions.add(new ZoomInAction(bundle.getString("view.zoomin"), null, bundle.getString("view.zoomin.desc"), KeyEvent.VK_PLUS));
-        actions.add(new ZoomOutAction(bundle.getString("view.zoomout"), null, bundle.getString("view.zoomout.desc"), KeyEvent.VK_MINUS));
+        actions.add(new ZoomInAction(bundle.getString("view.zoomin"), null, bundle.getString("view.zoomin.desc"), KeyEvent.VK_EQUALS, KeyStroke.getKeyStroke(KeyEvent.VK_EQUALS, KeyEvent.CTRL_DOWN_MASK)));
+        actions.add(new ZoomOutAction(bundle.getString("view.zoomout"), null, bundle.getString("view.zoomout.desc"), KeyEvent.VK_MINUS, KeyStroke.getKeyStroke(KeyEvent.VK_MINUS, KeyEvent.CTRL_DOWN_MASK)));
         actions.add(new ZoomFullAction(bundle.getString("view.zoomfull"), null, bundle.getString("view.zoomfull.desc"), KeyEvent.VK_1));
     }
 
@@ -58,7 +58,7 @@ public class ViewActions {
         for (Action action : actions) {
             viewMenu.add(new JMenuItem(action));
         }
-
+        viewMenu.setMnemonic(KeyEvent.VK_V);
         return viewMenu;
     }
 
@@ -85,8 +85,11 @@ public class ViewActions {
          * @param mnemonic A mnemonic key to use as a shortcut (ignored if
          * null).
          */
-        ZoomInAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+        ZoomInAction(String name, ImageIcon icon, String desc, Integer mnemonic, KeyStroke keyStroke) {
             super(name, icon, desc, mnemonic);
+            if(keyStroke != null){
+                putValue(ACCELERATOR_KEY, keyStroke);
+            }
         }
 
         /**
@@ -133,8 +136,11 @@ public class ViewActions {
          * @param mnemonic A mnemonic key to use as a shortcut (ignored if
          * null).
          */
-        ZoomOutAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+        ZoomOutAction(String name, ImageIcon icon, String desc, Integer mnemonic, KeyStroke keyStroke) {
             super(name, icon, desc, mnemonic);
+            if(keyStroke != null){
+                putValue(ACCELERATOR_KEY, keyStroke);
+            }
         }
 
         /**
