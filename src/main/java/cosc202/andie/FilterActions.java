@@ -47,7 +47,7 @@ public class FilterActions {
         actions.add(new MeanFilterAction(bundle.getString("filter.mean"), null, bundle.getString("filter.mean.desc"), KeyEvent.VK_M));
         actions.add(new SharpenFilterAction(bundle.getString("filter.sharpen"), null, bundle.getString("filter.sharpen.desc"), KeyEvent.VK_S));
         actions.add(new GaussianBlurFilterAction(bundle.getString("filter.gaussian"), null, bundle.getString("filter.gaussian.desc"), KeyEvent.VK_G));
-        actions.add(new MedianFilterAction(bundle.getString("filter.median"), null, bundle.getString("filter.median.desc"), KeyEvent.VK_M));
+        actions.add(new MedianFilterAction(bundle.getString("filter.median"), null, bundle.getString("filter.median.desc"), KeyEvent.VK_D));
 
         embossDirectionActions = new ArrayList<>();
         embossDirectionActions.add(new EmbossFilterAction("N",  null, "Emboss - North",      null, "N"));
@@ -78,19 +78,20 @@ public class FilterActions {
         for(Action action: embossDirectionActions) {
             embossDirectionMenu.add(new JMenuItem(action));
         }
+        embossDirectionMenu.setMnemonic(KeyEvent.VK_E);
 
         JMenu sombelEdgeDetectionMenu = new JMenu(bundle.getString("menu.filter.sombel"));
         for(Action action: sobelEdgeDetectionActions) {
             sombelEdgeDetectionMenu.add(new JMenuItem(action));
         }
-
+        sombelEdgeDetectionMenu.setMnemonic(KeyEvent.VK_H);
         JMenu fileMenu = new JMenu(bundle.getString("menu.filter"));
         for (Action action : actions) {
             fileMenu.add(new JMenuItem(action));
         }
         fileMenu.add(embossDirectionMenu);
         fileMenu.add(sombelEdgeDetectionMenu);
-
+        fileMenu.setMnemonic(KeyEvent.VK_I);
         return fileMenu;
     }
 

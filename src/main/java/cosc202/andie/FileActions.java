@@ -3,6 +3,8 @@ package cosc202.andie;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import cosc202.andie.util.LanguageUtil;
+
+import java.awt.image.Kernel;
 import java.util.*;
 import java.awt.event.*;
 import java.awt.image.BufferedImage;
@@ -45,10 +47,10 @@ public class FileActions {
      */
     public FileActions() {
         actions = new ArrayList<>();
-        actions.add(new FileOpenAction(bundle.getString("file.open"), null, bundle.getString("file.open.desc"), KeyEvent.VK_O));
-        actions.add(new FileSaveAction(bundle.getString("file.save"), null, bundle.getString("file.save.desc"), KeyEvent.VK_S));
+        actions.add(new FileOpenAction(bundle.getString("file.open"), null, bundle.getString("file.open.desc"), KeyEvent.VK_O, KeyStroke.getKeyStroke(KeyEvent.VK_O, KeyEvent.CTRL_DOWN_MASK)));
+        actions.add(new FileSaveAction(bundle.getString("file.save"), null, bundle.getString("file.save.desc"), KeyEvent.VK_S, KeyStroke.getKeyStroke(KeyEvent.VK_S, KeyEvent.CTRL_DOWN_MASK)));
         actions.add(new FileSaveAsAction(bundle.getString("file.saveas"), null, bundle.getString("file.saveas.desc"), KeyEvent.VK_A));
-        actions.add(new FileExitAction(bundle.getString("file.exit"), null, bundle.getString("file.exit.desc"), 0));
+        actions.add(new FileExitAction(bundle.getString("file.exit"), null, bundle.getString("file.exit.desc"), 0, KeyStroke.getKeyStroke(KeyEvent.VK_Q, KeyEvent.CTRL_DOWN_MASK)));
         
         exportOptions = new ArrayList<>();
         exportOptions.add(new FileExport(".PNG", null, ".PNG", 0));
@@ -69,15 +71,14 @@ public class FileActions {
         for(Action action: exportOptions) {
             exportAsMenu.add(new JMenuItem(action));
         }
-        
+        exportAsMenu.setMnemonic(KeyEvent.VK_E);
         JMenu fileMenu = new JMenu(bundle.getString("menu.file"));
 
         for (Action action : actions) {
             fileMenu.add(new JMenuItem(action));
         }
-        
         fileMenu.add(exportAsMenu);
-
+        fileMenu.setMnemonic(KeyEvent.VK_F);
         return fileMenu;
     }
 
@@ -101,8 +102,11 @@ public class FileActions {
          * @param mnemonic A mnemonic key to use as a shortcut (ignored if
          * null).
          */
-        FileOpenAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+        FileOpenAction(String name, ImageIcon icon, String desc, Integer mnemonic, KeyStroke keystroke) {
             super(name, icon, desc, mnemonic);
+            if(keystroke != null) {
+                putValue(ACCELERATOR_KEY, keystroke);
+            }
         }
 
         /**
@@ -158,8 +162,11 @@ public class FileActions {
          * @param mnemonic A mnemonic key to use as a shortcut (ignored if
          * null).
          */
-        FileSaveAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+        FileSaveAction(String name, ImageIcon icon, String desc, Integer mnemonic, KeyStroke keyStroke) {
             super(name, icon, desc, mnemonic);
+            if(keyStroke != null) {
+                putValue(ACCELERATOR_KEY, keyStroke);
+            }
         }
 
         /**
@@ -257,10 +264,12 @@ public class FileActions {
          * @param mnemonic A mnemonic key to use as a shortcut (ignored if
          * null).
          */
-        FileExitAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+        FileExitAction(String name, ImageIcon icon, String desc, Integer mnemonic, KeyStroke keyStroke) {
             super(name, icon);
             putValue(SHORT_DESCRIPTION, desc);
-            putValue(MNEMONIC_KEY, mnemonic);
+            if(keyStroke != null){
+                putValue(ACCELERATOR_KEY, keyStroke);
+            }
         }
 
         /**
@@ -297,7 +306,6 @@ public class FileActions {
          */
         FileExport(String name, ImageIcon icon, String desc, Integer mnemonic){
             super(name, icon, desc, mnemonic);
-            
         }
         
         @Override

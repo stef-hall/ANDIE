@@ -47,7 +47,7 @@ public class TransformActions {
         for (Action action : actions) {
             transformMenu.add(new JMenuItem(action));
         }
-
+        transformMenu.setMnemonic(KeyEvent.VK_T);
         return transformMenu;
     }
     

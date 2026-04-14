@@ -23,8 +23,6 @@ import java.awt.image.Kernel;
  */
 public class SobelEdgeFilter implements ImageOperation, java.io.Serializable {
     private final String type;
-    private final Kernel verticalKernel = new Kernel(3, 3, new float[]{-1 / 2f, -1, -1 / 2f, 0, 0, 0, 1 / 2f, 1f, 1 / 2f});
-    private final Kernel horizontalKernel = new Kernel(3, 3, new float[]{-1 / 2f, 0, 1 / 2f, -1, 0, 1, -1 / 2f, 0, 1 / 2f});
 
     /**
      * Constructs a Sobel-Edge filter with a specified type.
@@ -52,6 +50,8 @@ public class SobelEdgeFilter implements ImageOperation, java.io.Serializable {
      */
     @Override
     public BufferedImage apply(BufferedImage input) {
+        Kernel verticalKernel = new Kernel(3, 3, new float[]{-1 / 2f, -1, -1 / 2f, 0, 0, 0, 1 / 2f, 1f, 1 / 2f});
+        Kernel horizontalKernel = new Kernel(3, 3, new float[]{-1 / 2f, 0, 1 / 2f, -1, 0, 1, -1 / 2f, 0, 1 / 2f});
         BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
 
         if (type.equals("V")) {
