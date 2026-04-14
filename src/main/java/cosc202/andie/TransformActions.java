@@ -38,7 +38,7 @@ public class TransformActions {
         actions.add(new FlipHorizontallyAction(bundle.getString("transform.fliph"), null, bundle.getString("transform.fliph.desc"), KeyEvent.VK_U));
         actions.add(new FlipVerticallyAction(bundle.getString("transform.flipv"), null, bundle.getString("transform.flipv.desc"), KeyEvent.VK_R));
         actions.add(new ImageResizeAction(bundle.getString("transform.resize"), null, bundle.getString("transform.resize.desc"), KeyEvent.VK_R));
-        actions.add(new CropAction("Crop", null, "Crop", KeyEvent.VK_C));
+        actions.add(new CropSelectionAction("Crop", null, "Crop", KeyEvent.VK_C));
     }
     
     public JMenu createMenu() {
@@ -57,7 +57,7 @@ public class TransformActions {
      *
      * @see ImageOperation 
      */
-    public class CropAction extends ImageAction {      
+    public class CropSelectionAction extends ImageAction {      
         
         /**
          * <p>
@@ -70,13 +70,16 @@ public class TransformActions {
          * @param mnemonic A mnemonic key to use as a shortcut (ignored if
          * null).
          */
-        CropAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+        CropSelectionAction(String name, ImageIcon icon, String desc, Integer mnemonic){
             super(name, icon, desc, mnemonic);
+            
         }
         
         @Override
         public void actionPerformed(ActionEvent e) {
-            target.getImage().apply(new FlipImageHorizontally());
+            int[] coords = MouseSelection.select(target);
+            System.out.println(coords);
+            target.getImage().apply(new CropAction());
             target.repaint();
             target.getParent().revalidate();
         }
