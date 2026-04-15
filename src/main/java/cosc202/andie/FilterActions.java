@@ -48,7 +48,9 @@ public class FilterActions {
         actions.add(new SharpenFilterAction(bundle.getString("filter.sharpen"), null, bundle.getString("filter.sharpen.desc"), KeyEvent.VK_S));
         actions.add(new GaussianBlurFilterAction(bundle.getString("filter.gaussian"), null, bundle.getString("filter.gaussian.desc"), KeyEvent.VK_G));
         actions.add(new MedianFilterAction(bundle.getString("filter.median"), null, bundle.getString("filter.median.desc"), KeyEvent.VK_D));
+        actions.add(new RandomScatteringAction(bundle.getString("filter.randomScattering"), null, bundle.getString("filter.randomScattering.desc"), KeyEvent.VK_D));
 
+        
         embossDirectionActions = new ArrayList<>();
         embossDirectionActions.add(new EmbossFilterAction("N",  null, "Emboss - North",      null, "N"));
         embossDirectionActions.add(new EmbossFilterAction("NE", null, "Emboss - North-East", null, "NE"));
@@ -403,6 +405,71 @@ public class FilterActions {
             target.getImage().apply(new SobelEdgeFilter(type));
             target.repaint();
             target.getParent().revalidate();
+        }
+    }
+    
+    public class RandomScatteringAction extends ImageAction {
+
+        /**
+         * <p>
+         * Create a new random scattering action.
+         * </p>
+         *
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         * null).
+         */
+        public RandomScatteringAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        /**
+         * <p>
+         * Callback for when the random scattering filter action is triggered.
+         * </p>
+         *
+         * @param e The event triggering this callback.
+         */
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            int radius = 5; // Default radius
+
+            // Create slider for radius selection
+            JSlider radiusSlider = new JSlider(JSlider.HORIZONTAL, 1, 20, 5);
+            radiusSlider.setMajorTickSpacing(5);
+            radiusSlider.setMinorTickSpacing(1);
+            radiusSlider.setPaintTicks(true);
+            radiusSlider.setPaintLabels(true);
+
+            // Create a label to show current value
+            JLabel valueLabel = new JLabel("Radius: 5");
+
+            // Add change listener to update the label
+            radiusSlider.addChangeListener(event -> {
+                int currentRadius = radiusSlider.getValue();
+                valueLabel.setText("Radius: " + currentRadius);
+            });
+
+            // Create panel with slider
+            JPanel panel = new JPanel(new BorderLayout(10, 10));
+            panel.add(new JLabel("Scattering Radius (1-20):"), BorderLayout.NORTH);
+            panel.add(radiusSlider, BorderLayout.CENTER);
+            panel.add(valueLabel, BorderLayout.SOUTH);
+
+            int option = JOptionPane.showOptionDialog(null, panel,
+                    "Random Scattering",
+                    JOptionPane.OK_CANCEL_OPTION,
+                    JOptionPane.QUESTION_MESSAGE,
+                    null, null, null);
+
+            if (option == JOptionPane.OK_OPTION) {
+                radius = radiusSlider.getValue();
+                target.getImage().apply(new RandomScattering(radius));
+                target.repaint();
+                target.getParent().revalidate();
+            }
         }
     }
 }
