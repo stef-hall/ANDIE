@@ -18,7 +18,7 @@ public class MouseSelection {
     /**
      * Selections smaller than this area are treated as a cancelled drag.
      */
-    private static final int CANCEL_SELECTION_AREA_THRESHOLD = 40;
+    private static final int CANCEL_THRESHOLD = 40;
 
     public static int[] select(ImagePanel imagePanel) {
         if (imagePanel == null || !imagePanel.getImage().hasImage()) {
@@ -60,7 +60,7 @@ public class MouseSelection {
                 Rectangle selection = toRectangle(start, end);
 
                 if (selection.width <= 0 || selection.height <= 0
-                        || selection.width * selection.height < CANCEL_SELECTION_AREA_THRESHOLD) {
+                        || selection.width * selection.height < CANCEL_THRESHOLD) {
                     imagePanel.clearSelectionRectangle();
                     imagePanel.removeMouseListener(this);
                     imagePanel.removeMouseMotionListener(this);

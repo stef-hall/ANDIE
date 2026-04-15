@@ -242,38 +242,30 @@ class EditableImage {
             return false;
         }
 
-        try (ObjectInputStream in = new ObjectInputStream(
-                new FileInputStream(opsFilename))) {
-
+        try (
+            ObjectInputStream in = new ObjectInputStream(new FileInputStream(opsFilename))) {
             Object saved = in.readObject();
+            java.util.Stack<?> currentStack = (java.util.Stack<?>) ops;
+            java.util.Stack<?> savedStack = (java.util.Stack<?>) saved;
+            int SavedSize = savedStack.size();
+            int CurrentSize = currentStack.size();
 
-            System.out.println("=== DEBUG OPS ===");
-
-            // types
-            System.out.println("saved type: " + (saved == null ? "null" : saved.getClass()));
-            System.out.println("current type: " + (ops == null ? "null" : ops.getClass()));
-
-            // sizes (if Stack)
-            if (saved instanceof java.util.Stack && ops instanceof java.util.Stack) {
-                java.util.Stack<?> savedStack = (java.util.Stack<?>) saved;
-                java.util.Stack<?> currentStack = (java.util.Stack<?>) ops;
-
-                System.out.println("saved size: " + savedStack.size());
-                System.out.println("current size: " + currentStack.size());
-
-                // latest op (top of stack)
-                System.out.println("saved top: " + (savedStack.isEmpty() ? "empty" : savedStack.peek()));
-                System.out.println("current top: " + (currentStack.isEmpty() ? "empty" : currentStack.peek()));
-            }
-
-            System.out.println("equals(): " + saved.equals(ops));
-            System.out.println("=================");
-
-            return saved.equals(ops);
+            if (SavedSize == CurrentSize){
+                for (int i=0;i<CurrentSize;i++) {
+                    String SavedOp = savedStack.get(i).getClass().getName();
+                    String CurrentOp = currentStack.get(i).getClass().getName();
+                    
+                    // Check if any mismatchs between operations
+                    if (!SavedOp.equals(CurrentOp)){return false;}
+                }
+                return true;  
+            } else {return false;}
 
         } catch (Exception e) {
-            e.printStackTrace();
-            return false;
+            // e = Can't find saved ops.file
+            // If no current ops made: return true
+            java.util.Stack<?> currentStack = (java.util.Stack<?>) ops;
+            return currentStack.isEmpty();
         }
     }
     /**
