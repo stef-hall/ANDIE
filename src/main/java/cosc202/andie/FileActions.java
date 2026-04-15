@@ -48,7 +48,7 @@ public class FileActions {
     public FileActions() {
         actions = new ArrayList<>();
         actions.add(new FileOpenAction(bundle.getString("file.open"), null, bundle.getString("file.open.desc"), KeyEvent.VK_O, KeyStroke.getKeyStroke(KeyEvent.VK_O, KeyEvent.CTRL_DOWN_MASK)));
-        actions.add(new FileSaveAction(bundle.getString("file.save"), null, bundle.getString("file.save.desc"), KeyEvent.VK_S, KeyStroke.getKeyStroke(KeyEvent.VK_S, KeyEvent.CTRL_DOWN_MASK)));
+        actions.add(new FileSaveAction(bundle.getString("file.save"), new ImageIcon("src/main/resources/saveIcon.png"), bundle.getString("file.save.desc"), KeyEvent.VK_S, KeyStroke.getKeyStroke(KeyEvent.VK_S, KeyEvent.CTRL_DOWN_MASK)));
         actions.add(new FileSaveAsAction(bundle.getString("file.saveas"), null, bundle.getString("file.saveas.desc"), KeyEvent.VK_A));
         actions.add(new FileExitAction(bundle.getString("file.exit"), null, bundle.getString("file.exit.desc"), 0, KeyStroke.getKeyStroke(KeyEvent.VK_Q, KeyEvent.CTRL_DOWN_MASK)));
         
