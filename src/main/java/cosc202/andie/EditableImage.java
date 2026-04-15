@@ -226,14 +226,56 @@ class EditableImage {
         // Write image file based on file extension
         String extension = imageFilename.substring(1 + imageFilename.lastIndexOf(".")).toLowerCase();
         ImageIO.write(original, extension, new File(imageFilename));
-        try ( // Write operations file
+        
+        // Write operations file
+        try ( 
             FileOutputStream fileOut = new FileOutputStream(this.opsFilename);
             ObjectOutputStream objOut = new ObjectOutputStream(fileOut);
             ) {
             objOut.writeObject(this.ops);
         }
     }
+    
+    public boolean checkSaved() {
+        if (opsFilename == null) {
+            System.out.println("opsFilename is null");
+            return false;
+        }
 
+        try (ObjectInputStream in = new ObjectInputStream(
+                new FileInputStream(opsFilename))) {
+
+            Object saved = in.readObject();
+
+            System.out.println("=== DEBUG OPS ===");
+
+            // types
+            System.out.println("saved type: " + (saved == null ? "null" : saved.getClass()));
+            System.out.println("current type: " + (ops == null ? "null" : ops.getClass()));
+
+            // sizes (if Stack)
+            if (saved instanceof java.util.Stack && ops instanceof java.util.Stack) {
+                java.util.Stack<?> savedStack = (java.util.Stack<?>) saved;
+                java.util.Stack<?> currentStack = (java.util.Stack<?>) ops;
+
+                System.out.println("saved size: " + savedStack.size());
+                System.out.println("current size: " + currentStack.size());
+
+                // latest op (top of stack)
+                System.out.println("saved top: " + (savedStack.isEmpty() ? "empty" : savedStack.peek()));
+                System.out.println("current top: " + (currentStack.isEmpty() ? "empty" : currentStack.peek()));
+            }
+
+            System.out.println("equals(): " + saved.equals(ops));
+            System.out.println("=================");
+
+            return saved.equals(ops);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
     /**
      * <p>
      * Save an image to a specified file.

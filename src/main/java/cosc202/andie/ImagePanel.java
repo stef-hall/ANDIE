@@ -60,6 +60,16 @@ public class ImagePanel extends JPanel {
         image = new EditableImage();
         scale = 1.0;
     }
+    
+    
+    public boolean checkSaved(){
+        if (image.hasImage()){
+            return image.checkSaved();
+        } else {
+            return true;
+        }
+    }
+    
 
     /**
      * <p>
