@@ -1,6 +1,8 @@
 package cosc202.andie;
 
 import cosc202.andie.util.LanguageUtil;
+
+import java.awt.*;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -46,6 +48,18 @@ public class DrawActions {
         }
         drawMenu.setMnemonic(KeyEvent.VK_D);
         return drawMenu;
+    }
+
+    public class DrawRectangleAction extends ImageAction {
+
+        public DrawRectangleAction(String name, ImageIcon icon , String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+
+        }
     }
 
 }
