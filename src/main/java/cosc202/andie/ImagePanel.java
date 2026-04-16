@@ -81,6 +81,16 @@ public class ImagePanel extends JPanel {
         isDropHover = false;
         setDropTarget(new DropTarget(this, DnDConstants.ACTION_COPY, new ImageDropTargetListener(), true));
     }
+    
+    
+    public boolean checkSaved(){
+        if (image.hasImage()){
+            return image.checkSaved();
+        } else {
+            return true;
+        }
+    }
+    
 
     /**
      * <p>
