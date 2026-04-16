@@ -1,0 +1,51 @@
+package cosc202.andie;
+
+import cosc202.andie.util.LanguageUtil;
+import java.util.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+/**
+ * <p>
+ * Actions provided by the draw menu.
+ * </p>
+ *
+ * @author Hunter Lynch
+ * @version 1.0
+ */
+public class DrawActions {
+
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
+
+    /**
+     * A list of actions for the Draw menu.
+     */
+    protected ArrayList<Action> actions;
+
+    /**
+     * <p>
+     * Create a set of Draw menu actions.
+     * </p>
+     */
+    public DrawActions() {
+        actions = new ArrayList<>();
+    }
+
+    /**
+     * <p>
+     * Create a menu containing the list of draw actions.
+     * </p>
+     *
+     * @return The draw menu UI element.
+     */
+    public JMenu createMenu() {
+        JMenu drawMenu = new JMenu("Draw");
+
+        for (Action action : actions) {
+            drawMenu.add(new JMenuItem(action));
+        }
+        drawMenu.setMnemonic(KeyEvent.VK_D);
+        return drawMenu;
+    }
+
+}

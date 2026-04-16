@@ -94,6 +94,10 @@ public class Andie {
         TransformActions transformActions = new TransformActions();
         menuBar.add(transformActions.createMenu());
 
+        // Draw actions allow the user to create lines and shapes using their mouse
+        DrawActions drawActions = new DrawActions();
+        menuBar.add(drawActions.createMenu());
+
         frame.setJMenuBar(menuBar);
         frame.pack();
         frame.setVisible(true);
