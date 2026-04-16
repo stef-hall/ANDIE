@@ -60,8 +60,7 @@ public class Andie {
         frame.setPreferredSize(new Dimension(1024, 1024));
         Image image = ImageIO.read(Andie.class.getClassLoader().getResource("icon.png"));
         frame.setIconImage(image);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
+        
         // The main content area is an ImagePanel
         ImagePanel imagePanel = new ImagePanel();
         ImageAction.setTarget(imagePanel);
@@ -94,6 +93,30 @@ public class Andie {
         // Actions that affect the rotation of position of the image
         TransformActions transformActions = new TransformActions();
         menuBar.add(transformActions.createMenu());
+        
+        
+        frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        frame.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                
+                if (!imagePanel.checkSaved()) {
+                    int result = javax.swing.JOptionPane.showConfirmDialog(
+                        frame,
+                        "You have unsaved changes. Exit anyway?",
+                        "Confirm Exit",
+                        javax.swing.JOptionPane.YES_NO_OPTION
+                    );
+
+                    if (result == javax.swing.JOptionPane.YES_OPTION) {
+                        frame.dispose();
+                    }
+                } else {
+                    frame.dispose();
+                }
+                
+            }
+        });
 
         JToolBar toolBar = new JToolBar();
 
