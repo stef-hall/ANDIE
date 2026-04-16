@@ -49,7 +49,7 @@ public class FilterActions {
         actions.add(new GaussianBlurFilterAction(bundle.getString("filter.gaussian"), null, bundle.getString("filter.gaussian.desc"), KeyEvent.VK_G));
         actions.add(new MedianFilterAction(bundle.getString("filter.median"), null, bundle.getString("filter.median.desc"), KeyEvent.VK_D));
         actions.add(new RandomScatteringAction(bundle.getString("filter.randomScattering"), null, bundle.getString("filter.randomScattering.desc"), KeyEvent.VK_D));
-
+        actions.add(new PixelationFilterAction(bundle.getString("filter.pixelation"), null, "filter.pixelation.desc", KeyEvent.VK_P));
         
         embossDirectionActions = new ArrayList<>();
         embossDirectionActions.add(new EmbossFilterAction("N",  null, "Emboss - North",      null, "N"));
@@ -437,25 +437,25 @@ public class FilterActions {
             int radius = 5; // Default radius
 
             // Create slider for radius selection
-            JSlider radiusSlider = new JSlider(JSlider.HORIZONTAL, 1, 20, 5);
-            radiusSlider.setMajorTickSpacing(5);
-            radiusSlider.setMinorTickSpacing(1);
-            radiusSlider.setPaintTicks(true);
-            radiusSlider.setPaintLabels(true);
+            JSlider blockSizeSlider = new JSlider(JSlider.HORIZONTAL, 1, 20, 5);
+            blockSizeSlider.setMajorTickSpacing(5);
+            blockSizeSlider.setMinorTickSpacing(1);
+            blockSizeSlider.setPaintTicks(true);
+            blockSizeSlider.setPaintLabels(true);
 
             // Create a label to show current value
             JLabel valueLabel = new JLabel("Radius: 5");
 
             // Add change listener to update the label
-            radiusSlider.addChangeListener(event -> {
-                int currentRadius = radiusSlider.getValue();
+            blockSizeSlider.addChangeListener(event -> {
+                int currentRadius = blockSizeSlider.getValue();
                 valueLabel.setText("Radius: " + currentRadius);
             });
 
             // Create panel with slider
             JPanel panel = new JPanel(new BorderLayout(10, 10));
             panel.add(new JLabel("Scattering Radius (1-20):"), BorderLayout.NORTH);
-            panel.add(radiusSlider, BorderLayout.CENTER);
+            panel.add(blockSizeSlider, BorderLayout.CENTER);
             panel.add(valueLabel, BorderLayout.SOUTH);
 
             int option = JOptionPane.showOptionDialog(null, panel,
@@ -465,11 +465,82 @@ public class FilterActions {
                     null, null, null);
 
             if (option == JOptionPane.OK_OPTION) {
-                radius = radiusSlider.getValue();
+                radius = blockSizeSlider.getValue();
                 target.getImage().apply(new RandomScattering(radius));
                 target.repaint();
                 target.getParent().revalidate();
             }
         }
     }
+    public class PixelationFilterAction extends ImageAction {
+
+        /**
+         * <p>
+         * Create a new pixelation-filter action.
+         * </p>
+         *
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         * null).
+         */
+        PixelationFilterAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        /**
+         * <p>
+         * Callback for when the pixelation filter action is triggered.
+         * </p>
+         *
+         * <p>
+         * This method is called whenever the PixelationFilterAction is triggered. It
+         * prompts the user for a block size, then applies an appropriately
+         * sized {@link PixelationFilter}.
+         * </p>
+         *
+         * @param e The event triggering this callback.
+         */
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            int blockSize = 5; // Default blockSize
+
+            // Create slider for block size selection
+            JSlider blockSizeSlider = new JSlider(JSlider.HORIZONTAL, 2, 20, 5);
+            blockSizeSlider.setMajorTickSpacing(5);
+            blockSizeSlider.setMinorTickSpacing(1);
+            blockSizeSlider.setPaintTicks(true);
+            blockSizeSlider.setPaintLabels(true);
+
+            // Create a label to show current value
+            JLabel valueLabel = new JLabel("Block Size: 5");
+
+            // Add change listener to update the label
+            blockSizeSlider.addChangeListener(event -> {
+                int currentRadius = blockSizeSlider.getValue();
+                valueLabel.setText("Block Size: " + currentRadius);
+            });
+
+            // Create panel with slider
+            JPanel panel = new JPanel(new BorderLayout(10, 10));
+            panel.add(new JLabel("Block Size (2-20):"), BorderLayout.NORTH);
+            panel.add(blockSizeSlider, BorderLayout.CENTER);
+            panel.add(valueLabel, BorderLayout.SOUTH);
+
+            int option = JOptionPane.showOptionDialog(null, panel,
+                    "Random Scattering",
+                    JOptionPane.OK_CANCEL_OPTION,
+                    JOptionPane.QUESTION_MESSAGE,
+                    null, null, null);
+
+            if (option == JOptionPane.OK_OPTION) {
+                blockSize = blockSizeSlider.getValue();
+                target.getImage().apply(new PixelationFilter(blockSize));
+                target.repaint();
+                target.getParent().revalidate();
+            }
+        }
+    }
+
 }
