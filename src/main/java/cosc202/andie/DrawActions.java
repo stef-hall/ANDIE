@@ -31,6 +31,7 @@ public class DrawActions {
      */
     public DrawActions() {
         actions = new ArrayList<>();
+        actions.add(new DrawRectangleAction("Rectangle", null, "Draw Rectangle", null));
     }
 
     /**
@@ -59,6 +60,20 @@ public class DrawActions {
         @Override
         public void actionPerformed(ActionEvent e) {
 
+            int[] coords = MouseSelection.select(target);
+
+            if(coords == null) {
+                return;
+            }
+
+            Color colour = JColorChooser.showDialog(target, "Choose Colour", Color.BLACK);
+            if(colour == null) {
+                return;
+            }
+
+            DrawRectangle drawRectangle = new DrawRectangle(coords[0], coords[1], coords[2], coords[3], colour);
+
+            target.getImage().apply(drawRectangle);
         }
     }
 
