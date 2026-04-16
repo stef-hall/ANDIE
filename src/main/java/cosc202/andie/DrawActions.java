@@ -71,7 +71,20 @@ public class DrawActions {
                 return;
             }
 
-            DrawRectangle drawRectangle = new DrawRectangle(coords[0], coords[1], coords[2], coords[3], colour);
+            String[] options = {"Empty", "Filled"};
+            String choice = (String) JOptionPane.showInputDialog(
+                    null,
+                    "Choose rectangle style",
+                    "Rectangle style",
+                    JOptionPane.QUESTION_MESSAGE,
+                    null,
+                    options,
+                    options[0]
+            );
+
+            boolean filled = choice.equals("Filled");
+
+            DrawRectangle drawRectangle = new DrawRectangle(coords[0], coords[1], coords[2], coords[3], colour, filled);
 
             target.getImage().apply(drawRectangle);
             target.repaint();

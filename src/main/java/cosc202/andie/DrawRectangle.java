@@ -7,13 +7,15 @@ public class DrawRectangle implements ImageOperation, java.io.Serializable {
 
     private int x1, y1, x2, y2;
     private Color colour;
+    private boolean filled;
 
-    public DrawRectangle(int x1, int y1, int x2, int y2, Color colour) {
+    public DrawRectangle(int x1, int y1, int x2, int y2, Color colour, boolean filled) {
         this.x1 = x1;
         this.y1 = y1;
         this.x2 = x2;
         this.y2 = y2;
         this.colour = colour;
+        this.filled = filled;
     }
 
 
@@ -36,7 +38,11 @@ public class DrawRectangle implements ImageOperation, java.io.Serializable {
 
         g2d.setColor(colour);
 
-        g2d.drawRect(x, y, width ,height);
+        if(filled) {
+            g2d.fillRect(x, y, width, height);
+        } else {
+            g2d.drawRect(x, y, width ,height);
+        }
 
         g2d.dispose();
         return output;
