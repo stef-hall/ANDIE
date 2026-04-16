@@ -38,7 +38,7 @@ public class TransformActions {
         actions.add(new FlipHorizontallyAction(bundle.getString("transform.fliph"), null, bundle.getString("transform.fliph.desc"), KeyEvent.VK_U));
         actions.add(new FlipVerticallyAction(bundle.getString("transform.flipv"), null, bundle.getString("transform.flipv.desc"), KeyEvent.VK_R));
         actions.add(new ImageResizeAction(bundle.getString("transform.resize"), null, bundle.getString("transform.resize.desc"), KeyEvent.VK_R));
-        actions.add(new CropSelectionAction("Crop", null, "Crop", KeyEvent.VK_C));
+        actions.add(new CropSelectionAction(bundle.getString("crop"), null, bundle.getString("crop.desc"), KeyEvent.VK_C));
     }
     
     public JMenu createMenu() {
