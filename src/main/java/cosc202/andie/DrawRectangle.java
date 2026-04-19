@@ -25,7 +25,7 @@ public class DrawRectangle implements ImageOperation, java.io.Serializable {
         BufferedImage output = new BufferedImage(
                 input.getWidth(),
                 input.getHeight(),
-                input.getType()
+                input.TYPE_INT_ARGB
         );
 
         Graphics2D g2d = output.createGraphics();
