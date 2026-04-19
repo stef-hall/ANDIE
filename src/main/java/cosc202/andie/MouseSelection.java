@@ -71,10 +71,10 @@ public class MouseSelection {
                     return;
                 }
 
-                result[0] = selection.x;
-                result[1] = selection.y;
-                result[2] = selection.x + selection.width;
-                result[3] = selection.y + selection.height;
+                result[0] = start.x;
+                result[1] = start.y;
+                result[2] = end.x;
+                result[3] = end.y;
 
                 imagePanel.removeMouseListener(this);
                 imagePanel.removeMouseMotionListener(this);

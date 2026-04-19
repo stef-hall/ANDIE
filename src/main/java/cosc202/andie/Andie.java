@@ -148,6 +148,10 @@ public class Andie {
         zoomOutBtn.setIcon(new ImageIcon(Objects.requireNonNull(Andie.class.getClassLoader().getResource("zoomOut.png"))));
         zoomOutBtn.setHideActionText(true);
 
+        // Draw actions allow the user to create lines and shapes using their mouse
+        DrawActions drawActions = new DrawActions();
+        menuBar.add(drawActions.createMenu());
+
         frame.setJMenuBar(menuBar);
         frame.add(toolBar, BorderLayout.NORTH);
 
