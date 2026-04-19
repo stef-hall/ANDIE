@@ -31,8 +31,9 @@ public class DrawActions {
      */
     public DrawActions() {
         actions = new ArrayList<>();
-        actions.add(new DrawRectangleAction("Rectangle", null, "Draw Rectangle", null));
         actions.add(new DrawLineAction("Line", null, "Draw Line", null));
+        actions.add(new DrawRectangleAction("Rectangle", null, "Draw Rectangle", null));
+        actions.add(new DrawEllipseAction("Ellipse", null, "Draw Ellipse", null));
     }
 
     /**
@@ -50,6 +51,33 @@ public class DrawActions {
         }
         drawMenu.setMnemonic(KeyEvent.VK_D);
         return drawMenu;
+    }
+
+    public class DrawLineAction extends ImageAction {
+
+        public DrawLineAction(String name, ImageIcon icon , String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+
+            int[] coords = MouseSelection.select(target);
+
+            if(coords == null) {
+                return;
+            }
+
+            Color colour = JColorChooser.showDialog(target, "Choose Colour", Color.BLACK);
+            if(colour == null) {
+                return;
+            }
+
+            DrawLine drawLine = new DrawLine(coords[0], coords[1], coords[2], coords[3], colour);
+
+            target.getImage().apply(drawLine);
+            target.repaint();
+        }
     }
 
     public class DrawRectangleAction extends ImageAction {
@@ -92,9 +120,9 @@ public class DrawActions {
         }
     }
 
-    public class DrawLineAction extends ImageAction {
+    public class DrawEllipseAction extends ImageAction {
 
-        public DrawLineAction(String name, ImageIcon icon , String desc, Integer mnemonic) {
+        public DrawEllipseAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
         }
 
@@ -112,11 +140,23 @@ public class DrawActions {
                 return;
             }
 
-            DrawLine drawLine = new DrawLine(coords[0], coords[1], coords[2], coords[3], colour);
+            String[] options = {"Empty", "Filled"};
+            String choice = (String) JOptionPane.showInputDialog(
+                    null,
+                    "Choose rectangle style",
+                    "Rectangle style",
+                    JOptionPane.QUESTION_MESSAGE,
+                    null,
+                    options,
+                    options[0]
+            );
 
-            target.getImage().apply(drawLine);
+            boolean filled = choice.equals("Filled");
+
+            DrawEllipse drawEllipse = new DrawEllipse(coords[0], coords[1], coords[2], coords[3], colour, filled);
+
+            target.getImage().apply(drawEllipse);
             target.repaint();
         }
     }
-
 }
