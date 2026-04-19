@@ -8,14 +8,16 @@ public class DrawEllipse implements ImageOperation, java.io.Serializable {
     private int x1, y1, x2, y2;
     private Color colour;
     private boolean filled;
+    private boolean outlined;
 
-    public DrawEllipse(int x1, int y1, int x2, int y2, Color colour, boolean filled) {
+    public DrawEllipse(int x1, int y1, int x2, int y2, Color colour, boolean filled, boolean outlined) {
         this.x1 = x1;
         this.y1 = y1;
         this.x2 = x2;
         this.y2 = y2;
         this.colour = colour;
         this.filled = filled;
+        this.outlined = outlined;
     }
 
 
@@ -40,7 +42,9 @@ public class DrawEllipse implements ImageOperation, java.io.Serializable {
 
         if(filled) {
             g2d.fillOval(x, y, width, height);
-        } else {
+        }
+
+        if(outlined) {
             g2d.drawOval(x, y, width, height);
         }
 

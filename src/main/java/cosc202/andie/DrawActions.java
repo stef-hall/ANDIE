@@ -100,7 +100,7 @@ public class DrawActions {
                 return;
             }
 
-            String[] options = {"Empty", "Filled"};
+            String[] options = {"Filled", "Outlined", "Both"};
             String choice = (String) JOptionPane.showInputDialog(
                     null,
                     "Choose rectangle style",
@@ -111,9 +111,10 @@ public class DrawActions {
                     options[0]
             );
 
-            boolean filled = choice.equals("Filled");
+            boolean filled = choice.equals("Filled") || choice.equals("Both");
+            boolean outlined = choice.equals("Outlined") || choice.equals("Both");
 
-            DrawRectangle drawRectangle = new DrawRectangle(coords[0], coords[1], coords[2], coords[3], colour, filled);
+            DrawRectangle drawRectangle = new DrawRectangle(coords[0], coords[1], coords[2], coords[3], colour, filled, outlined);
 
             target.getImage().apply(drawRectangle);
             target.repaint();
@@ -140,20 +141,21 @@ public class DrawActions {
                 return;
             }
 
-            String[] options = {"Empty", "Filled"};
+            String[] options = {"Filled", "Outlined", "Both"};
             String choice = (String) JOptionPane.showInputDialog(
                     null,
-                    "Choose rectangle style",
-                    "Rectangle style",
+                    "Choose ellipse style",
+                    "Ellipse style",
                     JOptionPane.QUESTION_MESSAGE,
                     null,
                     options,
                     options[0]
             );
 
-            boolean filled = choice.equals("Filled");
+            boolean filled = choice.equals("Filled") || choice.equals("Both");
+            boolean outlined = choice.equals("Outlined") || choice.equals("Both");
 
-            DrawEllipse drawEllipse = new DrawEllipse(coords[0], coords[1], coords[2], coords[3], colour, filled);
+            DrawEllipse drawEllipse = new DrawEllipse(coords[0], coords[1], coords[2], coords[3], colour, filled, outlined);
 
             target.getImage().apply(drawEllipse);
             target.repaint();
