@@ -330,25 +330,25 @@ public class ColourActions {
         @Override
         public void actionPerformed(ActionEvent e) {
             //intial values
-            int brightness = 0;
-            int contrast = 0;
+            double brightness = 0;
+            double contrast = 0;
             
             //pop-up dialog box to ask user for input
             double min = -100;
             double max = 100;
             JLabel desc = new JLabel("Enter percentage between -100% and 100%");
-            JLabel labelb = new JLabel("Brigthness");
-            JLabel labelc = new JLabel("Contrast");
+            JLabel labelB = new JLabel("Brigthness");
+            JLabel labelC = new JLabel("Contrast");
             SpinnerNumberModel brightnessModel = new SpinnerNumberModel(0, min, max, 1);
             JSpinnerValid brightnessSpinner = new JSpinnerValid(brightnessModel);
             SpinnerNumberModel contrastModel = new SpinnerNumberModel(0, min, max, 1);
             JSpinnerValid contrastSpinner = new JSpinnerValid(contrastModel);
             
             JPanel brightnessPanel = new JPanel(new BorderLayout());
-            brightnessPanel.add(labelb, BorderLayout.NORTH);
+            brightnessPanel.add(labelB, BorderLayout.NORTH);
             brightnessPanel.add(brightnessSpinner, BorderLayout.CENTER);
             JPanel contrastPanel = new JPanel(new BorderLayout());
-            contrastPanel.add(labelc, BorderLayout.NORTH);
+            contrastPanel.add(labelC, BorderLayout.NORTH);
             contrastPanel.add(contrastSpinner, BorderLayout.CENTER);
             JPanel mainPanel = new JPanel(new BorderLayout());
             mainPanel.add(desc, BorderLayout.NORTH);
@@ -362,11 +362,11 @@ public class ColourActions {
                 if (option == JOptionPane.CANCEL_OPTION) {
                     return;
                 } else if (option == JOptionPane.OK_OPTION) {
-                    brightness = brightnessModel.getNumber().intValue();
+                    brightness = brightnessModel.getNumber().doubleValue();
                     if ( min > brightness || brightness > max ) {
                         brightnessSpinner.OORerror(min, max);
                     } else {break;}
-                    contrast = contrastModel.getNumber().intValue();
+                    contrast = contrastModel.getNumber().doubleValue();
                     if ( min > contrast || contrast > max ) {
                         contrastSpinner.OORerror(min, max);
                     } else {break;}
