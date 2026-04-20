@@ -1,6 +1,18 @@
 package cosc202.andie;
 
 import java.awt.*;
+import cosc202.andie.util.LanguageUtil;
+import java.util.ResourceBundle;
+import java.awt.datatransfer.DataFlavor;
+import java.awt.datatransfer.Transferable;
+import java.awt.dnd.DnDConstants;
+import java.awt.dnd.DropTarget;
+import java.awt.dnd.DropTargetAdapter;
+import java.awt.dnd.DropTargetDragEvent;
+import java.awt.dnd.DropTargetDropEvent;
+import java.awt.dnd.DropTargetEvent;
+import java.io.File;
+import java.util.List;
 import javax.swing.*;
 
 /**
@@ -22,6 +34,8 @@ import javax.swing.*;
  * @version 1.0
  */
 public class ImagePanel extends JPanel {
+    
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
     /**
      * The image to display in the ImagePanel.
@@ -32,6 +46,11 @@ public class ImagePanel extends JPanel {
      * The current selection preview shown while the user is dragging.
      */
     private Rectangle selectionRectangle;
+    
+    /**
+     * True while a valid file drag is hovering over this panel.
+     */
+    private boolean isDropHover;
 
     /**
      * <p>
@@ -59,7 +78,19 @@ public class ImagePanel extends JPanel {
     public ImagePanel() {
         image = new EditableImage();
         scale = 1.0;
+        isDropHover = false;
+        setDropTarget(new DropTarget(this, DnDConstants.ACTION_COPY, new ImageDropTargetListener(), true));
     }
+    
+    
+    public boolean checkSaved(){
+        if (image.hasImage()){
+            return image.checkSaved();
+        } else {
+            return true;
+        }
+    }
+    
 
     /**
      * <p>
@@ -171,8 +202,8 @@ public class ImagePanel extends JPanel {
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
+        Graphics2D g2 = (Graphics2D) g.create();
         if (image.hasImage()) {
-            Graphics2D g2 = (Graphics2D) g.create();
             g2.scale(scale, scale);
             g2.drawImage(image.getCurrentImage(), null, 0, 0);
             if (selectionRectangle != null) {
@@ -182,7 +213,123 @@ public class ImagePanel extends JPanel {
                 g2.setStroke(new BasicStroke((float) (2.0 / scale)));
                 g2.draw(selectionRectangle);
             }
-            g2.dispose();
+        } else {
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+
+            int margin = 15;
+            int width = Math.max(120, getWidth() - margin * 2);
+            int height = Math.max(120, getHeight() - margin * 2);
+
+            Color borderColor = isDropHover ? new Color(150, 195, 245) : new Color(100, 100, 100);
+            Color textColor = isDropHover ? new Color(105, 150, 255) : new Color(50, 50, 50);
+            g2.setColor(borderColor);
+            g2.setStroke(new BasicStroke(2f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_ROUND, 6f, new float[]{8f, 8f}, 0f));
+            g2.drawRoundRect(margin, margin, width, height, 16, 16);
+
+            String line1 = bundle.getString("drag.and.drop.title");
+            String line2 = bundle.getString("drag.and.drop.subtitle");
+
+            Font base = g2.getFont();
+            Font titleFont = base.deriveFont(Font.PLAIN, 18f);
+            Font subFont = base.deriveFont(Font.PLAIN, 12f);
+            FontMetrics fm1 = g2.getFontMetrics(titleFont);
+            FontMetrics fm2 = g2.getFontMetrics(subFont);
+            int centerX = getWidth() / 2;
+            int centerY = getHeight() / 2;
+
+            g2.setColor(textColor);
+            g2.setFont(titleFont);
+            g2.drawString(line1, centerX - fm1.stringWidth(line1) / 2, centerY - 6);
+            g2.setFont(subFont);
+            g2.drawString(line2, centerX - fm2.stringWidth(line2) / 2, centerY + 18);
+        }
+        g2.dispose();
+    }
+
+    /**
+     * Handles dragging and dropping files onto the image panel.
+     */
+    private void setDropHover(boolean dropHover) {
+        if (this.isDropHover != dropHover) {
+            this.isDropHover = dropHover;
+            repaint();
+        }
+    }
+
+    private class ImageDropTargetListener extends DropTargetAdapter {
+
+        /**
+         * Check whether the transfer includes a file list.
+         *
+         * @param support The transfer support object.
+         * @return True when file-drop data is available.
+         */
+        @Override
+        public void dragEnter(DropTargetDragEvent dtde) {
+            if (dtde.isDataFlavorSupported(DataFlavor.javaFileListFlavor)) {
+                dtde.acceptDrag(DnDConstants.ACTION_COPY);
+                setDropHover(true);
+            } else {
+                dtde.rejectDrag();
+                setDropHover(false);
+            }
+        }
+
+        /**
+         * Import the first dropped file as the image to open.
+         *
+         * @param support The transfer support object.
+         * @return True if an image was opened successfully.
+         */
+        @Override
+        public void dragOver(DropTargetDragEvent dtde) {
+            if (dtde.isDataFlavorSupported(DataFlavor.javaFileListFlavor)) {
+                dtde.acceptDrag(DnDConstants.ACTION_COPY);
+                setDropHover(true);
+            } else {
+                dtde.rejectDrag();
+                setDropHover(false);
+            }
+        }
+
+        @Override
+        public void dragExit(DropTargetEvent dte) {
+            setDropHover(false);
+        }
+
+        @Override
+        public void drop(DropTargetDropEvent dtde) {
+            setDropHover(false);
+            if (!dtde.isDataFlavorSupported(DataFlavor.javaFileListFlavor)) {
+                dtde.rejectDrop();
+                return;
+            }
+
+            dtde.acceptDrop(DnDConstants.ACTION_COPY);
+            try {
+                Transferable transferable = dtde.getTransferable();
+                @SuppressWarnings("unchecked")
+                List<File> droppedFiles = (List<File>) transferable
+                        .getTransferData(DataFlavor.javaFileListFlavor);
+                if (droppedFiles.isEmpty()) {
+                    dtde.dropComplete(false);
+                    return;
+                }
+
+                File droppedFile = droppedFiles.get(0);
+                getImage().open(droppedFile.getCanonicalPath());
+                repaint();
+                revalidate();
+                if (getParent() != null) {
+                    getParent().revalidate();
+                }
+                dtde.dropComplete(true);
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(ImagePanel.this, "Please choose a PNG or JPG", "Error",
+                        JOptionPane.ERROR_MESSAGE);
+                dtde.dropComplete(false);
+            }
         }
     }
 }
