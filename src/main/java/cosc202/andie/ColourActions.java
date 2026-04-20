@@ -48,6 +48,8 @@ public class ColourActions {
         actions.add(new ConvertToGreyAction(bundle.getString("colour.greyscale"), null, bundle.getString("colour.greyscale.desc"), KeyEvent.VK_G));
         actions.add(new ImageInversionAction(bundle.getString("colour.invert"), null, bundle.getString("colour.invert.desc"), KeyEvent.VK_I));
         actions.add(new ImageThresholdingAction(bundle.getString("colour.threshold"), null, bundle.getString("colour.threshold.desc"), KeyEvent.VK_T));
+        actions.add(new BrightnessAction(bundle.getString("colour.brightness"), null, bundle.getString("colour.brightness.desc"), KeyEvent.VK_T));
+        actions.add(new ContrastAction(bundle.getString("colour.contrast"), null, bundle.getString("colour.contrast.desc"), KeyEvent.VK_T));
 
 
         // List of actions in the channel swap category
@@ -294,6 +296,152 @@ public class ColourActions {
             target.repaint();
             target.getParent().revalidate();
 
+        }
+    }
+    
+    /**
+     * <p>
+     * Action to apply brightness adjustment to an image.
+     * </p>
+     *
+     * @see BrightnessAndContrast
+     */
+    public class BrightnessAction extends ImageAction{
+        
+        /**
+         * <p>
+         * Create a new brightness action.
+         * </p>
+         *
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         * null).
+         */
+        BrightnessAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+            super(name, icon, desc, mnemonic);
+        }
+        
+        /**
+         * <p>
+         * Callback for when the Brightness action is triggered.
+         * </p>
+         *
+         * <p>
+         * This method is called whenever the BrightnessAction is triggered.
+         * It adjusts the brightness of an image according to user input.
+         * </p>
+         *
+         * @param e The event triggering this callback.
+         */
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            //intial value
+            double brightness = 0;
+            
+            //pop-up dialog box to ask user for input
+            double min = -100;
+            double max = 100;
+            JLabel desc = new JLabel(bundle.getString("colour.brightness.prompt"));
+            SpinnerNumberModel brightnessModel = new SpinnerNumberModel(0, min, max, 1);
+            JSpinnerValid brightnessSpinner = new JSpinnerValid(brightnessModel);
+            
+            JPanel panel = new JPanel(new BorderLayout());
+            panel.add(desc, BorderLayout.NORTH);
+            panel.add(brightnessSpinner, BorderLayout.CENTER);
+            
+            while (true) {
+                int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("colour.brightness"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+                // Check the return value from the dialog box.
+                if (option == JOptionPane.CANCEL_OPTION) {
+                    return;
+                } else if (option == JOptionPane.OK_OPTION) {
+                    brightness = brightnessModel.getNumber().doubleValue();
+                    if ( min > brightness || brightness > max ) {
+                        brightnessSpinner.OORerror(min, max);
+                    } else {break;}
+                }
+            }
+            
+            // Create and apply the filter
+            target.getImage().apply(new BrightnessAndContrast(brightness, 0));
+            target.repaint();
+            target.getParent().revalidate();
+        }
+    }
+    
+    /**
+     * <p>
+     * Action to contrast adjustment to an image.
+     * </p>
+     *
+     * @see ImageThresholding
+     */
+    public class ContrastAction extends ImageAction{
+        
+        /**
+         * <p>
+         * Create a new Contrast action.
+         * </p>
+         *
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         * null).
+         */
+        ContrastAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+            super(name, icon, desc, mnemonic);
+        }
+        
+        /**
+         * <p>
+         * Callback for when the Contrast action is triggered.
+         * </p>
+         *
+         * <p>
+         * This method is called whenever the ContrastAction is triggered.
+         * It adjusts the contrast of the image according to user input.
+         * </p>
+         *
+         * @param e The event triggering this callback.
+         */
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            //intial values
+            double contrast = 0;
+            
+            //pop-up dialog box to ask user for input
+            double min = -100;
+            double max = 100;
+            JLabel desc = new JLabel(bundle.getString("colour.contrast.prompt"));
+            SpinnerNumberModel contrastModel = new SpinnerNumberModel(0, min, max, 1);
+            JSpinnerValid contrastSpinner = new JSpinnerValid(contrastModel);
+            
+            JPanel panel = new JPanel(new BorderLayout());
+            panel.add(desc, BorderLayout.NORTH);
+            panel.add(contrastSpinner, BorderLayout.CENTER);
+            
+            while (true) {
+                int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("colour.contrast"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+                // Check the return value from the dialog box.
+                if (option == JOptionPane.CANCEL_OPTION) {
+                    return;
+                } else if (option == JOptionPane.OK_OPTION) {
+                    contrast = contrastModel.getNumber().doubleValue();
+                    if ( min > contrast || contrast > max ) {
+                        contrastSpinner.OORerror(min, max);
+                    } else {break;}
+                }
+            }
+            
+            // Create and apply the filter
+            target.getImage().apply(new BrightnessAndContrast(0, contrast));
+            target.repaint();
+            target.getParent().revalidate();
         }
     }
 }
