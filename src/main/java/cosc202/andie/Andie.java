@@ -152,6 +152,54 @@ public class Andie {
         DrawActions drawActions = new DrawActions();
         menuBar.add(drawActions.createMenu());
 
+                    if (result == javax.swing.JOptionPane.YES_OPTION) {
+                        frame.dispose();
+                    }
+                } else {
+                    frame.dispose();
+                }
+                
+            }
+        });
+
+        JToolBar toolBar = new JToolBar();
+
+        JButton openBtn = toolBar.add(fileActions.actions.getFirst());
+        openBtn.setIcon(new ImageIcon(Objects.requireNonNull(Andie.class.getClassLoader().getResource("openFile.png"))));
+        openBtn.setHideActionText(true);
+
+        JButton saveBtn = toolBar.add(fileActions.actions.get(1));
+        saveBtn.setIcon(new ImageIcon(Objects.requireNonNull(Andie.class.getClassLoader().getResource("saveFile.png"))));
+        saveBtn.setHideActionText(true);
+
+        JButton saveAsBtn = toolBar.add(fileActions.actions.get(2));
+        saveAsBtn.setIcon(new ImageIcon(Objects.requireNonNull(Andie.class.getClassLoader().getResource("saveFileAs.png"))));
+        saveAsBtn.setHideActionText(true);
+
+        JButton undoBtn = toolBar.add(editActions.actions.getFirst());
+        undoBtn.setIcon(new ImageIcon(Objects.requireNonNull(Andie.class.getClassLoader().getResource("undo.png"))));
+        undoBtn.setHideActionText(true);
+
+        JButton redoBtn = toolBar.add(editActions.actions.get(1));
+        redoBtn.setIcon(new ImageIcon(Objects.requireNonNull(Andie.class.getClassLoader().getResource("redo.png"))));
+        redoBtn.setHideActionText(true);
+
+        JButton zoomInBtn = toolBar.add(viewActions.actions.getFirst());
+        zoomInBtn.setIcon(new ImageIcon(Objects.requireNonNull(Andie.class.getClassLoader().getResource("zoomIn.png"))));
+        zoomInBtn.setHideActionText(true);
+
+        JButton zoomOutBtn = toolBar.add(viewActions.actions.get(1));
+        zoomOutBtn.setIcon(new ImageIcon(Objects.requireNonNull(Andie.class.getClassLoader().getResource("zoomOut.png"))));
+        zoomOutBtn.setHideActionText(true);
+
+        // Draw actions allow the user to create lines and shapes using their mouse
+        DrawActions drawActions = new DrawActions();
+        menuBar.add(drawActions.createMenu());
+
+        //Actions that record and apply a macro
+        MacroActions macroActions = new MacroActions();
+        menuBar.add(macroActions.createMenu());
+        
         frame.setJMenuBar(menuBar);
         frame.add(toolBar, BorderLayout.NORTH);
 
