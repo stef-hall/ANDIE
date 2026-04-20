@@ -228,14 +228,48 @@ class EditableImage {
         // Write image file based on file extension
         String extension = imageFilename.substring(1 + imageFilename.lastIndexOf(".")).toLowerCase();
         ImageIO.write(original, extension, new File(imageFilename));
-        try ( // Write operations file
+        
+        // Write operations file
+        try ( 
             FileOutputStream fileOut = new FileOutputStream(this.opsFilename);
             ObjectOutputStream objOut = new ObjectOutputStream(fileOut);
             ) {
             objOut.writeObject(this.ops);
         }
     }
+    
+    public boolean checkSaved() {
+        if (opsFilename == null) {
+            System.out.println("opsFilename is null");
+            return false;
+        }
 
+        try (
+            ObjectInputStream in = new ObjectInputStream(new FileInputStream(opsFilename))) {
+            Object saved = in.readObject();
+            java.util.Stack<?> currentStack = (java.util.Stack<?>) ops;
+            java.util.Stack<?> savedStack = (java.util.Stack<?>) saved;
+            int SavedSize = savedStack.size();
+            int CurrentSize = currentStack.size();
+
+            if (SavedSize == CurrentSize){
+                for (int i=0;i<CurrentSize;i++) {
+                    String SavedOp = savedStack.get(i).getClass().getName();
+                    String CurrentOp = currentStack.get(i).getClass().getName();
+                    
+                    // Check if any mismatchs between operations
+                    if (!SavedOp.equals(CurrentOp)){return false;}
+                }
+                return true;  
+            } else {return false;}
+
+        } catch (Exception e) {
+            // e = Can't find saved ops.file
+            // If no current ops made: return true
+            java.util.Stack<?> currentStack = (java.util.Stack<?>) ops;
+            return currentStack.isEmpty();
+        }
+    }
     /**
      * <p>
      * Save an image to a specified file.
