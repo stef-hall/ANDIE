@@ -8,8 +8,6 @@ import java.io.*;
 import java.awt.image.*;
 import javax.imageio.*;
 import javax.swing.JOptionPane;
-import cosc202.andie.Macro;
-
 
 /**
  * <p>
@@ -294,6 +292,23 @@ class EditableImage {
 
     /**
      * <p>
+     * Apply an {@link ImageOperation} to this image.
+     * </p>
+     *
+     * @param op The operation to apply.
+     */
+    public void apply(ImageOperation op) {
+        try {
+        current = op.apply(current); //returns buffered image
+        ops.add(op);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(null,bundle.getString("no.image.msg"),bundle.getString("no.image.error"),JOptionPane.ERROR_MESSAGE);
+        }
+        
+    }
+
+    /**
+     * <p>
      * Undo the last {@link ImageOperation} applied to the image.
      * </p>
      */
@@ -366,31 +381,6 @@ class EditableImage {
         current = deepCopy(original);
         for (ImageOperation op : ops) {
             current = op.apply(current);
-        }
-    }
-    
-    /**
- * <p>
- * Apply an {@link ImageOperation} to this image.
- * </p>
- *
- * @param op The operation to apply.
- */
-    public void apply(ImageOperation op) {
-        try {
-            // Record for macro if recording is active
-            Macro macro = Macro.getInstance();
-            if (macro.isRecording()) {
-                macro.recordOperation(op);
-            }
-
-            current = op.apply(current);
-            ops.add(op);
-            // Clear redo stack when new operation is applied
-            redoOps.clear();
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(null, bundle.getString("no.image.msg"),
-                    bundle.getString("no.image.error"), JOptionPane.ERROR_MESSAGE);
         }
     }
 
