@@ -93,7 +93,11 @@ public class Andie {
         // Actions that affect the rotation of position of the image
         TransformActions transformActions = new TransformActions();
         menuBar.add(transformActions.createMenu());
-
+        
+        //Actions that record and apply a macro
+        MacroActions macroActions = new MacroActions();
+        menuBar.add(macroActions.createMenu());
+        
         frame.setJMenuBar(menuBar);
         frame.pack();
         frame.setVisible(true);
