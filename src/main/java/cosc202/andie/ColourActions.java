@@ -299,11 +299,18 @@ public class ColourActions {
         }
     }
     
+    /**
+     * <p>
+     * Action to apply brightness adjustment to an image.
+     * </p>
+     *
+     * @see BrightnessAndContrast
+     */
     public class BrightnessAction extends ImageAction{
         
         /**
          * <p>
-         * Create a new BrightnessAndContrast action.
+         * Create a new brightness action.
          * </p>
          *
          * @param name The name of the action (ignored if null).
@@ -318,19 +325,19 @@ public class ColourActions {
         
         /**
          * <p>
-         * Callback for when the BrightnessAndContrast action is triggered.
+         * Callback for when the Brightness action is triggered.
          * </p>
          *
          * <p>
-         * This method is called whenever the BrightnessAndContrastAction is triggered.
-         * It changes the brightness and contrast of the image according to user input.
+         * This method is called whenever the BrightnessAction is triggered.
+         * It adjusts the brightness of an image according to user input.
          * </p>
          *
          * @param e The event triggering this callback.
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-            //intial values
+            //intial value
             double brightness = 0;
             
             //pop-up dialog box to ask user for input
@@ -365,11 +372,18 @@ public class ColourActions {
         }
     }
     
+    /**
+     * <p>
+     * Action to contrast adjustment to an image.
+     * </p>
+     *
+     * @see ImageThresholding
+     */
     public class ContrastAction extends ImageAction{
         
         /**
          * <p>
-         * Create a new BrightnessAndContrast action.
+         * Create a new Contrast action.
          * </p>
          *
          * @param name The name of the action (ignored if null).
@@ -384,12 +398,12 @@ public class ColourActions {
         
         /**
          * <p>
-         * Callback for when the BrightnessAndContrast action is triggered.
+         * Callback for when the Contrast action is triggered.
          * </p>
          *
          * <p>
-         * This method is called whenever the BrightnessAndContrastAction is triggered.
-         * It changes the brightness and contrast of the image according to user input.
+         * This method is called whenever the ContrastAction is triggered.
+         * It adjusts the contrast of the image according to user input.
          * </p>
          *
          * @param e The event triggering this callback.
