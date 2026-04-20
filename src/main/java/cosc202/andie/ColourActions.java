@@ -48,8 +48,8 @@ public class ColourActions {
         actions.add(new ConvertToGreyAction(bundle.getString("colour.greyscale"), null, bundle.getString("colour.greyscale.desc"), KeyEvent.VK_G));
         actions.add(new ImageInversionAction(bundle.getString("colour.invert"), null, bundle.getString("colour.invert.desc"), KeyEvent.VK_I));
         actions.add(new ImageThresholdingAction(bundle.getString("colour.threshold"), null, bundle.getString("colour.threshold.desc"), KeyEvent.VK_T));
-        actions.add(new BrightnessAction("Brightness", null, "Changes brightness", KeyEvent.VK_T));
-        actions.add(new ContrastAction("Contrast", null, "Changes contrast", KeyEvent.VK_T));
+        actions.add(new BrightnessAction(bundle.getString("colour.brightness"), null, bundle.getString("colour.brightness.desc"), KeyEvent.VK_T));
+        actions.add(new ContrastAction(bundle.getString("colour.contrast"), null, bundle.getString("colour.contrast.desc"), KeyEvent.VK_T));
 
 
         // List of actions in the channel swap category
@@ -336,7 +336,7 @@ public class ColourActions {
             //pop-up dialog box to ask user for input
             double min = -100;
             double max = 100;
-            JLabel desc = new JLabel("Enter percentage between -100% and 100%");
+            JLabel desc = new JLabel(bundle.getString("colour.brightness.prompt"));
             SpinnerNumberModel brightnessModel = new SpinnerNumberModel(0, min, max, 1);
             JSpinnerValid brightnessSpinner = new JSpinnerValid(brightnessModel);
             
@@ -345,7 +345,7 @@ public class ColourActions {
             panel.add(brightnessSpinner, BorderLayout.CENTER);
             
             while (true) {
-                int option = JOptionPane.showOptionDialog(null, panel, "Brightness", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+                int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("colour.brightness"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
                 // Check the return value from the dialog box.
                 if (option == JOptionPane.CANCEL_OPTION) {
@@ -402,7 +402,7 @@ public class ColourActions {
             //pop-up dialog box to ask user for input
             double min = -100;
             double max = 100;
-            JLabel desc = new JLabel("Enter percentage between -100% and 100%");
+            JLabel desc = new JLabel(bundle.getString("colour.contrast.prompt"));
             SpinnerNumberModel contrastModel = new SpinnerNumberModel(0, min, max, 1);
             JSpinnerValid contrastSpinner = new JSpinnerValid(contrastModel);
             
@@ -411,7 +411,7 @@ public class ColourActions {
             panel.add(contrastSpinner, BorderLayout.CENTER);
             
             while (true) {
-                int option = JOptionPane.showOptionDialog(null, panel, "Contrast", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+                int option = JOptionPane.showOptionDialog(null, panel, bundle.getString("colour.contrast"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
                 // Check the return value from the dialog box.
                 if (option == JOptionPane.CANCEL_OPTION) {
