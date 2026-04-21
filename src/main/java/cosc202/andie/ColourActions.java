@@ -377,7 +377,7 @@ public class ColourActions {
      * Action to contrast adjustment to an image.
      * </p>
      *
-     * @see ImageThresholding
+     * @see BrightnessAndContrast
      */
     public class ContrastAction extends ImageAction{
         
@@ -444,4 +444,52 @@ public class ColourActions {
             target.getParent().revalidate();
         }
     }
+    
+   /**
+     * <p>
+     * Action to apply a contrast mask to an image.
+     * </p>
+     *
+     * @see ContrastMask
+     */
+    public class ContrastMaskAction extends ImageAction {
+
+        /**
+         * <p>
+         * Create a new contrast mask action.
+         * </p>
+         *
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         * null).
+         */
+        ContrastMaskAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        /**
+         * <p>
+         * Callback for when the contrast mask action is triggered.
+         * </p>
+         *
+         * <p>
+         * This method is called whenever the ContrastMaskAction is triggered.
+         * It applies a contrast mask.
+         * </p>
+         *
+         * @param e The event triggering this callback.
+         */
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            int radius = 0;
+            int strength = 0;
+            
+            target.getImage().apply(new ContrastMask(radius, strength));
+            target.repaint();
+            target.getParent().revalidate();
+        }
+
+    } 
 }
