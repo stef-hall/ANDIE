@@ -299,12 +299,21 @@ class EditableImage {
      */
     public void apply(ImageOperation op) {
         try {
-        current = op.apply(current); //returns buffered image
-        ops.add(op);
+            // Record for macro if recording is active
+            Macro macro = Macro.getInstance();
+            if (macro.isRecording()) {
+                macro.recordOperation(op);
+                System.out.println("Recording operation for macro: " + op.getClass().getSimpleName());
+            }
+
+            current = op.apply(current);
+            ops.add(op);
+            // Clear redo stack when new operation is applied
+            redoOps.clear();
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(null,bundle.getString("no.image.msg"),bundle.getString("no.image.error"),JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, bundle.getString("no.image.msg"),
+                    bundle.getString("no.image.error"), JOptionPane.ERROR_MESSAGE);
         }
-        
     }
 
     /**

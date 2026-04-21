@@ -151,6 +151,10 @@ public class Andie {
         // Draw actions allow the user to create lines and shapes using their mouse
         DrawActions drawActions = new DrawActions();
         menuBar.add(drawActions.createMenu());
+        
+        // Macro actions allow the user to record and apply a macro
+        MacroActions macroActions = new MacroActions();
+        menuBar.add(macroActions.createMenu());
 
         frame.setJMenuBar(menuBar);
         frame.add(toolBar, BorderLayout.NORTH);
