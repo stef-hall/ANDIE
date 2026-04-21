@@ -53,37 +53,35 @@ public class ContrastMask implements ImageOperation, java.io.Serializable{
         ConvertToGrey ctg = new ConvertToGrey();
         deepCopy = ctg.apply(deepCopy);
         
-        //invert
+        //invert channels so now we have a black and white negative
         ImageInversion invert = new ImageInversion();
         deepCopy = invert.apply(deepCopy);
         
-        //gaussian blur
+        //blur the mask
         GaussianBlurFilter gb = new GaussianBlurFilter(radius);
         deepCopy = gb.apply(deepCopy);
-        
-        //changes transparency (uses strength datafield)
         
         //blend
         for (int y = 0; y < input.getHeight(); y++) { 
             for (int x = 0; x < input.getWidth(); x++) { 
                 
-                //gets values of each channel
+                //gets values of each channel from original
                 int argb = input.getRGB(x, y); 
                 int a = (argb & 0xFF000000) >>> 24; 
-                int r = (argb & 0x00FF0000) >> 16; 
-                int g = (argb & 0x0000FF00) >> 8; 
-                int b = (argb & 0x000000FF);
+                double r = ((argb & 0x00FF0000) >> 16)/255.0; 
+                double g = ((argb & 0x0000FF00) >> 8)/255.0; 
+                double b = ((argb & 0x000000FF))/255.0;
 
-                //gets values of each channel
+                //gets values of each channel from mask
                 int maskARGB = deepCopy.getRGB(x, y); 
-                int maskA = ((maskARGB & 0xFF000000) >>> 24)*(strength/10); 
-                int maskR = (maskARGB & 0x00FF0000) >> 16; 
-                int maskG = (maskARGB & 0x0000FF00) >> 8; 
-                int maskB = (maskARGB & 0x000000FF);               
+                double maskA = ((maskARGB & 0xFF000000) >>> 24)*(strength/100.0);//do i need to change the strength here?
+                double maskR = ((maskARGB & 0x00FF0000) >> 16)/255.0; 
+                double maskG = ((maskARGB & 0x0000FF00) >> 8)/255.0; 
+                double maskB = (maskARGB & 0x000000FF)/255.0;               
                 
-                int newR = blend(r/255, maskR/255, maskA);
-                int newG = blend(g/255, maskG/255, maskA);
-                int newB = blend(b/255, maskB/255, maskA);
+                int newR = blend(r, maskR, maskA);
+                int newG = blend(g, maskG, maskA);
+                int newB = blend(b, maskB, maskA);
                 
                 //rebuild pixel values
                 argb = (a << 24) | (newR << 16) | (newG << 8) | newB;
@@ -108,11 +106,11 @@ public class ContrastMask implements ImageOperation, java.io.Serializable{
      * @param maskAlpha opacity of the mask
      * @return blended value of the channel
      */
-    public int blend(int baseValue, int maskValue, int maskAlpha){
-        int blendedValue = (1 - 2*maskValue)*((int)Math.pow(baseValue, 2))+2*maskValue*baseValue;
-        int weight = maskAlpha/255;
-        int weightedValue = blendedValue * weight + baseValue * (1 - weight);
-        return weightedValue;
+    public int blend(double baseValue, double maskValue, double maskAlpha){
+        double blendedValue = (1 - 2*maskValue)*(Math.pow(baseValue, 2))+2*maskValue*baseValue;
+        double weight = maskAlpha/255.0;
+        double weightedValue = blendedValue * weight + baseValue * (1 - weight);
+        return (int)(weightedValue*255);
     }
     
 }
