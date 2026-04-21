@@ -50,6 +50,7 @@ public class ColourActions {
         actions.add(new ImageThresholdingAction(bundle.getString("colour.threshold"), null, bundle.getString("colour.threshold.desc"), KeyEvent.VK_T));
         actions.add(new BrightnessAction(bundle.getString("colour.brightness"), null, bundle.getString("colour.brightness.desc"), KeyEvent.VK_T));
         actions.add(new ContrastAction(bundle.getString("colour.contrast"), null, bundle.getString("colour.contrast.desc"), KeyEvent.VK_T));
+        actions.add(new ContrastMaskAction("Contrast Mask", null, "Applys a contrast mask", KeyEvent.VK_T));
 
 
         // List of actions in the channel swap category
@@ -483,8 +484,61 @@ public class ColourActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-            int radius = 0;
+            //default values
+            int radius = 1;
             int strength = 0;
+            
+            //pop-up dialog box to ask user for input
+            double minR = 1;
+            double maxR = 10;
+            JLabel radiusLabel = new JLabel("Enter blur radius between 1 and 10");
+            SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, minR, maxR, 1);
+            JSpinnerValid radiusSpinner = new JSpinnerValid(radiusModel);
+            
+            double minS = 1;
+            double maxS = 100;
+            JLabel strengthLabel = new JLabel("Enter strength 1 and 100");
+            SpinnerNumberModel strengthModel = new SpinnerNumberModel(1, minS, maxS, 1);
+            JSpinnerValid strengthSpinner = new JSpinnerValid(strengthModel);
+            
+            JPanel radiusPanel = new JPanel(new BorderLayout());
+            radiusPanel.add(radiusLabel, BorderLayout.NORTH);
+            radiusPanel.add(radiusSpinner, BorderLayout.CENTER);
+            
+            JPanel strengthPanel = new JPanel(new BorderLayout());
+            strengthPanel.add(strengthLabel, BorderLayout.NORTH);
+            strengthPanel.add(strengthSpinner, BorderLayout.CENTER);
+            
+            JPanel mainPanel = new JPanel(new BorderLayout());
+            mainPanel.add(radiusPanel, BorderLayout.NORTH);
+            mainPanel.add(strengthPanel, BorderLayout.CENTER);
+            
+            while (true) {
+                int option = JOptionPane.showOptionDialog(null, mainPanel, "Contrast Mask", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+                // Check the return value from the dialog box.
+                if (option == JOptionPane.CANCEL_OPTION) {
+                    return;
+                } else if (option == JOptionPane.OK_OPTION) {
+                    radius = radiusModel.getNumber().intValue();
+                    strength = strengthModel.getNumber().intValue();
+                    
+                    boolean valid = true;
+                    
+                    if ( minR > radius || radius > maxR ) {
+                        radiusSpinner.OORerror(minR, maxR);
+                        valid = false;
+                    }
+                    if ( minS > strength || strength > maxS ) {
+                        strengthSpinner.OORerror(minS, maxS );
+                        valid = false;
+                    }
+                    if(valid){break;}
+
+                }
+            }
+            
+            
             
             target.getImage().apply(new ContrastMask(radius, strength));
             target.repaint();
