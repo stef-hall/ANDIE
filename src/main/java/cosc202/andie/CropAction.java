@@ -4,12 +4,13 @@
  */
 package cosc202.andie;
 import java.awt.image.BufferedImage;
+import java.io.Serializable;
 
 /**
  *
  * @author halst863
  */
-public class CropAction implements ImageOperation {
+public class CropAction implements ImageOperation, Serializable {
     private final int left;
     private final int top;
     private final int right;
