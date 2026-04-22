@@ -14,6 +14,8 @@ import java.awt.dnd.DropTargetEvent;
 import java.io.File;
 import java.util.List;
 import javax.swing.*;
+import javax.swing.UIManager;
+import com.formdev.flatlaf.FlatLaf;
 
 /**
  * <p>
@@ -220,9 +222,15 @@ public class ImagePanel extends JPanel {
             int margin = 15;
             int width = Math.max(120, getWidth() - margin * 2);
             int height = Math.max(120, getHeight() - margin * 2);
-
-            Color borderColor = isDropHover ? new Color(150, 195, 245) : new Color(100, 100, 100);
-            Color textColor = isDropHover ? new Color(105, 150, 255) : new Color(50, 50, 50);
+            
+            boolean isDark = FlatLaf.isLafDark();
+            Color borderColor = isDropHover ? new Color(51, 67, 245) : new Color(100, 100, 100);
+            Color textColor = isDropHover ? new Color(51, 67, 245) : new Color(50, 50, 50);
+            if (isDark) {
+                borderColor = isDropHover ? new Color(150, 195, 245) : new Color(150, 150, 150);
+                textColor = isDropHover ? new Color(150, 195, 245) : new Color(150, 150, 150);
+            }
+            
             g2.setColor(borderColor);
             g2.setStroke(new BasicStroke(2f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_ROUND, 6f, new float[]{8f, 8f}, 0f));
             g2.drawRoundRect(margin, margin, width, height, 16, 16);
