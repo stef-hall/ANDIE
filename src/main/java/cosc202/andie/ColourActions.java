@@ -34,6 +34,7 @@ public class ColourActions {
      */
     protected ArrayList<Action> actions;
     protected ArrayList<Action> channelSwapActions;
+    protected ArrayList<Action> contrastMaskActions;
 
     /**
      * <p>
@@ -50,7 +51,6 @@ public class ColourActions {
         actions.add(new ImageThresholdingAction(bundle.getString("colour.threshold"), null, bundle.getString("colour.threshold.desc"), KeyEvent.VK_T));
         actions.add(new BrightnessAction(bundle.getString("colour.brightness"), null, bundle.getString("colour.brightness.desc"), KeyEvent.VK_T));
         actions.add(new ContrastAction(bundle.getString("colour.contrast"), null, bundle.getString("colour.contrast.desc"), KeyEvent.VK_T));
-        actions.add(new ContrastMaskAction("Contrast Mask", null, "Applys a contrast mask", KeyEvent.VK_T));
 
 
         // List of actions in the channel swap category
@@ -60,6 +60,13 @@ public class ColourActions {
         channelSwapActions.add(new ColourChannelSwapAction("BGR", null, bundle.getString("colour.swap.bgr.desc"), KeyEvent.VK_C, "BGR"));
         channelSwapActions.add(new ColourChannelSwapAction("GRB", null, bundle.getString("colour.swap.grb.desc"), KeyEvent.VK_C, "GRB"));
         channelSwapActions.add(new ColourChannelSwapAction("GBR", null, bundle.getString("colour.swap.gbr.desc"), KeyEvent.VK_C, "GBR"));
+        
+        //List of actions in the contrst mask category
+        contrastMaskActions = new ArrayList<>();
+        contrastMaskActions.add(new ContrastMaskAction("Illusions.hu", null, "Applies contrast mask using Illusions.hu blend function", KeyEvent.VK_C, "Illusions.hu"));
+        contrastMaskActions.add(new ContrastMaskAction("Pegtop", null, "Applies contrast mask using Pegtop blend function", KeyEvent.VK_C, "Pegtop"));
+        contrastMaskActions.add(new ContrastMaskAction("Photoshop", null, "Applies contrast mask using Photoshop blend function", KeyEvent.VK_C, "Photoshop"));
+        contrastMaskActions.add(new ContrastMaskAction("W3C", null, "Applies contrast mask using W3C blend function", KeyEvent.VK_C, "W3C"));
     }
 
     /**
@@ -78,6 +85,13 @@ public class ColourActions {
             channelSwapMenu.add(new JMenuItem(action));
         }
         
+        //create and add contrast mask actions to contrast mask submenu
+        JMenu contrastMaskMenu = new JMenu("Contrast Mask");
+        
+        for(Action action: contrastMaskActions) {
+            contrastMaskMenu.add(new JMenuItem(action));
+        }
+        
         // create and add primary actions to colour menu
         JMenu fileMenu = new JMenu(bundle.getString("menu.colour"));
         
@@ -86,6 +100,7 @@ public class ColourActions {
         }
         
         fileMenu.add(channelSwapMenu);
+        fileMenu.add(contrastMaskMenu);
         fileMenu.setMnemonic(KeyEvent.VK_C);
         return fileMenu;
     }
@@ -454,7 +469,9 @@ public class ColourActions {
      * @see ContrastMask
      */
     public class ContrastMaskAction extends ImageAction {
-
+        
+        private String blend;
+        
         /**
          * <p>
          * Create a new contrast mask action.
@@ -466,8 +483,9 @@ public class ColourActions {
          * @param mnemonic A mnemonic key to use as a shortcut (ignored if
          * null).
          */
-        ContrastMaskAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+        ContrastMaskAction(String name, ImageIcon icon, String desc, Integer mnemonic, String blend) {
             super(name, icon, desc, mnemonic);
+            this.blend = blend;
         }
 
         /**
@@ -498,7 +516,7 @@ public class ColourActions {
             double minS = 1;
             double maxS = 100;
             JLabel strengthLabel = new JLabel("Enter strength 1 and 100");
-            SpinnerNumberModel strengthModel = new SpinnerNumberModel(1, minS, maxS, 1);
+            SpinnerNumberModel strengthModel = new SpinnerNumberModel(100, minS, maxS, 1);
             JSpinnerValid strengthSpinner = new JSpinnerValid(strengthModel);
             
             JPanel radiusPanel = new JPanel(new BorderLayout());
@@ -540,7 +558,7 @@ public class ColourActions {
             
             
             
-            target.getImage().apply(new ContrastMask(radius, strength));
+            target.getImage().apply(new ContrastMask(radius, strength, blend));
             target.repaint();
             target.getParent().revalidate();
         }

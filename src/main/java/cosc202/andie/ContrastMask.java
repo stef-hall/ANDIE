@@ -16,15 +16,17 @@ public class ContrastMask implements ImageOperation, java.io.Serializable{
     
     private int radius;
     private int strength;
+    private String blend;
     
     /**
      * <p>
      * Create a new ContrastMask operation.
      * </p>
      */
-    ContrastMask(int radius, int strength){
+    ContrastMask(int radius, int strength, String blend){
         this.radius = radius;
         this.strength = strength;
+        this.blend = blend;
     }
     
     /**
@@ -74,11 +76,12 @@ public class ContrastMask implements ImageOperation, java.io.Serializable{
 
                 //gets values of each channel from mask
                 int maskARGB = deepCopy.getRGB(x, y); 
-                double maskA = ((maskARGB & 0xFF000000) >>> 24)*(strength/100.0);//do i need to change the strength here?
+                double maskA = ((maskARGB & 0xFF000000) >>> 24)*(strength/100.0);//changes tranparency of the mask according to user input
                 double maskR = ((maskARGB & 0x00FF0000) >> 16)/255.0; 
                 double maskG = ((maskARGB & 0x0000FF00) >> 8)/255.0; 
                 double maskB = (maskARGB & 0x000000FF)/255.0;               
                 
+                //final blended value of colour channels
                 int newR = blend(r, maskR, maskA);
                 int newG = blend(g, maskG, maskA);
                 int newB = blend(b, maskB, maskA);
@@ -107,10 +110,38 @@ public class ContrastMask implements ImageOperation, java.io.Serializable{
      * @return blended value of the channel
      */
     public int blend(double baseValue, double maskValue, double maskAlpha){
-        double blendedValue = (1 - 2*maskValue)*(Math.pow(baseValue, 2))+2*maskValue*baseValue;
+        double blendedValue = 0;
+        switch (blend) {
+            case("Pegtop")://soft light pegtop
+                blendedValue = (1 - 2*maskValue)*(Math.pow(baseValue, 2))+2*maskValue*baseValue;
+                break;
+            case("Photoshop")://2012 Photoshop
+                if(maskValue < 0.5){
+                    blendedValue = (2*(baseValue*maskValue))+(Math.pow(baseValue, 2)*(1 - (2*maskValue)));
+                }else{
+                    blendedValue = (2*(baseValue*(1-maskValue))+(Math.sqrt(baseValue)*(2*maskValue-1)));
+                }
+                break;
+            case("Illusions.hu")://soft light illusions.hu
+                blendedValue = Math.pow(baseValue, Math.pow(2,(2*(0.5 - maskValue))));
+                break;
+            case("W3C")://soft light w32
+                if(maskValue <= 0.5){
+                    blendedValue = baseValue - (1 - (2*maskValue)) * baseValue * (1 - baseValue);
+                }else{
+                    double g;
+                    if(baseValue <= 0.25){
+                        g = ((16*baseValue - 12)*baseValue + 4)*baseValue;
+                    }else{
+                        g = Math.sqrt(baseValue);
+                    }
+                    blendedValue = baseValue + (2*maskValue - 1)*(g - baseValue);
+                }
+                break;
+        }
         double weight = maskAlpha/255.0;
-        double weightedValue = blendedValue * weight + baseValue * (1 - weight);
-        return (int)(weightedValue*255);
+        double weightedValue = (blendedValue * weight + baseValue * (1 - weight))*255;
+        return (int)weightedValue;
     }
     
 }
