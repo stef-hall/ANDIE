@@ -221,11 +221,11 @@ public class MacroActions {
         
         // Add recording controls
         macroMenu.add(new JMenuItem(new StartMacroRecordingAction(
-            "Start Recording", null, "Start recording a new macro", KeyEvent.VK_R)));
+            "▶ Start Recording ", null, "Start recording a new macro", KeyEvent.VK_R)));
         macroMenu.add(new JMenuItem(new StopMacroRecordingAction(
-            "Stop Recording", null, "Stop recording the current macro", KeyEvent.VK_S)));
+            "■ Stop Recording", null, "Stop recording the current macro", KeyEvent.VK_S)));
         macroMenu.add(new JMenuItem(new CancelMacroRecordingAction(
-            "Cancel Recording", null, "Cancel macro recording", KeyEvent.VK_C)));
+            "✖ Cancel Recording", null, "Cancel macro recording", KeyEvent.VK_C)));
         macroMenu.addSeparator();
         
         // Add macro application
