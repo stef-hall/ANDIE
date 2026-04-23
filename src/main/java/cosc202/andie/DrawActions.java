@@ -80,7 +80,7 @@ public class DrawActions {
 
     public class SelectDrawColourAction extends ImageAction {
         public SelectDrawColourAction() {
-            super("Colour:", null, "Choose drawing colours", null);
+            super("Colour:", null, "Choose drawing colours okay this should dissapear", null);
             putValue(Action.NAME, colourLabelText());
         }
 
