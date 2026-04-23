@@ -97,7 +97,7 @@ public class DrawActions {
 
     public class SelectFillOptionAction extends ImageAction {
         public SelectFillOptionAction() {
-            super("Fill: " + selectedFillOption, null, "Choose poop style for shapes", null);
+            super("Fill: " + selectedFillOption, null, "Choose fill style for shapes", null);
         }
 
         @Override
