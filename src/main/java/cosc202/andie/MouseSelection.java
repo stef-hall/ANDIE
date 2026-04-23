@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package cosc202.andie;
+import java.awt.Cursor;
 import java.awt.EventQueue;
 import java.awt.Point;
 import java.awt.Rectangle;
@@ -24,7 +25,10 @@ public class MouseSelection {
         if (imagePanel == null || !imagePanel.getImage().hasImage()) {
             return null;
         }
-        
+
+        final Cursor originalCursor = imagePanel.getCursor();
+        imagePanel.setCursor(Cursor.getPredefinedCursor(Cursor.CROSSHAIR_CURSOR));
+
         final int[] result = new int[4]; // left, top, right, bottom
         final SecondaryLoop loop = EventQueue.isDispatchThread()
                 ? imagePanel.getToolkit().getSystemEventQueue().createSecondaryLoop()
@@ -61,13 +65,8 @@ public class MouseSelection {
 
                 if (selection.width <= 0 || selection.height <= 0
                         || selection.width * selection.height < CANCEL_THRESHOLD) {
-                    imagePanel.clearSelectionRectangle();
-                    imagePanel.removeMouseListener(this);
-                    imagePanel.removeMouseMotionListener(this);
                     result[0] = -1;
-                    if (loop != null) {
-                        loop.exit();
-                    }
+                    finishSelection(imagePanel, this, loop, originalCursor);
                     return;
                 }
 
@@ -76,13 +75,7 @@ public class MouseSelection {
                 result[2] = end.x;
                 result[3] = end.y;
 
-                imagePanel.removeMouseListener(this);
-                imagePanel.removeMouseMotionListener(this);
-                imagePanel.clearSelectionRectangle();
-                
-                if (loop != null) {
-                    loop.exit();
-                }
+                finishSelection(imagePanel, this, loop, originalCursor);
             }
         };
 
@@ -101,6 +94,16 @@ public class MouseSelection {
         }
 
         return result;
+    }
+
+    private static void finishSelection(ImagePanel imagePanel, MouseAdapter adapter, SecondaryLoop loop, Cursor originalCursor) {
+        imagePanel.removeMouseListener(adapter);
+        imagePanel.removeMouseMotionListener(adapter);
+        imagePanel.clearSelectionRectangle();
+        imagePanel.setCursor(originalCursor);
+        if (loop != null) {
+            loop.exit();
+        }
     }
     
     private static Point clampToImage(ImagePanel imagePanel, Point panelPoint) {
