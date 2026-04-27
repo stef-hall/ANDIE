@@ -46,8 +46,7 @@ class EditableImage {
     private BufferedImage original;
 
     /**
-     * The current image, the result of applying {@link ops} to
-     * {@link original}.
+     * The current image, the result of applying {@link ops} to {@link original}.
      */
     private BufferedImage current;
 
@@ -62,7 +61,7 @@ class EditableImage {
     private Stack<ImageOperation> redoOps;
 
     /**
-     * The file where the original image is stored/
+     * The file where the original image is stored.
      */
     private String imageFilename;
 
@@ -70,6 +69,42 @@ class EditableImage {
      * The file where the operation sequence is stored.
      */
     private String opsFilename;
+
+    // -------------------------------------------------------------------------
+    // MacroBatchOperation — internal wrapper
+    // -------------------------------------------------------------------------
+
+    /**
+     * <p>
+     * A wrapper that groups multiple {@link ImageOperation}s into a single
+     * entry on the ops/redoOps stacks.
+     * </p>
+     *
+     * <p>
+     * This means the entire macro counts as one undo/redo step. Without this,
+     * redoing the first operation of a macro would call {@link apply()} which
+     * clears redoOps, losing the remaining macro operations.
+     * </p>
+     */
+    private static class MacroBatchOperation implements ImageOperation {
+        private static final long serialVersionUID = 1L;
+        private final List<ImageOperation> operations;
+
+        MacroBatchOperation(List<ImageOperation> operations) {
+            this.operations = new ArrayList<>(operations);
+        }
+
+        @Override
+        public BufferedImage apply(BufferedImage input) {
+            BufferedImage result = input;
+            for (ImageOperation op : operations) {
+                result = op.apply(result);
+            }
+            return result;
+        }
+    }
+
+    // -------------------------------------------------------------------------
 
     /**
      * <p>
@@ -130,7 +165,7 @@ class EditableImage {
      * Code by Klark used under the CC BY-SA 2.5 license.
      * </p>
      *
-     * </p>
+     * <p>
      * Updated by MG 2025 to fix an error that occurs when copying a sub-image.
      * </p>
      *
@@ -175,14 +210,7 @@ class EditableImage {
         try (
             FileInputStream fileIn = new FileInputStream(this.opsFilename);
             ObjectInputStream objIn = new ObjectInputStream(fileIn);
-            ) {
-            // Silence the Java compiler warning about type casting.
-            // Understanding the cause of the warning is way beyond
-            // the scope of COSC202, but if you're interested, it has
-            // to do with "type erasure" in Java: the compiler cannot
-            // produce code that fails at this point in all cases in
-            // which there is actually a type mismatch for one of the
-            // elements within the Stack, i.e., a non-ImageOperation.
+        ) {
             @SuppressWarnings("unchecked")
             Stack<ImageOperation> opsFromFile = (Stack<ImageOperation>) objIn.readObject();
             ops = opsFromFile;
@@ -197,87 +225,57 @@ class EditableImage {
         this.refresh();
     }
 
-    /**
-     * <p>
-     * Save an image to file.
-     * </p>
-     *
-     * <p>
-     * Saves an image to the file it was opened from, or the most recent file
-     * saved as. Also saves a set of operations from the file with
-     * <code>.ops</code> added. So if you save to
-     * <code>some/path/to/image.png</code>, this method will also save the
-     * current operations to <code>some/path/to/image.png.ops</code>.
-     * </p>
-     *
-     * @throws Exception If something goes wrong.
-     */
-    
-    public void export(String imageFilename) throws Exception{
+    public void export(String imageFilename) throws Exception {
         String extension = imageFilename.substring(1 + imageFilename.lastIndexOf(".")).toLowerCase();
         ImageIO.write(current, extension, new File(imageFilename));
     }
-    
-    
+
     public void save() throws Exception {
         if (this.opsFilename == null) {
             this.opsFilename = this.imageFilename + ".ops";
         }
-        // Write image file based on file extension
         String extension = imageFilename.substring(1 + imageFilename.lastIndexOf(".")).toLowerCase();
         ImageIO.write(original, extension, new File(imageFilename));
-        
-        // Write operations file
-        try ( 
+
+        try (
             FileOutputStream fileOut = new FileOutputStream(this.opsFilename);
             ObjectOutputStream objOut = new ObjectOutputStream(fileOut);
-            ) {
+        ) {
             objOut.writeObject(this.ops);
         }
     }
-    
+
     public boolean checkSaved() {
         if (opsFilename == null) {
             System.out.println("opsFilename is null");
             return false;
         }
 
-        try (
-            ObjectInputStream in = new ObjectInputStream(new FileInputStream(opsFilename))) {
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(opsFilename))) {
             Object saved = in.readObject();
             java.util.Stack<?> currentStack = (java.util.Stack<?>) ops;
             java.util.Stack<?> savedStack = (java.util.Stack<?>) saved;
             int SavedSize = savedStack.size();
             int CurrentSize = currentStack.size();
 
-            if (SavedSize == CurrentSize){
-                for (int i=0;i<CurrentSize;i++) {
+            if (SavedSize == CurrentSize) {
+                for (int i = 0; i < CurrentSize; i++) {
                     String SavedOp = savedStack.get(i).getClass().getName();
                     String CurrentOp = currentStack.get(i).getClass().getName();
-                    
-                    // Check if any mismatchs between operations
-                    if (!SavedOp.equals(CurrentOp)){return false;}
+                    if (!SavedOp.equals(CurrentOp)) { return false; }
                 }
-                return true;  
-            } else {return false;}
+                return true;
+            } else { return false; }
 
         } catch (Exception e) {
-            // e = Can't find saved ops.file
-            // If no current ops made: return true
             java.util.Stack<?> currentStack = (java.util.Stack<?>) ops;
             return currentStack.isEmpty();
         }
     }
+
     /**
      * <p>
      * Save an image to a specified file.
-     * </p>
-     *
-     * <p>
-     * Saves an image to the file provided as a parameter. Also saves a set of
-     * operations from the file with <code>.ops</code> added. So if you save to
-     * <code>some/path/to/image.png</code>, this method will also save the
-     * current operations to <code>some/path/to/image.png.ops</code>.
      * </p>
      *
      * @param imageFilename The file location to save the image to.
@@ -286,7 +284,6 @@ class EditableImage {
     public void saveAs(String imageFilename) throws Exception {
         this.imageFilename = imageFilename;
         this.opsFilename = imageFilename + ".ops";
-        
         save();
     }
 
@@ -299,7 +296,6 @@ class EditableImage {
      */
     public void apply(ImageOperation op) {
         try {
-            // Record for macro if recording is active
             Macro macro = Macro.getInstance();
             if (macro.isRecording()) {
                 macro.recordOperation(op);
@@ -308,12 +304,27 @@ class EditableImage {
 
             current = op.apply(current);
             ops.add(op);
-            // Clear redo stack when new operation is applied
             redoOps.clear();
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(null, bundle.getString("no.image.msg"),
                     bundle.getString("no.image.error"), JOptionPane.ERROR_MESSAGE);
         }
+    }
+
+    /**
+     * <p>
+     * Apply a batch of {@link ImageOperation}s as a single undoable/redoable group. (fix for macros not remembering all operations)
+     * </p>
+     *
+     * @param operations The list of operations to apply in sequence.
+     */
+    public void applyBatch(List<ImageOperation> operations) {
+        if (operations == null || operations.isEmpty()) {
+            return;
+        }
+        // This keeps undo/redo working correctly with a single stack.
+        MacroBatchOperation batch = new MacroBatchOperation(operations);
+        apply(batch);
     }
 
     /**
@@ -347,9 +358,8 @@ class EditableImage {
     public BufferedImage getCurrentImage() {
         return current;
     }
-    
-    
-    public EditableImage Flatten(){
+
+    public EditableImage Flatten() {
         EditableImage result = new EditableImage();
         BufferedImage src = current;
         BufferedImage rgb = new BufferedImage(
@@ -362,16 +372,14 @@ class EditableImage {
         g.fillRect(0, 0, rgb.getWidth(), rgb.getHeight());
         g.drawImage(src, 0, 0, null);
         g.dispose();
-        
+
         result.update(rgb);
         return result;
     }
-    
-    public void update(BufferedImage up){
+
+    public void update(BufferedImage up) {
         current = up;
     }
-    
-    
 
     /**
      * <p>
@@ -392,5 +400,4 @@ class EditableImage {
             current = op.apply(current);
         }
     }
-
 }

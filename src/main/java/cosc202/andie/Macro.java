@@ -33,6 +33,7 @@ public class Macro {
 
     private Macro() {
         isRecording = false;
+        currentMacroName = null;
         recordedOperations = new ArrayList<>();
     }
 
@@ -116,28 +117,28 @@ public class Macro {
      * Apply a macro to an EditableImage
      *
      * @param operations List of operations to apply
-     * @param target The image to apply to
+     * @param target     The image to apply to
      */
     public void applyMacro(List<ImageOperation> operations, EditableImage target) {
         if (target == null || operations == null) {
             return;
         }
-
-        // Apply each operation in sequence
-        for (ImageOperation operation : operations) {
-            target.apply(operation);
-        }
+        target.applyBatch(operations);
     }
 
     /**
-     * Clear recorded operations
+     * Clear recorded operations and reset macro name
      */
     public void clear() {
         recordedOperations.clear();
-        currentMacroName = "";
+        currentMacroName = null;
     }
 
+    /**
+     * Get the current macro name, or an empty string if none has been set.
+     * Guarding against null here prevents "null.ops" appearing in save dialogs.
+     */
     public String getCurrentMacroName() {
-        return currentMacroName;
+        return currentMacroName != null ? currentMacroName : "";
     }
 }
