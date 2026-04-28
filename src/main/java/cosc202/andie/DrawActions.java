@@ -21,8 +21,10 @@ public class DrawActions {
     private static final String[] FILL_OPTIONS = {"Filled", "Outlined", "Both"};
 
     private Color selectedColour = Color.BLACK;
+    private int selectedThickness = 1;
     private String selectedFillOption = FILL_OPTIONS[0];
     private SelectDrawColourAction selectDrawColourAction;
+    private SelectThicknessAction selectThicknessAction;
     private SelectFillOptionAction selectFillOptionAction;
 
     /**
@@ -55,6 +57,7 @@ public class DrawActions {
         JMenu drawMenu = new JMenu("Draw");
 
         drawMenu.add(new JMenuItem(selectDrawColourAction));
+        drawMenu.add(new JMenuItem(selectThicknessAction));
         drawMenu.add(new JMenuItem(selectFillOptionAction));
         drawMenu.addSeparator();
 
@@ -77,6 +80,11 @@ public class DrawActions {
         String hex = String.format("#%02X%02X%02X", selectedColour.getRed(), selectedColour.getGreen(), selectedColour.getBlue());
         return "<html>Colour: <span style='color:" + hex + ";'>&#9632;</span></html>";
     }
+    
+    private String ThicknessLabelText() {
+        String hex = "Thickness:" + selectedThickness;
+        return "<html>Colour: <span style='color:" + hex + ";'>&#9632;</span></html>";
+    }
 
     public class SelectDrawColourAction extends ImageAction {
         public SelectDrawColourAction() {
@@ -92,6 +100,20 @@ public class DrawActions {
             }
             selectedColour = chosenColour;
             putValue(Action.NAME, colourLabelText());
+        }
+    }
+    
+    public class SelectThicknessAction extends ImageAction {
+        public SelectThicknessAction() {
+            super("Thickness:", null, "Choose line Thickness", null);
+            putValue(Action.NAME, ThicknessLabelText());
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            int chosenThickness = 1;
+            selectedThickness = chosenThickness;
+            putValue(Action.NAME, ThicknessLabelText());
         }
     }
 
