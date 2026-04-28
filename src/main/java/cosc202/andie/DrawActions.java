@@ -84,7 +84,6 @@ public class DrawActions {
     private String ThicknessLabelText() {
         String hex = "Thickness:" + selectedThickness;
         
-        
         return "<html>Colour: <span style='color:" + hex + ";'>&#9632;</span></html>";
     }
 
