@@ -206,7 +206,7 @@ public class DrawActions {
                 return;
             }
 
-            DrawLine drawLine = new DrawLine(coords[0], coords[1], coords[2], coords[3], selectedColour);
+            DrawLine drawLine = new DrawLine(coords[0], coords[1], coords[2], coords[3], selectedColour, selectedThickness);
 
             target.getImage().apply(drawLine);
             target.repaint();
@@ -229,9 +229,10 @@ public class DrawActions {
             }
 
             DrawRectangle drawRectangle = new DrawRectangle(
-                    coords[0], coords[1], coords[2], coords[3], selectedColour, isFilled(), isOutlined()
+                    coords[0], coords[1], coords[2], coords[3], selectedColour, isFilled(), isOutlined(), selectedThickness
             );
 
+            
             target.getImage().apply(drawRectangle);
             target.repaint();
         }
@@ -253,7 +254,7 @@ public class DrawActions {
             }
 
             DrawEllipse drawEllipse = new DrawEllipse(
-                    coords[0], coords[1], coords[2], coords[3], selectedColour, isFilled(), isOutlined()
+                    coords[0], coords[1], coords[2], coords[3], selectedColour, isFilled(), isOutlined(), selectedThickness
             );
 
             target.getImage().apply(drawEllipse);
