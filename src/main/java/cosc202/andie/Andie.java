@@ -78,9 +78,9 @@ public class Andie {
             if (imagePanel.getImage().hasImage()) {
                 int w = imagePanel.getImage().getCurrentImage().getWidth();
                 int h = imagePanel.getImage().getCurrentImage().getHeight();
-                String type = imagePanel.getImage().getCurrentFileType();
+                // String type = imagePanel.getImage().getCurrentFileType();
                 String dir = imagePanel.getImage().getCurrentFileDir();
-                imageInfoLabel.setText(w + " x " + h + "  ." + type + " | " + dir);
+                imageInfoLabel.setText(w + " x " + h  + dir);
             } else {
                 imageInfoLabel.setText("No image loaded");
             }
