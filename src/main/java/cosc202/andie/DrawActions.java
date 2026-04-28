@@ -231,7 +231,6 @@ public class DrawActions {
             DrawRectangle drawRectangle = new DrawRectangle(
                     coords[0], coords[1], coords[2], coords[3], selectedColour, isFilled(), isOutlined(), selectedThickness
             );
-
             
             target.getImage().apply(drawRectangle);
             target.repaint();
