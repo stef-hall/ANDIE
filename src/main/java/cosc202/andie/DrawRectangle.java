@@ -5,12 +5,12 @@ import java.awt.image.BufferedImage;
 
 public class DrawRectangle implements ImageOperation, java.io.Serializable {
 
-    private int x1, y1, x2, y2;
+    private int x1, y1, x2, y2, Thickness;
     private Color colour;
     private boolean filled;
     private boolean outlined;
 
-    public DrawRectangle(int x1, int y1, int x2, int y2, Color colour, boolean filled, boolean outlined) {
+    public DrawRectangle(int x1, int y1, int x2, int y2, Color colour, boolean filled, boolean outlined, int Thickness) {
         this.x1 = x1;
         this.y1 = y1;
         this.x2 = x2;
@@ -18,6 +18,7 @@ public class DrawRectangle implements ImageOperation, java.io.Serializable {
         this.colour = colour;
         this.filled = filled;
         this.outlined = outlined;
+        this.Thickness = Thickness;
     }
 
 
@@ -38,6 +39,7 @@ public class DrawRectangle implements ImageOperation, java.io.Serializable {
         int width = Math.abs(x2 - x1);
         int height = Math.abs(y2 - y1);
 
+        g2d.setStroke(new BasicStroke(Thickness));
         g2d.setColor(colour);
 
         if(filled) {
