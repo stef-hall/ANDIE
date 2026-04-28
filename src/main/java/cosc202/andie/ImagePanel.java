@@ -187,8 +187,26 @@ public class ImagePanel extends JPanel {
     @Override
     public Dimension getPreferredSize() {
         if (image.hasImage()) {
-            return new Dimension((int) Math.round(image.getCurrentImage().getWidth() * scale),
-                    (int) Math.round(image.getCurrentImage().getHeight() * scale));
+            int imageWidth = image.getCurrentImage().getWidth();
+            int imageHeight = image.getCurrentImage().getHeight();
+
+            int availableWidth = getWidth() > 0 ? getWidth() : 450;
+            int availableHeight = getHeight() > 0 ? getHeight() : 450;
+            if (getParent() != null) {
+                if (getParent().getWidth() > 0) {
+                    availableWidth = getParent().getWidth();
+                }
+                if (getParent().getHeight() > 0) {
+                    availableHeight = getParent().getHeight();
+                }
+            }
+
+            double fitScale = Math.min(1.0,
+                    Math.min((double) availableWidth / imageWidth, (double) availableHeight / imageHeight));
+            double drawScale = scale * fitScale;
+
+            return new Dimension((int) Math.round(imageWidth * drawScale),
+                    (int) Math.round(imageHeight * drawScale));
         } else {
             return new Dimension(450, 450);
         }
@@ -206,13 +224,25 @@ public class ImagePanel extends JPanel {
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g.create();
         if (image.hasImage()) {
-            g2.scale(scale, scale);
+            int imageWidth = image.getCurrentImage().getWidth();
+            int imageHeight = image.getCurrentImage().getHeight();
+            double fitScale = Math.min(1.0,
+                    Math.min((double) getWidth() / imageWidth, (double) getHeight() / imageHeight));
+            double drawScale = scale * fitScale;
+
+            int drawWidth = (int) Math.round(imageWidth * drawScale);
+            int drawHeight = (int) Math.round(imageHeight * drawScale);
+            int offsetX = (getWidth() - drawWidth) / 2;
+            int offsetY = (getHeight() - drawHeight) / 2;
+
+            g2.translate(offsetX, offsetY);
+            g2.scale(drawScale, drawScale);
             g2.drawImage(image.getCurrentImage(), null, 0, 0);
             if (selectionRectangle != null) {
                 g2.setColor(new Color(255, 255, 255, 80));
                 g2.fill(selectionRectangle);
                 g2.setColor(new Color(0, 102, 204));
-                g2.setStroke(new BasicStroke((float) (2.0 / scale)));
+                g2.setStroke(new BasicStroke((float) (2.0 / drawScale)));
                 g2.draw(selectionRectangle);
             }
         } else {
