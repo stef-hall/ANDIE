@@ -40,6 +40,7 @@ public class DrawActions {
     public DrawActions() {
         actions = new ArrayList<>();
         selectDrawColourAction = new SelectDrawColourAction();
+        selectThicknessAction = new SelectThicknessAction();
         selectFillOptionAction = new SelectFillOptionAction();
         actions.add(new DrawLineAction("Line", null, "Draw Line", null));
         actions.add(new DrawRectangleAction("Rectangle", null, "Draw Rectangle", null));
@@ -80,7 +81,6 @@ public class DrawActions {
         String hex = String.format("#%02X%02X%02X", selectedColour.getRed(), selectedColour.getGreen(), selectedColour.getBlue());
         return "<html>Colour: <span style='color:" + hex + ";'>&#9632;</span></html>";
     }
-    
 
     public class SelectDrawColourAction extends ImageAction {
         public SelectDrawColourAction() {
@@ -102,14 +102,14 @@ public class DrawActions {
     public class SelectThicknessAction extends ImageAction {
         public SelectThicknessAction() {
             super("Thickness:", null, "Choose line Thickness", null);
-            putValue(Action.NAME, "Thickness: ");
+            putValue(Action.NAME, "Thickness: " + selectedThickness);
         }
 
         @Override
         public void actionPerformed(ActionEvent e) {
             int chosenThickness = 1;
             selectedThickness = chosenThickness;
-            putValue(Action.NAME, "Thickness: ");
+            putValue(Action.NAME, "Thickness: " + selectedThickness);
         }
     }
 
