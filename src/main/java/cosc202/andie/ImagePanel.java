@@ -266,16 +266,32 @@ public class ImagePanel extends JPanel {
             int offsetX = (getWidth() - drawWidth) / 2;
             int offsetY = (getHeight() - drawHeight) / 2;
 
+            // Transparent Checker Pattern drawn behind incase of png image
+            int tile = 12; // checker size
+            Color c1 = new Color(210, 210, 210, 80);
+            Color c2 = new Color(170, 170, 170, 80);
+
+            for (int y = offsetY; y < offsetY + drawHeight; y += tile) {
+                for (int x = offsetX; x < offsetX + drawWidth; x += tile) {
+                    boolean alt = (((x - offsetX) / tile) + ((y - offsetY) / tile)) % 2 == 0;
+                    g2.setColor(alt ? c1 : c2);
+                    int w = Math.min(tile, offsetX + drawWidth - x);
+                    int h = Math.min(tile, offsetY + drawHeight - y);
+                    g2.fillRect(x, y, w, h);
+                }
+            }
+            
+            // Draw Image
             g2.translate(offsetX, offsetY);
             g2.scale(drawScale, drawScale);
             g2.drawImage(image.getCurrentImage(), null, 0, 0);
             
-            
+            // 
             if (selectionRectangle != null) {
                 g2.setColor(new Color(255, 255, 255, 80));
                 g2.fill(selectionRectangle);
-                g2.setColor(new Color(0, 102, 204));
-                g2.setStroke(new BasicStroke((float) (2.0 / drawScale)));
+                g2.setColor(new Color(122, 184, 245));
+                g2.setStroke(new BasicStroke((float) (1.2 / drawScale)));
                 g2.draw(selectionRectangle);
             }
         } else {
