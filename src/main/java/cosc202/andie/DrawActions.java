@@ -108,6 +108,7 @@ public class DrawActions {
         @Override
         public void actionPerformed(ActionEvent e) {
             while (true) {
+                
                 int sliderStart = Math.max(1, Math.min(10, selectedThickness));
                 JSlider thicknessSlider = new JSlider(1, 10, sliderStart);
                 thicknessSlider.setMajorTickSpacing(1);
