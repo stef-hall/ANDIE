@@ -81,10 +81,6 @@ public class DrawActions {
         return "<html>Colour: <span style='color:" + hex + ";'>&#9632;</span></html>";
     }
     
-    private String ThicknessLabelText() {
-        String hex = "Thickness:" + selectedThickness;
-        return "<html>Colour: <span style='color:" + hex + ";'>&#9632;</span></html>";
-    }
 
     public class SelectDrawColourAction extends ImageAction {
         public SelectDrawColourAction() {
@@ -106,14 +102,14 @@ public class DrawActions {
     public class SelectThicknessAction extends ImageAction {
         public SelectThicknessAction() {
             super("Thickness:", null, "Choose line Thickness", null);
-            putValue(Action.NAME, ThicknessLabelText());
+            putValue(Action.NAME, "Thickness: ");
         }
 
         @Override
         public void actionPerformed(ActionEvent e) {
             int chosenThickness = 1;
             selectedThickness = chosenThickness;
-            putValue(Action.NAME, ThicknessLabelText());
+            putValue(Action.NAME, "Thickness: ");
         }
     }
 
