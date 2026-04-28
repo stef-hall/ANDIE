@@ -68,6 +68,13 @@ public class Andie {
         JScrollPane scrollPane = new JScrollPane(imagePanel);
         frame.add(scrollPane, BorderLayout.CENTER);
 
+        // Footer bar with information on it
+        JPanel footerPanel = new JPanel(new BorderLayout());
+        footerPanel.setBorder(BorderFactory.createEmptyBorder(4, 10, 4, 10));
+        JLabel imageInfoLabel = new JLabel("No image loaded");
+        footerPanel.add(imageInfoLabel, BorderLayout.WEST);
+        frame.add(footerPanel, BorderLayout.SOUTH);
+
         // Add in menus for various types of action the user may perform.
         JMenuBar menuBar = new JMenuBar();
 
