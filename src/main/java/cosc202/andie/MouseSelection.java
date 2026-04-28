@@ -107,17 +107,7 @@ public class MouseSelection {
     }
     
     private static Point clampToImage(ImagePanel imagePanel, Point panelPoint) {
-        double scale = imagePanel.getScaleFactor();
-        int imageWidth = imagePanel.getImage().getCurrentImage().getWidth();
-        int imageHeight = imagePanel.getImage().getCurrentImage().getHeight();
-        
-        int imageX = (int) Math.floor(panelPoint.x / scale);
-        int imageY = (int) Math.floor(panelPoint.y / scale);
-        
-        imageX = Math.max(0, Math.min(imageX, imageWidth - 1));
-        imageY = Math.max(0, Math.min(imageY, imageHeight - 1));
-        
-        return new Point(imageX, imageY);
+        return imagePanel.panelToImage(panelPoint);
     }
     
     private static Rectangle toRectangle(Point start, Point end) {

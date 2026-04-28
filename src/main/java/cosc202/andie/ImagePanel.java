@@ -155,6 +155,37 @@ public class ImagePanel extends JPanel {
     }
     
     /**
+     * Convert a point from panel coordinates into image coordinates, accounting
+     * for fit scaling and centering offsets.
+     *
+     * @param panelPoint Point in panel-space.
+     * @return Corresponding clamped point in image-space.
+     */
+    public Point panelToImage(Point panelPoint) {
+        if (!image.hasImage()) {
+            return new Point(0, 0);
+        }
+
+        int imageWidth = image.getCurrentImage().getWidth();
+        int imageHeight = image.getCurrentImage().getHeight();
+        double fitScale = Math.min(1.0,
+                Math.min((double) getWidth() / imageWidth, (double) getHeight() / imageHeight));
+        double drawScale = Math.max(0.0001, scale * fitScale);
+
+        int drawWidth = (int) Math.round(imageWidth * drawScale);
+        int drawHeight = (int) Math.round(imageHeight * drawScale);
+        int offsetX = (getWidth() - drawWidth) / 2;
+        int offsetY = (getHeight() - drawHeight) / 2;
+
+        int imageX = (int) Math.floor((panelPoint.x - offsetX) / drawScale);
+        int imageY = (int) Math.floor((panelPoint.y - offsetY) / drawScale);
+
+        imageX = Math.max(0, Math.min(imageX, imageWidth - 1));
+        imageY = Math.max(0, Math.min(imageY, imageHeight - 1));
+        return new Point(imageX, imageY);
+    }
+    
+    /**
      * Update the current selection preview rectangle.
      *
      * @param selectionRectangle The selection rectangle to display.
@@ -228,7 +259,7 @@ public class ImagePanel extends JPanel {
             int imageHeight = image.getCurrentImage().getHeight();
             double fitScale = Math.min(1.0,
                     Math.min((double) getWidth() / imageWidth, (double) getHeight() / imageHeight));
-            double drawScale = scale * fitScale;
+            double drawScale = Math.max(0.0001, scale * fitScale);
 
             int drawWidth = (int) Math.round(imageWidth * drawScale);
             int drawHeight = (int) Math.round(imageHeight * drawScale);
