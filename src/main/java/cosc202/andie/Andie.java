@@ -74,6 +74,20 @@ public class Andie {
         JLabel imageInfoLabel = new JLabel("No image loaded");
         footerPanel.add(imageInfoLabel, BorderLayout.WEST);
         frame.add(footerPanel, BorderLayout.SOUTH);
+        final Runnable updateImageInfo = () -> {
+            if (imagePanel.getImage().hasImage()) {
+                int w = imagePanel.getImage().getCurrentImage().getWidth();
+                int h = imagePanel.getImage().getCurrentImage().getHeight();
+                String type = imagePanel.getImage().getCurrentFileType();
+                String dir = imagePanel.getImage().getCurrentFileDir();
+                imageInfoLabel.setText(w + " x " + h + "  ." + type + " | " + dir);
+            } else {
+                imageInfoLabel.setText("No image loaded");
+            }
+        };
+        updateImageInfo.run();
+        Timer footerTimer = new Timer(200, e -> updateImageInfo.run());
+        footerTimer.start();
 
         // Add in menus for various types of action the user may perform.
         JMenuBar menuBar = new JMenuBar();
@@ -107,22 +121,22 @@ public class Andie {
         frame.addWindowListener(new java.awt.event.WindowAdapter() {
             @Override
             public void windowClosing(java.awt.event.WindowEvent e) {
-                
-                if (!imagePanel.checkSaved()) {
+                boolean shouldClose = imagePanel.checkSaved();
+                if (!shouldClose) {
                     int result = javax.swing.JOptionPane.showConfirmDialog(
                         frame,
-                        "You have unsaved changes. Exit anyway?",
-                        "Confirm Exit",
-                        javax.swing.JOptionPane.YES_NO_OPTION
+                            "You have unsaved changes. Exit anyway?",
+                            "Confirm Exit",
+                            javax.swing.JOptionPane.YES_NO_OPTION
                     );
-
-                    if (result == javax.swing.JOptionPane.YES_OPTION) {
-                        frame.dispose();
+                    shouldClose = (result == javax.swing.JOptionPane.YES_OPTION);
+                }
+                if (shouldClose) {
+                    if (footerTimer != null) {
+                        footerTimer.stop();
                     }
-                } else {
                     frame.dispose();
                 }
-                
             }
         });
 
@@ -203,4 +217,6 @@ public class Andie {
             }
         });
     }
+    
+    
 }
