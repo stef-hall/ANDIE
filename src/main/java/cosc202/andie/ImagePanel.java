@@ -269,6 +269,8 @@ public class ImagePanel extends JPanel {
             g2.translate(offsetX, offsetY);
             g2.scale(drawScale, drawScale);
             g2.drawImage(image.getCurrentImage(), null, 0, 0);
+            
+            
             if (selectionRectangle != null) {
                 g2.setColor(new Color(255, 255, 255, 80));
                 g2.fill(selectionRectangle);
