@@ -153,6 +153,7 @@ public class Andie {
         zoomFitBtn.setIcon(new ImageIcon(Objects.requireNonNull(Andie.class.getClassLoader().getResource("zoomFit.png"))));
         zoomFitBtn.setHideActionText(true);
 
+        
         // Draw actions allow the user to create lines and shapes using their mouse
         DrawActions drawActions = new DrawActions();
         menuBar.add(drawActions.createMenu());
