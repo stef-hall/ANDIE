@@ -107,9 +107,61 @@ public class DrawActions {
 
         @Override
         public void actionPerformed(ActionEvent e) {
-            int chosenThickness = 1;
-            selectedThickness = chosenThickness;
-            putValue(Action.NAME, "Thickness: " + selectedThickness);
+            while (true) {
+                int sliderStart = Math.max(1, Math.min(10, selectedThickness));
+                JSlider thicknessSlider = new JSlider(1, 10, sliderStart);
+                thicknessSlider.setMajorTickSpacing(1);
+                thicknessSlider.setPaintTicks(true);
+                thicknessSlider.setPaintLabels(true);
+
+                JTextField thicknessInput = new JTextField(String.valueOf(selectedThickness), 8);
+                thicknessSlider.addChangeListener(changeEvent ->
+                        thicknessInput.setText(String.valueOf(thicknessSlider.getValue()))
+                );
+
+                JPanel panel = new JPanel();
+                panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+                panel.add(thicknessSlider);
+                panel.add(Box.createVerticalStrut(8));
+                panel.add(new JLabel("Thickness:"));
+                panel.add(thicknessInput);
+
+                int option = JOptionPane.showConfirmDialog(
+                        target,
+                        panel,
+                        "Choose line thickness",
+                        JOptionPane.OK_CANCEL_OPTION,
+                        JOptionPane.PLAIN_MESSAGE
+                );
+
+                if (option != JOptionPane.OK_OPTION) {
+                    return;
+                }
+
+                String input = thicknessInput.getText().trim();
+                try {
+                    int chosenThickness = Integer.parseInt(input);
+                    if (chosenThickness < 0) {
+                        JOptionPane.showMessageDialog(
+                                target,
+                                "Thickness cannot be negative.",
+                                "Invalid Thickness",
+                                JOptionPane.ERROR_MESSAGE
+                        );
+                        continue;
+                    }
+                    selectedThickness = chosenThickness;
+                    putValue(Action.NAME, "Thickness: " + selectedThickness);
+                    return;
+                } catch (NumberFormatException ex) {
+                    JOptionPane.showMessageDialog(
+                            target,
+                            "Please enter a valid whole number.",
+                            "Invalid Thickness",
+                            JOptionPane.ERROR_MESSAGE
+                    );
+                }
+            }
         }
     }
 
