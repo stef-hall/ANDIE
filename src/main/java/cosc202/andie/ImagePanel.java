@@ -267,7 +267,7 @@ public class ImagePanel extends JPanel {
             int offsetX = (getWidth() - drawWidth) / 2;
             int offsetY = (getHeight() - drawHeight) / 2;
 
-            // Transparent Checker Pattern drawn behind incase of png image
+            // Transparent Checker Pattern drawn behind, to differentiate png image
             int tile = 12; // checker size
             Color c1 = new Color(210, 210, 210, 80);
             Color c2 = new Color(170, 170, 170, 80);
