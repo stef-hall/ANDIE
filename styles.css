@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+body {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    height: 100vh;
+    margin: 0;
+    font-family: "Roboto", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+h1 {
+    color: white;
+    text-align: center;
+    font-size: 2.5em;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(180, 150, 255, 0.6);
+}
+
+p {
+    color: #ccc;
+    text-align: center;
+}
+
+code {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #b497ff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.95em;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 50px;
+}
+
+.circle-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6a3de8, #3b82f6);
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    text-decoration: none;
+    box-shadow: 0 0 20px rgba(106, 61, 232, 0.5);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.circle-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 35px rgba(106, 61, 232, 0.85);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.btn-icon {
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.btn-label {
+    font-size: 13px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
