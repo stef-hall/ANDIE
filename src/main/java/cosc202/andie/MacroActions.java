@@ -58,6 +58,7 @@ public class MacroActions {
      * Persist the list of recently used macro file paths.
      */
     private void saveRecentMacros(List<String> recent) {
+        // Clear old entries first
         for (int i = 0; i < MAX_RECENT_MACROS; i++) {
             prefs.remove(RECENT_MACRO_PREF_KEY + i);
         }
@@ -73,13 +74,12 @@ public class MacroActions {
     private void addToRecentMacros(String filepath) {
         List<String> recent = loadRecentMacros();
         recent.remove(filepath);         
-        recent.add(0, filepath);          
+        recent.add(0, filepath);        
         if (recent.size() > MAX_RECENT_MACROS) {
             recent = recent.subList(0, MAX_RECENT_MACROS);
         }
         saveRecentMacros(recent);
     }
-
 
     /**
      * Load a macro from {@code filepath}, ask the user whether to apply it, and
@@ -90,22 +90,22 @@ public class MacroActions {
      */
     private void loadAndApply(String filepath, Component parent) {
         try {
-            List<ImageOperation> operations = macro.loadMacro(filepath);
+            Macro.MacroData data = macro.loadMacro(filepath);
 
-            if (operations.isEmpty()) {
+            if (data.operations().isEmpty()) {
                 return;
             }
 
             int option = JOptionPane.showConfirmDialog(parent,
-                String.format(bundle.getString("macro.applyprompt"), operations.size()),
+                String.format(bundle.getString("macro.applyprompt"), data.operations().size()),
                 bundle.getString("macro.apply.title"),
                 JOptionPane.YES_NO_OPTION);
 
             if (option == JOptionPane.YES_OPTION) {
-                macro.applyMacro(operations, target().getImage());
+                macro.applyMacro(data, target().getImage());
                 target().repaint();
                 target().getParent().revalidate();
-                addToRecentMacros(filepath);   
+                addToRecentMacros(filepath);
             }
         } catch (IOException | ClassNotFoundException ex) {
             JOptionPane.showMessageDialog(parent,
@@ -121,6 +121,7 @@ public class MacroActions {
      * helper code above, so we delegate through a temporary action instance.
      */
     private ImagePanel target() {
+        // ImageAction.target is a static field shared across all instances.
         return ImageAction.target;
     }
 
@@ -153,7 +154,10 @@ public class MacroActions {
                 JOptionPane.QUESTION_MESSAGE);
 
             if (macroName != null && !macroName.trim().isEmpty()) {
-                macro.startRecording(macroName);
+                java.awt.image.BufferedImage img = target.getImage().getCurrentImage();
+                int w = (img != null) ? img.getWidth() : 0;
+                int h = (img != null) ? img.getHeight() : 0;
+                macro.startRecording(macroName, w, h);
             }
         }
     }
@@ -199,7 +203,7 @@ public class MacroActions {
                             filepath += ".ops";
                         }
                         macro.saveMacro(filepath);
-                        addToRecentMacros(filepath);
+                        addToRecentMacros(filepath); 
                         macro.clear();
                     } catch (IOException ex) {
                         JOptionPane.showMessageDialog(target,
@@ -215,7 +219,8 @@ public class MacroActions {
     }
 
     /**
-     * Action to load and apply a macro 
+     * Action to load and apply a macro — shows a picker dialog that lists
+     * recently used macros AND provides a Browse button for finding new ones.
      */
     public class LoadAndApplyMacroAction extends ImageAction {
 
@@ -227,18 +232,16 @@ public class MacroActions {
         public void actionPerformed(ActionEvent e) {
             List<String> recentMacros = loadRecentMacros();
 
-            if (recentMacros.isEmpty()) {
-                // If no recent files go to browse
-                browseAndApply();
+            if (recentMacros.isEmpty()) {                browseAndApply();
                 return;
             }
-
             JDialog dialog = new JDialog(
                 (Frame) SwingUtilities.getWindowAncestor(target),
                 bundle.getString("macro.load.title"),
                 true);
             dialog.setLayout(new BorderLayout(8, 8));
 
+            //Header label
             JLabel header = new JLabel(bundle.getString("macro.recent.header"));
             header.setBorder(BorderFactory.createEmptyBorder(10, 10, 4, 10));
             dialog.add(header, BorderLayout.NORTH);
@@ -253,6 +256,7 @@ public class MacroActions {
             recentList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
             recentList.setSelectedIndex(0);
 
+            // Show only the file name in the cell but keep the full path for use
             recentList.setCellRenderer(new DefaultListCellRenderer() {
                 @Override
                 public Component getListCellRendererComponent(
@@ -271,7 +275,7 @@ public class MacroActions {
             scrollPane.setPreferredSize(new Dimension(380, 130));
             dialog.add(scrollPane, BorderLayout.CENTER);
 
-            //Buttons
+            // --- Button row ---
             JButton applyBtn  = new JButton(bundle.getString("macro.recent.apply"));
             JButton browseBtn = new JButton(bundle.getString("macro.recent.browse"));
             JButton cancelBtn = new JButton(bundle.getString("macro.recent.cancel"));
@@ -285,6 +289,7 @@ public class MacroActions {
                 }
             });
 
+            // Open system file chooser for a new macro
             browseBtn.addActionListener(ae -> {
                 dialog.dispose();
                 browseAndApply();
@@ -292,6 +297,7 @@ public class MacroActions {
 
             cancelBtn.addActionListener(ae -> dialog.dispose());
 
+            // Double-click on list item applies immediately
             recentList.addMouseListener(new java.awt.event.MouseAdapter() {
                 @Override
                 public void mouseClicked(java.awt.event.MouseEvent me) {
@@ -364,9 +370,15 @@ public class MacroActions {
     public JMenu createMenu() {
         JMenu macroMenu = new JMenu(bundle.getString("menu.macro"));
 
-        macroMenu.add(new JMenuItem(new StartMacroRecordingAction(bundle.getString("macro.start"), null, bundle.getString("macro.start.desc"), KeyEvent.VK_R)));
-        macroMenu.add(new JMenuItem(new StopMacroRecordingAction(bundle.getString("macro.stop"), null, bundle.getString("macro.stop.desc"), KeyEvent.VK_S)));
-        macroMenu.add(new JMenuItem(new CancelMacroRecordingAction(bundle.getString("macro.cancel"), null, bundle.getString("macro.cancel.desc"), KeyEvent.VK_C)));
+        macroMenu.add(new JMenuItem(new StartMacroRecordingAction(
+            bundle.getString("macro.start"), null,
+            bundle.getString("macro.start.desc"), KeyEvent.VK_R)));
+        macroMenu.add(new JMenuItem(new StopMacroRecordingAction(
+            bundle.getString("macro.stop"), null,
+            bundle.getString("macro.stop.desc"), KeyEvent.VK_S)));
+        macroMenu.add(new JMenuItem(new CancelMacroRecordingAction(
+            bundle.getString("macro.cancel"), null,
+            bundle.getString("macro.cancel.desc"), KeyEvent.VK_C)));
         macroMenu.addSeparator();
         macroMenu.add(createApplyMacroMenu());
 
@@ -374,13 +386,13 @@ public class MacroActions {
     }
 
     /**
-     * Create apply macro function with browse and recents function
-     * @return 
+     * Creates an "Apply Macro ▶" submenu whose arrow expands to show
+     * "Browse..." and a "Recent Macros ▶" sub-submenu, matching the
+     * style of other split-arrow menus in the app.
      */
     private JMenu createApplyMacroMenu() {
         JMenu applyMenu = new JMenu(bundle.getString("macro.apply.label"));
 
-        //Browse function
         JMenuItem browseItem = new JMenuItem(bundle.getString("macro.recent.browse"));
         browseItem.setMnemonic(KeyEvent.VK_B);
         browseItem.addActionListener(ae -> {
@@ -394,7 +406,6 @@ public class MacroActions {
         });
         applyMenu.add(browseItem);
 
-        //Recent Macros sub-menu
         JMenu recentMenu = new JMenu(bundle.getString("macro.recent.submenu"));
         List<String> recentMacros = loadRecentMacros();
 

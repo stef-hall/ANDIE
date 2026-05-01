@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cosc202.andie;
 
 import java.io.*;
@@ -10,19 +6,7 @@ import java.util.List;
 import java.util.Stack;
 
 /**
- *
  * @author Sam
- */
-
-/**
- * <p>
- * Manages macro recording and playback using ANDIE's existing operation system.
- * </p>
- *
- * <p>
- * Macros are saved as .ops files containing a sequence of ImageOperations that
- * can be applied to any image.
- * </p>
  */
 public class Macro {
 
@@ -31,10 +15,17 @@ public class Macro {
     private String currentMacroName;
     private List<ImageOperation> recordedOperations;
 
+    // Dimensions of the image at the time recording started.
+    // Saved alongside the operations so playback can reject images that are too small.
+    private int recordedWidth;
+    private int recordedHeight;
+
     private Macro() {
         isRecording = false;
         currentMacroName = null;
         recordedOperations = new ArrayList<>();
+        recordedWidth = 0;
+        recordedHeight = 0;
     }
 
     public static Macro getInstance() {
@@ -45,20 +36,22 @@ public class Macro {
     }
 
     /**
-     * Start recording a macro
+     * Start recording a macro, capturing the image dimensions at record time.
      *
      * @param macroName Name of the macro
+     * @param imageWidth  Width of the image being recorded on
+     * @param imageHeight Height of the image being recorded on
      */
-    public void startRecording(String macroName) {
+    public void startRecording(String macroName, int imageWidth, int imageHeight) {
         recordedOperations.clear();
         isRecording = true;
         currentMacroName = macroName;
-        System.out.println("Started recording macro: " + macroName);
+        recordedWidth = imageWidth;
+        recordedHeight = imageHeight;
+        System.out.println("Started recording macro: " + macroName + " on " + imageWidth + "x" + imageHeight);
     }
 
-    /**
-     * Stop recording the current macro
-     */
+    /** Stop recording the current macro */
     public void stopRecording() {
         isRecording = false;
         System.out.println("Stopped recording. Recorded " + recordedOperations.size() + " operations.");
@@ -66,8 +59,6 @@ public class Macro {
 
     /**
      * Record an operation (called by EditableImage when operations are applied)
-     *
-     * @param operation The operation being applied
      */
     public void recordOperation(ImageOperation operation) {
         if (isRecording && operation != null) {
@@ -76,69 +67,80 @@ public class Macro {
         }
     }
 
-    /**
-     * Check if currently recording
-     */
-    public boolean isRecording() {
-        return isRecording;
-    }
+    public boolean isRecording() { return isRecording; }
+
+    public int getRecordedOperationCount() { return recordedOperations.size(); }
+
+    public int getRecordedWidth()  { return recordedWidth; }
+    public int getRecordedHeight() { return recordedHeight; }
 
     /**
-     * Get the number of recorded operations
-     */
-    public int getRecordedOperationCount() {
-        return recordedOperations.size();
-    }
-
-    /**
-     * Save the recorded macro as an .ops file
+     * Save the recorded macro as an .ops file.
+     * Saves a MacroData wrapper containing the operations AND the recorded dimensions.
      */
     public void saveMacro(String filepath) throws IOException {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filepath))) {
-            // Save as a Stack to maintain compatibility with EditableImage
-            Stack<ImageOperation> macroStack = new Stack<>();
-            macroStack.addAll(recordedOperations);
-            oos.writeObject(macroStack);
+            MacroData data = new MacroData(recordedOperations, recordedWidth, recordedHeight);
+            oos.writeObject(data);
         }
     }
 
     /**
-     * Load a macro from an .ops file
+     * Load a macro from an .ops file.
+     * Supports both the new MacroData format and the legacy bare Stack format.
      */
     @SuppressWarnings("unchecked")
-    public List<ImageOperation> loadMacro(String filepath) throws IOException, ClassNotFoundException {
+    public MacroData loadMacro(String filepath) throws IOException, ClassNotFoundException {
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(filepath))) {
-            Stack<ImageOperation> macroStack = (Stack<ImageOperation>) ois.readObject();
-            return new ArrayList<>(macroStack);
+            Object obj = ois.readObject();
+            if (obj instanceof MacroData) {
+                return (MacroData) obj;
+            } else {
+                Stack<ImageOperation> macroStack = (Stack<ImageOperation>) obj;
+                return new MacroData(new ArrayList<>(macroStack), 0, 0);
+            }
         }
     }
 
     /**
-     * Apply a macro to an EditableImage
-     *
-     * @param operations List of operations to apply
-     * @param target     The image to apply to
+     * Apply a macro to an EditableImage, passing recorded dimensions for size checking.
      */
-    public void applyMacro(List<ImageOperation> operations, EditableImage target) {
-        if (target == null || operations == null) {
+    public void applyMacro(MacroData data, EditableImage target) {
+        if (target == null || data == null) {
             return;
         }
-        target.applyBatch(operations);
+        target.applyBatch(data.operations(), data.recordedWidth(), data.recordedHeight());
     }
 
-    /**
-     * Clear recorded operations and reset macro name
-     */
     public void clear() {
         recordedOperations.clear();
         currentMacroName = null;
+        recordedWidth = 0;
+        recordedHeight = 0;
+    }
+
+    public String getCurrentMacroName() {
+        return currentMacroName != null ? currentMacroName : "";
     }
 
     /**
-     * Get the current macro name, or an empty string if none has been set.
-     * Guarding against null here prevents "null.ops" appearing in save dialogs.
+     * Serialisable container that bundles the operation list with the image
+     * dimensions at record time, so size checks work correctly on playback.
      */
-    public String getCurrentMacroName() {
-        return currentMacroName != null ? currentMacroName : "";
+    public static class MacroData implements Serializable {
+        private static final long serialVersionUID = 1L;
+        private final List<ImageOperation> operations;
+        private final int recordedWidth;
+        private final int recordedHeight;
+
+        public MacroData(List<ImageOperation> operations, int recordedWidth, int recordedHeight) {
+            this.operations = new ArrayList<>(operations);
+            this.recordedWidth = recordedWidth;
+            this.recordedHeight = recordedHeight;
+        }
+
+        public List<ImageOperation> operations()  { return operations; }
+        public int recordedWidth()                { return recordedWidth; }
+        public int recordedHeight()               { return recordedHeight; }
     }
 }
