@@ -86,19 +86,52 @@ class EditableImage {
      * clears redoOps, losing the remaining macro operations.
      * </p>
      */
+    /**
+     * Thrown when a macro operation fails because the target image is too
+     * small to support one or more of the recorded operations.
+     */
+    static class ImageTooSmallForMacroException extends RuntimeException {
+        ImageTooSmallForMacroException(String message, Throwable cause) {
+            super(message, cause);
+        }
+    }
+
     private static class MacroBatchOperation implements ImageOperation {
         private static final long serialVersionUID = 1L;
         private final List<ImageOperation> operations;
+        private final int recordedWidth;
+        private final int recordedHeight;
 
-        MacroBatchOperation(List<ImageOperation> operations) {
+        MacroBatchOperation(List<ImageOperation> operations, int recordedWidth, int recordedHeight) {
             this.operations = new ArrayList<>(operations);
+            this.recordedWidth = recordedWidth;
+            this.recordedHeight = recordedHeight;
         }
 
         @Override
         public BufferedImage apply(BufferedImage input) {
+            // Reject immediately if the target image is smaller than the one
+            // the macro was recorded on — operations referencing pixels outside
+            // the image bounds will silently fail or produce wrong results.
+            if (input.getWidth() < recordedWidth || input.getHeight() < recordedHeight) {
+                throw new ImageTooSmallForMacroException(
+                    String.format("Macro was recorded on a %dx%d image but the current image is only %dx%d.",
+                        recordedWidth, recordedHeight, input.getWidth(), input.getHeight()),
+                    null);
+            }
+
             BufferedImage result = input;
-            for (ImageOperation op : operations) {
-                result = op.apply(result);
+            try {
+                for (ImageOperation op : operations) {
+                    result = op.apply(result);
+                }
+            } catch (ImageTooSmallForMacroException e) {
+                throw e;
+            } catch (Exception e) {
+                // Any other runtime failure during playback (e.g. array out of
+                // bounds on a region-based op) is also reported as a size error.
+                throw new ImageTooSmallForMacroException(
+                    "A macro operation failed — the image may be too small for this macro.", e);
             }
             return result;
         }
@@ -313,18 +346,50 @@ class EditableImage {
 
     /**
      * <p>
-     * Apply a batch of {@link ImageOperation}s as a single undoable/redoable group. (fix for macros not remembering all operations)
+     * Apply a batch of {@link ImageOperation}s as a single undoable/redoable group.
+     * </p>
+     *
+     * <p>
+     * The entire macro is wrapped in a {@link MacroBatchOperation} and pushed
+     * onto the ops stack as ONE entry. This means:
+     * <ul>
+     *   <li>One undo step removes the whole macro at once.</li>
+     *   <li>One redo step reapplies the whole macro at once.</li>
+     *   <li>Redoing via {@link redo()} calls {@link apply()}, but since the
+     *       entire batch is a single operation, redoOps is only cleared once
+     *       and all other pending redos are preserved.</li>
+     * </ul>
      * </p>
      *
      * @param operations The list of operations to apply in sequence.
      */
-    public void applyBatch(List<ImageOperation> operations) {
+    /**
+     * Apply a batch of operations as a single undo/redo step, with a size check.
+     *
+     * @param operations     The operations to apply.
+     * @param recordedWidth  Width of the image when the macro was recorded (0 = skip check).
+     * @param recordedHeight Height of the image when the macro was recorded (0 = skip check).
+     */
+    public void applyBatch(List<ImageOperation> operations, int recordedWidth, int recordedHeight) {
         if (operations == null || operations.isEmpty()) {
             return;
         }
-        // This keeps undo/redo working correctly with a single stack.
-        MacroBatchOperation batch = new MacroBatchOperation(operations);
-        apply(batch);
+        try {
+            MacroBatchOperation batch = new MacroBatchOperation(operations, recordedWidth, recordedHeight);
+            current = batch.apply(current);
+            ops.add(batch);
+            redoOps.clear();
+        } catch (ImageTooSmallForMacroException ex) {
+            JOptionPane.showMessageDialog(null,
+                bundle.getString("macro.error.imagetosmall"),
+                bundle.getString("macro.error.title"),
+                JOptionPane.ERROR_MESSAGE);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(null,
+                bundle.getString("no.image.msg"),
+                bundle.getString("no.image.error"),
+                JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     /**
