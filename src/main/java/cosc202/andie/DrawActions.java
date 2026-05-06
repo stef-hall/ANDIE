@@ -18,7 +18,7 @@ import javax.swing.*;
 public class DrawActions {
 
     private static final ResourceBundle bundle = LanguageUtil.getBundle();
-    private static final String[] FILL_OPTIONS = {"Filled", "Outlined", "Both"};
+    private static final String[] FILL_OPTIONS = {bundle.getString("draw.fill.filled"), bundle.getString("draw.fill.outlined"), bundle.getString("draw.fill.both")};
 
     private Color selectedColour = Color.BLACK;
     private int selectedThickness = 1;
@@ -42,9 +42,9 @@ public class DrawActions {
         selectDrawColourAction = new SelectDrawColourAction();
         selectThicknessAction = new SelectThicknessAction();
         selectFillOptionAction = new SelectFillOptionAction();
-        actions.add(new DrawLineAction("Line", null, "Draw Line", null));
-        actions.add(new DrawRectangleAction("Rectangle", null, "Draw Rectangle", null));
-        actions.add(new DrawEllipseAction("Ellipse", null, "Draw Ellipse", null));
+        actions.add(new DrawLineAction(bundle.getString("draw.line"), null, bundle.getString("draw.line.desc"), null));
+        actions.add(new DrawRectangleAction(bundle.getString("draw.rectangle"), null, bundle.getString("draw.rectangle.desc"), null));
+        actions.add(new DrawEllipseAction(bundle.getString("draw.ellipse"), null, bundle.getString("draw.ellipse.desc"), null));
     }
 
     /**
@@ -55,7 +55,7 @@ public class DrawActions {
      * @return The draw menu UI element.
      */
     public JMenu createMenu() {
-        JMenu drawMenu = new JMenu("Draw");
+        JMenu drawMenu = new JMenu(bundle.getString("draw.menu"));
 
         drawMenu.add(new JMenuItem(selectDrawColourAction));
         drawMenu.add(new JMenuItem(selectThicknessAction));
@@ -70,27 +70,27 @@ public class DrawActions {
     }
 
     private boolean isFilled() {
-        return selectedFillOption.equals("Filled") || selectedFillOption.equals("Both");
+        return selectedFillOption.equals(bundle.getString("draw.fill.filled")) || selectedFillOption.equals(bundle.getString("draw.fill.both"));
     }
 
     private boolean isOutlined() {
-        return selectedFillOption.equals("Outlined") || selectedFillOption.equals("Both");
+        return selectedFillOption.equals(bundle.getString("draw.fill.outlined")) || selectedFillOption.equals(bundle.getString("draw.fill.both"));
     }
 
     private String colourLabelText() {
         String hex = String.format("#%02X%02X%02X", selectedColour.getRed(), selectedColour.getGreen(), selectedColour.getBlue());
-        return "<html>Colour: <span style='color:" + hex + ";'>&#9632;</span></html>";
+        return "<html>"+ bundle.getString("draw.colour") + "<span style='color:" + hex + ";'>&#9632;</span></html>";
     }
 
     public class SelectDrawColourAction extends ImageAction {
         public SelectDrawColourAction() {
-            super("Colour:", null, "Choose drawing colours", null);
+            super(bundle.getString("draw.colour"), null, bundle.getString("draw.colour.desc"), null);
             putValue(Action.NAME, colourLabelText());
         }
 
         @Override
         public void actionPerformed(ActionEvent e) {
-            Color chosenColour = JColorChooser.showDialog(target, "Choose Colour", selectedColour);
+            Color chosenColour = JColorChooser.showDialog(target, bundle.getString("draw.colour.choose"), selectedColour);
             if (chosenColour == null) {
                 return;
             }
@@ -101,8 +101,8 @@ public class DrawActions {
     
     public class SelectThicknessAction extends ImageAction {
         public SelectThicknessAction() {
-            super("Thickness:", null, "Choose line Thickness", null);
-            putValue(Action.NAME, "Thickness: " + selectedThickness);
+            super(bundle.getString("draw.thickness"), null, bundle.getString("draw.thickness.desc"), null);
+            putValue(Action.NAME, bundle.getString("draw.thickness") + selectedThickness);
         }
 
         @Override
@@ -124,13 +124,13 @@ public class DrawActions {
                 panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
                 panel.add(thicknessSlider);
                 panel.add(Box.createVerticalStrut(8));
-                panel.add(new JLabel("Thickness:"));
+                panel.add(new JLabel(bundle.getString("draw.thickness")));
                 panel.add(thicknessInput);
 
                 int option = JOptionPane.showConfirmDialog(
                         target,
                         panel,
-                        "Choose line thickness",
+                        bundle.getString("draw.thickness.choose"),
                         JOptionPane.OK_CANCEL_OPTION,
                         JOptionPane.PLAIN_MESSAGE
                 );
@@ -145,20 +145,20 @@ public class DrawActions {
                     if (chosenThickness < 0) {
                         JOptionPane.showMessageDialog(
                                 target,
-                                "Thickness cannot be negative.",
-                                "Invalid Thickness",
+                                bundle.getString("draw.thickness.negative"),
+                                bundle.getString("draw.thickness.invalidnumber"),
                                 JOptionPane.ERROR_MESSAGE
                         );
                         continue;
                     }
                     selectedThickness = chosenThickness;
-                    putValue(Action.NAME, "Thickness: " + selectedThickness);
+                    putValue(Action.NAME, bundle.getString("draw.thickness") + selectedThickness);
                     return;
                 } catch (NumberFormatException ex) {
                     JOptionPane.showMessageDialog(
                             target,
-                            "Please enter a valid whole number.",
-                            "Invalid Thickness",
+                            bundle.getString("draw.thickness.invalidnumber"),
+                            bundle.getString("draw.thickness.invalid"),
                             JOptionPane.ERROR_MESSAGE
                     );
                 }
@@ -168,15 +168,15 @@ public class DrawActions {
 
     public class SelectFillOptionAction extends ImageAction {
         public SelectFillOptionAction() {
-            super("Fill: " + selectedFillOption, null, "Choose fill style for shapes", null);
+            super(bundle.getString("draw.fill") + selectedFillOption, null, bundle.getString("draw.fill.desc"), null);
         }
 
         @Override
         public void actionPerformed(ActionEvent e) {
             String choice = (String) JOptionPane.showInputDialog(
                     target,
-                    "Choose shape style",
-                    "Shape style",
+                    bundle.getString("draw.fill.choose"),
+                    bundle.getString("draw.fill.title"),
                     JOptionPane.QUESTION_MESSAGE,
                     null,
                     FILL_OPTIONS,
@@ -188,7 +188,7 @@ public class DrawActions {
             }
 
             selectedFillOption = choice;
-            putValue(Action.NAME, "Fill: " + selectedFillOption);
+            putValue(Action.NAME, bundle.getString("draw.fill") + selectedFillOption);
         }
     }
 
