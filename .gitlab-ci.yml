@@ -6,6 +6,9 @@ release_build:
   image: gradle:8.10-jdk21
 
   script:
+    - apt-get update
+    - apt-get install -y zip
+
     - gradle clean build javadoc --no-daemon --no-configuration-cache
 
     - mkdir -p build/release
