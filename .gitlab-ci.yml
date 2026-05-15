@@ -5,8 +5,11 @@ release_build:
   stage: build
   image: gradle:8.10-jdk21
 
+  variables:
+    GRADLE_OPTS: "-Dorg.gradle.configuration-cache=false -Dhttps.proxyHost=registry.otago.ac.nz -Dhttps.proxyPort=8080 -Dhttp.proxyHost=registry.otago.ac.nz -Dhttp.proxyPort=8080"
+
   script:
-    - gradle clean build javadoc
+    - gradle clean build javadoc --no-configuration-cache
 
     - mkdir -p build/release
     - cp build/libs/*.jar build/release/andie.jar
