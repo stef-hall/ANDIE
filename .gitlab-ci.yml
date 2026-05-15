@@ -3,21 +3,18 @@ stages:
 
 release_build:
   stage: build
-  image: eclipse-temurin:21
+  image: gradle:8.10-jdk21
 
   script:
-    - mkdir -p build/classes
-    - javac -d build/classes $(find src/main/java -name "*.java")
-
-    - mkdir -p build/javadoc
-    - javadoc -d build/javadoc $(find src/main/java -name "*.java")
+    - gradle clean build javadoc
 
     - mkdir -p build/release
-    - jar cf build/release/andie.jar -C build/classes .
+    - cp build/libs/*.jar build/release/andie.jar
 
     - mkdir -p build/zip-content
     - cp -r src build/zip-content/src
-    - cp -r build/javadoc build/zip-content/javadoc
+    - cp -r build/docs/javadoc build/zip-content/javadoc
+
     - cd build/zip-content
     - zip -r ../release/andie-release.zip .
     - cd ../..
@@ -27,5 +24,5 @@ release_build:
     paths:
       - build/release/andie.jar
       - build/release/andie-release.zip
-      - build/javadoc/
+      - build/docs/javadoc/
     expire_in: 1 week
