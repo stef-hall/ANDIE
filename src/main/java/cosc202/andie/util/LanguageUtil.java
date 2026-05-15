@@ -21,7 +21,7 @@ import java.util.logging.Logger;
  * 4.0</a>
  * </p>
  *
- * @author Mark George <mark.george@otago.ac.nz>
+ * @author Mark George
  * @version 1.0
  */
 public class LanguageUtil {
