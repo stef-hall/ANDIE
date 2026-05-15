@@ -1,12 +1,19 @@
 stages:
   - build
 
+cache:
+  key: gradle-cache
+  paths:
+    - .gradle/caches/
+    - .gradle/wrapper/
+
 release_build:
   stage: build
   image: gradle:8.10-jdk21
 
   variables:
-    GRADLE_OPTS: "-Dorg.gradle.configuration-cache=false -Dhttps.proxyHost=registry.otago.ac.nz -Dhttps.proxyPort=8080 -Dhttp.proxyHost=registry.otago.ac.nz -Dhttp.proxyPort=8080"
+    GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+    GRADLE_OPTS: "-Dorg.gradle.configuration-cache=false"
 
   script:
     - gradle clean build javadoc --no-configuration-cache
