@@ -2,7 +2,7 @@ stages:
   - build
 
 cache:
-  key: gradle-cache
+  key: "$CI_PROJECT_NAME-gradle"
   paths:
     - .gradle/caches/
     - .gradle/wrapper/
@@ -13,10 +13,10 @@ release_build:
 
   variables:
     GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
-    GRADLE_OPTS: "-Dorg.gradle.configuration-cache=false"
 
   script:
-    - gradle clean build javadoc --no-configuration-cache
+    - chmod +x ./gradlew
+    - ./gradlew clean build javadoc --no-daemon --no-configuration-cache
 
     - mkdir -p build/release
     - cp build/libs/*.jar build/release/andie.jar
