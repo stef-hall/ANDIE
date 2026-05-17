@@ -199,3 +199,18 @@ tasks.register("generateWrapper", Wrapper) {
 		println "Generated wrapper for Gradle ${gradleVersion}";
 	}
 }
+
+javadoc {
+    options.author = true
+    options.version = true
+    options.windowTitle = "${project.name} API Documentation"
+}
+
+tasks.register("zipProject", Zip) {
+    group = "Project"
+    description = "Create a ZIP of the project source."
+    archiveFileName = "project.zip"
+    destinationDirectory = file("$buildDir")
+    from projectDir
+    exclude 'build', '.gradle', '.git'
+}
