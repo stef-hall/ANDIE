@@ -1,31 +1,19 @@
-stages:
-  - build
-
-release_build:
-  stage: build
-  image: gradle:8.10-jdk21
-
+# The Docker image that will be used to build your app
+image: grade:8-jdk21
+create-pages:
+  pages:
+    # The folder that contains the files to be exposed at the Page URL
+    publish: public
+  rules:
+    # This ensures that only pushes to the default branch will trigger
+    # a pages deploy
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
   script:
-    - apt-get update
-    - apt-get install -y zip
-
-    - gradle clean build javadoc --no-daemon --no-configuration-cache
-
-    - mkdir -p build/release
-    - cp build/libs/*.jar build/release/andie.jar
-
-    - mkdir -p build/zip-content
-    - cp -r src build/zip-content/src
-    - cp -r build/docs/javadoc build/zip-content/javadoc
-
-    - cd build/zip-content
-    - zip -r ../release/andie-release.zip .
-    - cd ../..
-
-  artifacts:
-    name: "andie-release-build"
-    paths:
-      - build/release/andie.jar
-      - build/release/andie-release.zip
-      - build/docs/javadoc/
-    expire_in: 1 week
+    - gradle build
+    - gradle -Dorg.gradle.welcome=never javadoc
+    - mkdir -p public/javadoc
+    - cp -r build/docs/javadoc/* public/javadoc/
+    - cp build/libs/*.jar public/
+    - cp README.md public/
+    - cp index.html public/
+    - cp style.css public/
