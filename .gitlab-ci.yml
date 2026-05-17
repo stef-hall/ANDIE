@@ -1,19 +1,32 @@
 # The Docker image that will be used to build your app
 image: gradle:jdk21
-create-pages:
-  pages:
-    # The folder that contains the files to be exposed at the Page URL
-    publish: public
-  rules:
-    # This ensures that only pushes to the default branch will trigger
-    # a pages deploy
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+
+stages:
+  - build
+  - deploy
+
+javadoc:
+  stage: build
   script:
-    - ./gradlew build
-    - ./gradlew -Dorg.gradle.welcome=never javadoc
-    - mkdir -p public/javadoc
-    - cp -r build/docs/javadoc/* public/javadoc/
-    - cp build/libs/*.jar public/
-    - cp README.md public/
-    - cp index.html public/
-    - cp style.css public/
+    - echo 'Attempting to generate JavaDoc documentation...'
+    - gradle -Dorg.gradle.welcome=never javadoc
+    - echo 'Done.'
+  artifacts:
+    paths:
+      - build/docs
+
+pages:
+  stage: deploy
+  script:
+    - set +o pipefail
+    - mkdir public
+    - echo "testing 123" > public/test.txt
+    - cp -r build/docs/javadoc/ public/docs/
+    - cp build/libs/andie-1.0.0.jar public/
+    - find public | head
+    - echo 'Diagnostic output - first ten public/ files listed'
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
