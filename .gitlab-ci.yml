@@ -1,5 +1,5 @@
 # The Docker image that will be used to build your app
-image: grade:8-jdk21
+image: gradle:jdk21
 create-pages:
   pages:
     # The folder that contains the files to be exposed at the Page URL
@@ -9,8 +9,8 @@ create-pages:
     # a pages deploy
     - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
   script:
-    - gradle build
-    - gradle -Dorg.gradle.welcome=never javadoc
+    - ./gradlew build
+    - ./gradlew -Dorg.gradle.welcome=never javadoc
     - mkdir -p public/javadoc
     - cp -r build/docs/javadoc/* public/javadoc/
     - cp build/libs/*.jar public/
