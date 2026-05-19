@@ -63,10 +63,10 @@ public class ColourActions {
         
         //List of actions in the contrst mask category
         contrastMaskActions = new ArrayList<>();
-        contrastMaskActions.add(new ContrastMaskAction("Illusions.hu", null, "Applies contrast mask using Illusions.hu blend function", KeyEvent.VK_C, "Illusions.hu"));
-        contrastMaskActions.add(new ContrastMaskAction("Pegtop", null, "Applies contrast mask using Pegtop blend function", KeyEvent.VK_C, "Pegtop"));
-        contrastMaskActions.add(new ContrastMaskAction("Photoshop", null, "Applies contrast mask using Photoshop blend function", KeyEvent.VK_C, "Photoshop"));
-        contrastMaskActions.add(new ContrastMaskAction("W3C", null, "Applies contrast mask using W3C blend function", KeyEvent.VK_C, "W3C"));
+        contrastMaskActions.add(new ContrastMaskAction("Illusions.hu", null, bundle.getString("colour.mask.illusions.desc"), KeyEvent.VK_C, "Illusions.hu"));
+        contrastMaskActions.add(new ContrastMaskAction("Pegtop", null, bundle.getString("colour.mask.pegtop.desc"), KeyEvent.VK_C, "Pegtop"));
+        contrastMaskActions.add(new ContrastMaskAction("Photoshop", null, bundle.getString("colour.mask.photoshop.desc"), KeyEvent.VK_C, "Photoshop"));
+        contrastMaskActions.add(new ContrastMaskAction("W3C", null, bundle.getString("colour.mask.w3c.desc"), KeyEvent.VK_C, "W3C"));
     }
 
     /**
@@ -86,7 +86,7 @@ public class ColourActions {
         }
         
         //create and add contrast mask actions to contrast mask submenu
-        JMenu contrastMaskMenu = new JMenu("Contrast Mask");
+        JMenu contrastMaskMenu = new JMenu(bundle.getString("menu.colour.contrastmask"));
         
         for(Action action: contrastMaskActions) {
             contrastMaskMenu.add(new JMenuItem(action));
@@ -509,13 +509,13 @@ public class ColourActions {
             //pop-up dialog box to ask user for input
             double minR = 1;
             double maxR = 10;
-            JLabel radiusLabel = new JLabel("Enter blur radius between 1 and 10");
+            JLabel radiusLabel = new JLabel(bundle.getString("colour.mask.radiusprompt"));
             SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, minR, maxR, 1);
             JSpinnerValid radiusSpinner = new JSpinnerValid(radiusModel);
             
             double minS = 1;
             double maxS = 100;
-            JLabel strengthLabel = new JLabel("Enter strength 1 and 100");
+            JLabel strengthLabel = new JLabel(bundle.getString("colour.mask.strengthprompt"));
             SpinnerNumberModel strengthModel = new SpinnerNumberModel(100, minS, maxS, 1);
             JSpinnerValid strengthSpinner = new JSpinnerValid(strengthModel);
             
@@ -532,7 +532,7 @@ public class ColourActions {
             mainPanel.add(strengthPanel, BorderLayout.CENTER);
             
             while (true) {
-                int option = JOptionPane.showOptionDialog(null, mainPanel, "Contrast Mask", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+                int option = JOptionPane.showOptionDialog(null, mainPanel, bundle.getString("menu.colour.contrastmask"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
                 // Check the return value from the dialog box.
                 if (option == JOptionPane.CANCEL_OPTION) {
