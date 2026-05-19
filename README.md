@@ -57,6 +57,9 @@ To test the functionality of the additional features, we used the provided test 
 * Opening a non-supported file type will cause the application to shut down. 
 * During __Save As__ the user can try and save the image as an unsupported file type. In this instance, only the ops file will be saved.
 
+### JNI Error
+If prompted with a JNI error or any other error trying to open the .jar file, This is caused by a wrong form of Java installed.
+Please download Java 25 preferably before tyring to run the .jar file. To launch in CMD please use: "-jar andie-1.0.0.jar" in the /public folder. If running into errors again, please set your Java version to a working version in CMD like so: '"C:\...\Java25\java.exe" -jar andie-1.0.0.jar'
 
 ### Refactoring
 During the writing of the Export function there was a few functions added to the EditableImage.java class, along side the functions that were already there like "Save" and "SaveAs". This handles flattening if nessacary, and saves the file to the desired file location and type.
