@@ -34,6 +34,7 @@ public class ColourActions {
      */
     protected ArrayList<Action> actions;
     protected ArrayList<Action> channelSwapActions;
+    protected ArrayList<Action> contrastMaskActions;
 
     /**
      * <p>
@@ -59,6 +60,13 @@ public class ColourActions {
         channelSwapActions.add(new ColourChannelSwapAction("BGR", null, bundle.getString("colour.swap.bgr.desc"), KeyEvent.VK_C, "BGR"));
         channelSwapActions.add(new ColourChannelSwapAction("GRB", null, bundle.getString("colour.swap.grb.desc"), KeyEvent.VK_C, "GRB"));
         channelSwapActions.add(new ColourChannelSwapAction("GBR", null, bundle.getString("colour.swap.gbr.desc"), KeyEvent.VK_C, "GBR"));
+        
+        //List of actions in the contrst mask category
+        contrastMaskActions = new ArrayList<>();
+        contrastMaskActions.add(new ContrastMaskAction("Illusions.hu", null, bundle.getString("colour.mask.illusions.desc"), KeyEvent.VK_C, "Illusions.hu"));
+        contrastMaskActions.add(new ContrastMaskAction("Pegtop", null, bundle.getString("colour.mask.pegtop.desc"), KeyEvent.VK_C, "Pegtop"));
+        contrastMaskActions.add(new ContrastMaskAction("Photoshop", null, bundle.getString("colour.mask.photoshop.desc"), KeyEvent.VK_C, "Photoshop"));
+        contrastMaskActions.add(new ContrastMaskAction("W3C", null, bundle.getString("colour.mask.w3c.desc"), KeyEvent.VK_C, "W3C"));
     }
 
     /**
@@ -77,6 +85,13 @@ public class ColourActions {
             channelSwapMenu.add(new JMenuItem(action));
         }
         
+        //create and add contrast mask actions to contrast mask submenu
+        JMenu contrastMaskMenu = new JMenu(bundle.getString("menu.colour.contrastmask"));
+        
+        for(Action action: contrastMaskActions) {
+            contrastMaskMenu.add(new JMenuItem(action));
+        }
+        
         // create and add primary actions to colour menu
         JMenu fileMenu = new JMenu(bundle.getString("menu.colour"));
         
@@ -85,6 +100,7 @@ public class ColourActions {
         }
         
         fileMenu.add(channelSwapMenu);
+        fileMenu.add(contrastMaskMenu);
         fileMenu.setMnemonic(KeyEvent.VK_C);
         return fileMenu;
     }
@@ -377,7 +393,7 @@ public class ColourActions {
      * Action to contrast adjustment to an image.
      * </p>
      *
-     * @see ImageThresholding
+     * @see BrightnessAndContrast
      */
     public class ContrastAction extends ImageAction{
         
@@ -444,4 +460,108 @@ public class ColourActions {
             target.getParent().revalidate();
         }
     }
+    
+   /**
+     * <p>
+     * Action to apply a contrast mask to an image.
+     * </p>
+     *
+     * @see ContrastMask
+     */
+    public class ContrastMaskAction extends ImageAction {
+        
+        private String blend;
+        
+        /**
+         * <p>
+         * Create a new contrast mask action.
+         * </p>
+         *
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         * null).
+         */
+        ContrastMaskAction(String name, ImageIcon icon, String desc, Integer mnemonic, String blend) {
+            super(name, icon, desc, mnemonic);
+            this.blend = blend;
+        }
+
+        /**
+         * <p>
+         * Callback for when the contrast mask action is triggered.
+         * </p>
+         *
+         * <p>
+         * This method is called whenever the ContrastMaskAction is triggered.
+         * It applies a contrast mask.
+         * </p>
+         *
+         * @param e The event triggering this callback.
+         */
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            //default values
+            int radius = 1;
+            int strength = 0;
+            
+            //pop-up dialog box to ask user for input
+            double minR = 1;
+            double maxR = 10;
+            JLabel radiusLabel = new JLabel(bundle.getString("colour.mask.radiusprompt"));
+            SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, minR, maxR, 1);
+            JSpinnerValid radiusSpinner = new JSpinnerValid(radiusModel);
+            
+            double minS = 1;
+            double maxS = 100;
+            JLabel strengthLabel = new JLabel(bundle.getString("colour.mask.strengthprompt"));
+            SpinnerNumberModel strengthModel = new SpinnerNumberModel(100, minS, maxS, 1);
+            JSpinnerValid strengthSpinner = new JSpinnerValid(strengthModel);
+            
+            JPanel radiusPanel = new JPanel(new BorderLayout());
+            radiusPanel.add(radiusLabel, BorderLayout.NORTH);
+            radiusPanel.add(radiusSpinner, BorderLayout.CENTER);
+            
+            JPanel strengthPanel = new JPanel(new BorderLayout());
+            strengthPanel.add(strengthLabel, BorderLayout.NORTH);
+            strengthPanel.add(strengthSpinner, BorderLayout.CENTER);
+            
+            JPanel mainPanel = new JPanel(new BorderLayout());
+            mainPanel.add(radiusPanel, BorderLayout.NORTH);
+            mainPanel.add(strengthPanel, BorderLayout.CENTER);
+            
+            while (true) {
+                int option = JOptionPane.showOptionDialog(null, mainPanel, bundle.getString("menu.colour.contrastmask"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+                // Check the return value from the dialog box.
+                if (option == JOptionPane.CANCEL_OPTION) {
+                    return;
+                } else if (option == JOptionPane.OK_OPTION) {
+                    radius = radiusModel.getNumber().intValue();
+                    strength = strengthModel.getNumber().intValue();
+                    
+                    boolean valid = true;
+                    
+                    if ( minR > radius || radius > maxR ) {
+                        radiusSpinner.OORerror(minR, maxR);
+                        valid = false;
+                    }
+                    if ( minS > strength || strength > maxS ) {
+                        strengthSpinner.OORerror(minS, maxS );
+                        valid = false;
+                    }
+                    if(valid){break;}
+
+                }
+            }
+            
+            
+            
+            target.getImage().apply(new ContrastMask(radius, strength, blend));
+            target.repaint();
+            target.getParent().revalidate();
+        }
+
+    } 
 }
