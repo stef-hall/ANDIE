@@ -9,11 +9,12 @@ build:
   stage: build
   script:
     - echo 'Attempting to build JAR...'
-    - gradle build
+    - gradle clean build
     - echo 'Done.'
   artifacts:
     paths:
       - build/libs
+      - libs
 
 javadoc:
   stage: build
@@ -36,6 +37,7 @@ pages:
     - echo "testing 123" > public/test.txt
     - cp -r build/docs/javadoc/ public/docs/
     - cp build/libs/andie-1.0.0.jar public/
+    - cp -r libs public/
     - cp index.html public/
     - cp styles.css public/
     - find public | head
