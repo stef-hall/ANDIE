@@ -1,5 +1,5 @@
 # The Docker image that will be used to build your app
-image: gradle:9-jdk25-alpine
+image: altitude.otago.ac.nz:4567/tynsa655/gradle9-temurin25-zip main:latest
 
 stages:
   - build
