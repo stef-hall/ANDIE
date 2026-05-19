@@ -46,4 +46,4 @@ pages:
     paths:
       - public
   only:
-    - PuttingLibsinJar
+    - main
