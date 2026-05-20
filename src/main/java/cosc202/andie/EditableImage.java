@@ -9,87 +9,16 @@ import java.awt.image.*;
 import javax.imageio.*;
 import javax.swing.JOptionPane;
 
-/**
- * <p>
- * An image with a set of operations applied to it.
- * </p>
- *
- * <p>
- * The EditableImage represents an image with a series of operations applied to
- * it. It is fairly core to the ANDIE program, being the central data structure.
- * The operations are applied to a copy of the original image so that they can
- * be undone. THis is what is meant by "A Non-Destructive Image Editor" - you
- * can always undo back to the original image.
- * </p>
- *
- * <p>
- * Internally the EditableImage has two {@link BufferedImage}s - the original
- * image and the result of applying the current set of operations to it. The
- * operations themselves are stored on a {@link Stack}, with a second
- * {@link Stack} being used to allow undone operations to be redone.
- * </p>
- *
- * <p>
- * <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA
- * 4.0</a>
- * </p>
- *
- * @author Steven Mills
- * @version 1.0
- */
 class EditableImage {
     private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
-    /**
-     * The original image. This should never be altered by ANDIE.
-     */
     private BufferedImage original;
-
-    /**
-     * The current image, the result of applying {@link ops} to {@link original}.
-     */
     private BufferedImage current;
-
-    /**
-     * The sequence of operations currently applied to the image.
-     */
     private Stack<ImageOperation> ops;
-
-    /**
-     * A memory of 'undone' operations to support 'redo'.
-     */
     private Stack<ImageOperation> redoOps;
-
-    /**
-     * The file where the original image is stored.
-     */
     private String imageFilename;
-
-    /**
-     * The file where the operation sequence is stored.
-     */
     private String opsFilename;
 
-    // -------------------------------------------------------------------------
-    // MacroBatchOperation — internal wrapper
-    // -------------------------------------------------------------------------
-
-    /**
-     * <p>
-     * A wrapper that groups multiple {@link ImageOperation}s into a single
-     * entry on the ops/redoOps stacks.
-     * </p>
-     *
-     * <p>
-     * This means the entire macro counts as one undo/redo step. Without this,
-     * redoing the first operation of a macro would call {@link apply()} which
-     * clears redoOps, losing the remaining macro operations.
-     * </p>
-     */
-    /**
-     * Thrown when a macro operation fails because the target image is too
-     * small to support one or more of the recorded operations.
-     */
     static class ImageTooSmallForMacroException extends RuntimeException {
         ImageTooSmallForMacroException(String message, Throwable cause) {
             super(message, cause);
@@ -110,45 +39,25 @@ class EditableImage {
 
         @Override
         public BufferedImage apply(BufferedImage input) {
-            // Reject immediately if the target image is smaller than the one
-            // the macro was recorded on — operations referencing pixels outside
-            // the image bounds will silently fail or produce wrong results.
-            if (input.getWidth() < recordedWidth || input.getHeight() < recordedHeight) {
-                throw new ImageTooSmallForMacroException(
-                    String.format("Macro was recorded on a %dx%d image but the current image is only %dx%d.",
-                        recordedWidth, recordedHeight, input.getWidth(), input.getHeight()),
-                    null);
-            }
-
             BufferedImage result = input;
-            try {
-                for (ImageOperation op : operations) {
+            for (ImageOperation op : operations) {
+                try {
                     result = op.apply(result);
+                } catch (Exception e) {
+                    if (op instanceof DrawLine ||
+                        op instanceof DrawRectangle ||
+                        op instanceof DrawEllipse ||
+                        op instanceof CropAction) {
+                        throw new ImageTooSmallForMacroException(
+                            "A draw or crop operation failed — the image may be too small for this macro.", e);
+                    }
+                    // For all other operations, skip silently
                 }
-            } catch (ImageTooSmallForMacroException e) {
-                throw e;
-            } catch (Exception e) {
-                // Any other runtime failure during playback (e.g. array out of
-                // bounds on a region-based op) is also reported as a size error.
-                throw new ImageTooSmallForMacroException(
-                    "A macro operation failed — the image may be too small for this macro.", e);
             }
             return result;
         }
     }
 
-    // -------------------------------------------------------------------------
-
-    /**
-     * <p>
-     * Create a new EditableImage.
-     * </p>
-     *
-     * <p>
-     * A new EditableImage has no image (it is a null reference), and an empty
-     * stack of operations.
-     * </p>
-     */
     public EditableImage() {
         original = null;
         current = null;
@@ -158,59 +67,10 @@ class EditableImage {
         opsFilename = null;
     }
 
-    /**
-     * <p>
-     * Check if there is an image loaded.
-     * </p>
-     *
-     * @return True if there is an image, false otherwise.
-     */
     public boolean hasImage() {
         return current != null;
     }
 
-    /**
-     * <p>
-     * Make a 'deep' copy of a BufferedImage.
-     * </p>
-     *
-     * <p>
-     * Object instances in Java are accessed via references, which means that
-     * assignment does not copy an object, it merely makes another reference to
-     * the original. In order to make an independent copy, the {@code clone()}
-     * method is generally used. {@link BufferedImage} does not implement
-     * {@link Cloneable} interface, and so the {@code clone()} method is not
-     * accessible.
-     * </p>
-     *
-     * <p>
-     * This method makes a cloned copy of a BufferedImage. This requires
-     * knowledge of some details about the internals of the BufferedImage, but
-     * essentially comes down to making a new BufferedImage made up of copies of
-     * the internal parts of the input.
-     * </p>
-     *
-     * <p>
-     * This code is taken from StackOverflow:
-     * <a href="https://stackoverflow.com/a/3514297">https://stackoverflow.com/a/3514297</a>
-     * in response to
-     * <a href="https://stackoverflow.com/questions/3514158/how-do-you-clone-a-bufferedimage">https://stackoverflow.com/questions/3514158/how-do-you-clone-a-bufferedimage</a>.
-     * Code by Klark used under the CC BY-SA 2.5 license.
-     * </p>
-     *
-     * <p>
-     * Updated by MG 2025 to fix an error that occurs when copying a sub-image.
-     * </p>
-     *
-     * <p>
-     * This method (only) is released under
-     * <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA
-     * 2.5</a>
-     * </p>
-     *
-     * @param bi The BufferedImage to copy.
-     * @return A deep copy of the input.
-     */
     private static BufferedImage deepCopy(BufferedImage bi) {
         ColorModel cm = bi.getColorModel();
         boolean isAlphaPremultiplied = cm.isAlphaPremultiplied();
@@ -218,21 +78,6 @@ class EditableImage {
         return new BufferedImage(cm, raster, isAlphaPremultiplied, null);
     }
 
-    /**
-     * <p>
-     * Open an image from a file.
-     * </p>
-     *
-     * <p>
-     * Opens an image from the specified file. Also tries to open a set of
-     * operations from the file with <code>.ops</code> added. So if you open
-     * <code>some/path/to/image.png</code>, this method will also try to read
-     * the operations from <code>some/path/to/image.png.ops</code>.
-     * </p>
-     *
-     * @param filePath The file to open the image from.
-     * @throws Exception If something goes wrong.
-     */
     public void open(String filePath) throws Exception {
         imageFilename = filePath;
         opsFilename = imageFilename + ".ops";
@@ -251,7 +96,6 @@ class EditableImage {
             objIn.close();
             fileIn.close();
         } catch (Exception ex) {
-            // Could be no file or something else. Carry on for now.
             ops.clear();
             redoOps.clear();
         }
@@ -306,27 +150,12 @@ class EditableImage {
         }
     }
 
-    /**
-     * <p>
-     * Save an image to a specified file.
-     * </p>
-     *
-     * @param imageFilename The file location to save the image to.
-     * @throws Exception If something goes wrong.
-     */
     public void saveAs(String imageFilename) throws Exception {
         this.imageFilename = imageFilename;
         this.opsFilename = imageFilename + ".ops";
         save();
     }
 
-    /**
-     * <p>
-     * Apply an {@link ImageOperation} to this image.
-     * </p>
-     *
-     * @param op The operation to apply.
-     */
     public void apply(ImageOperation op) {
         try {
             Macro macro = Macro.getInstance();
@@ -344,32 +173,6 @@ class EditableImage {
         }
     }
 
-    /**
-     * <p>
-     * Apply a batch of {@link ImageOperation}s as a single undoable/redoable group.
-     * </p>
-     *
-     * <p>
-     * The entire macro is wrapped in a {@link MacroBatchOperation} and pushed
-     * onto the ops stack as ONE entry. This means:
-     * <ul>
-     *   <li>One undo step removes the whole macro at once.</li>
-     *   <li>One redo step reapplies the whole macro at once.</li>
-     *   <li>Redoing via {@link redo()} calls {@link apply()}, but since the
-     *       entire batch is a single operation, redoOps is only cleared once
-     *       and all other pending redos are preserved.</li>
-     * </ul>
-     * </p>
-     *
-     * @param operations The list of operations to apply in sequence.
-     */
-    /**
-     * Apply a batch of operations as a single undo/redo step, with a size check.
-     *
-     * @param operations     The operations to apply.
-     * @param recordedWidth  Width of the image when the macro was recorded (0 = skip check).
-     * @param recordedHeight Height of the image when the macro was recorded (0 = skip check).
-     */
     public void applyBatch(List<ImageOperation> operations, int recordedWidth, int recordedHeight) {
         if (operations == null || operations.isEmpty()) {
             return;
@@ -392,44 +195,25 @@ class EditableImage {
         }
     }
 
-    /**
-     * <p>
-     * Undo the last {@link ImageOperation} applied to the image.
-     * </p>
-     */
     public void undo() {
         redoOps.push(ops.pop());
         refresh();
     }
 
-    /**
-     * <p>
-     * Reapply the most recently {@link undo}ne {@link ImageOperation} to the
-     * image.
-     * </p>
-     */
     public void redo() {
         apply(redoOps.pop());
     }
 
-    /**
-     * <p>
-     * Get the current image after the operations have been applied.
-     * </p>
-     *
-     * @return The result of applying all of the current operations to the
-     * {@link original} image.
-     */
     public BufferedImage getCurrentImage() {
         return current;
     }
-    
+
     public String getCurrentFileType() {
         int lastDot = imageFilename.lastIndexOf('.');
         String result = (lastDot == -1) ? "" : imageFilename.substring(lastDot + 1);
         return result;
     }
-    
+
     public String getCurrentFileDir() {
         return imageFilename;
     }
@@ -456,19 +240,6 @@ class EditableImage {
         current = up;
     }
 
-    /**
-     * <p>
-     * Reapply the current list of operations to the original.
-     * </p>
-     *
-     * <p>
-     * While the latest version of the image is stored in {@link current}, this
-     * method makes a fresh copy of the original and applies the operations to
-     * it in sequence. This is useful when undoing changes to the image, or in
-     * any other case where {@link current} cannot be easily incrementally
-     * updated.
-     * </p>
-     */
     private void refresh() {
         current = deepCopy(original);
         for (ImageOperation op : ops) {
