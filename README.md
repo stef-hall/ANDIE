@@ -13,23 +13,34 @@
 ## ANDIE
 When you run the ANDIE application, you will be first prompted to select your language preference between English and Maori. Another prompt will ask you to select either a dark or light theme for the graphical interface.
 
-To open an image to edit within ANDIE, navigate to __File__ in the menu bar and select __Open__. Find the image you want to edit and once you have it selected, click __Open__ and the image will appear in the interface.
+To open an image to edit within ANDIE, navigate to __File__ in the menu bar and select __Open__. Find the image you want to edit and once you have it selected, click __Open__ and the image will appear in the interface. Or, you can drag and drop the image directly into the __ANDIE__ interface.
 
-From here you can edit your image using the features within the __Filter__, __Colour__ and __Transform__ menus. (see below for a description of the features) 
-If you make a change to your image that you would like to reverse, navigate to the __Edit__ menu and select __Undo__. You can reverse as many changes as you need. Selecting the __Redo__ option in the __Edit__ menu will add back the change that was reversed.
+From here you can edit your image using the features within the __Filter__, __Colour__, __Transform__ and __Draw__ menus. (see below for a description of the features) 
+If you make a change to your image that you would like to reverse, navigate to the __Edit__ menu and select __Undo__ or press __ctrl+z__. You can reverse as many changes as you need. Selecting the __Redo__ option in the __Edit__ menu will add back the change that was reversed.
 
 In the __View__ menu, you can select __Zoom In__ or __Zoom Out__ to change your view of the image without altering it. __Zoom Full__ will take you back to the original scale of the image.
 
 When you are happy with your image, navigate to the __File__ menu. __Save__ will save your changes to the original file. __Save As__ will save your image as a separate _copy_ of the original. To export the image, select __Export As__ and select the file type you would like the image to be.
 
 
-### New Features
+## New Features
 
 #### Toolbar
+Beneath the menu bar, there is now a __Toolbar__ which gives the user quick access to some of the common functions in __ANDIE__. The common functions included are opening a file, save the file, save as a copy, undo, redo, zoom in and zoom out.
 
 #### Keyboard Shortcuts
+__ANDIE__ now has keyboard shortcuts for common functions to  make editing faster. Below is a list of the shortcuts __ANDIE__ has.
+| Function | Shortcut |
+| ----------- | ----------- |
+| Open | ctrl + O |
+| Save | ctrl + S |
+| Undo | ctrl + Z |
+| Redo | ctrl + Y |
+| Zoom In | ctrl + __+__ |
+| Zoom Out | ctrl + __-__|
+| Quit | ctrl + Q |
 
-#### Mouse Selection
+#### Drag and Drop
 
 #### Filters
 The __Sharpen Filter__ will enhance the difference between the neighbouring pixels. 
@@ -78,7 +89,6 @@ To test the functionality of the additional features, we used the provided test 
 
 
 #### Bugs
-* Opening a non-supported file type will cause the application to shut down. 
 * During __Save As__ the user can try and save the image as an unsupported file type. In this instance, only the ops file will be saved.
 
 ### JNI Error
