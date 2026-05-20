@@ -37,7 +37,7 @@ pages:
     - cp index.html public/
     - cp styles.css public/
     - cd public
-    - zip -r9 ANDIE.zip andie-1.0.0.jar docs/
+    - zip -r9 ANDIE.zip andie-1.0.0.jar docs/ libs/
     - cd -
     - find public | head
     - echo 'Diagnostic output - first ten public/ files listed'
