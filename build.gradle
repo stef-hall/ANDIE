@@ -1,128 +1,139 @@
 plugins {
-	id "application";
+	id "application"
 }
 
-def defaultMainClassName = "cosc202.andie.Andie";
+version = '1.0.0'
+
+def defaultMainClassName = "cosc202.andie.Andie"
 
 application {
-	mainClass = project.hasProperty("mainClass") ? project.getProperty("mainClass") : defaultMainClassName;
+	mainClass = project.hasProperty("mainClass") ? project.getProperty("mainClass") : defaultMainClassName
 }
 
 repositories {
-	mavenCentral();
+	mavenCentral()
 }
 
 dependencies {
-    implementation 'com.formdev:flatlaf:3.4'
+	implementation fileTree(dir: "libs", include: ["*.jar"])
+}
+
+jar {
+	manifest {
+		attributes(
+			"Main-Class": defaultMainClassName,
+			"Class-Path": "libs/flatlaf-3.4.jar"
+		)
+	}
 }
 
 run {
-	standardInput = System.in;
+	standardInput = System.in
 }
 
 test {
-	useJUnitPlatform();
+	useJUnitPlatform()
 
 	testLogging {
-		showStandardStreams = true;
+		showStandardStreams = true
 	}
 }
 
 /* convenience tasks for working with a project */
 
-def layout = project.layout;
+def layout = project.layout
 
 tasks.register("createMissingSourceDirs") {
-	group = "Project";
-	description = "Create all of the missing source directories for this project.";
+	group = "Project"
+	description = "Create all of the missing source directories for this project."
 
-	def javaExtension = project.extensions.findByType(JavaPluginExtension);
+	def javaExtension = project.extensions.findByType(JavaPluginExtension)
 
 	def sourceDirs = provider {
-		javaExtension?.sourceSets?.collectMany { it.allSource.srcDirs } ?: [];
-	}    
+		javaExtension?.sourceSets?.collectMany { it.allSource.srcDirs } ?: []
+	}
 
 	doLast {
-		// Resolve the provider once, then iterate the files
 		sourceDirs.get().each { File dir ->
 			if (!dir.exists()) {
-				println "Creating source directory: ${dir}";
-				dir.mkdirs();
+				println "Creating source directory: ${dir}"
+				dir.mkdirs()
 			}
 		}
 	}
 }
 
 tasks.register("deleteEmptySourceDirs") {
-	group = "Project";
-	description = "Delete empty source directories.";
+	group = "Project"
+	description = "Delete empty source directories."
 
-	def javaExtension = project.extensions.findByType(JavaPluginExtension);
+	def javaExtension = project.extensions.findByType(JavaPluginExtension)
 
 	def sourceDirs = provider {
-		javaExtension?.sourceSets?.collectMany { it.allSource.srcDirs } ?: [];
+		javaExtension?.sourceSets?.collectMany { it.allSource.srcDirs } ?: []
 	}
 
 	doLast {
 		sourceDirs.get().each { File sourceDir ->
 			if (sourceDir.exists() && sourceDir.isDirectory() && sourceDir.list()?.length == 0) {
-				println "Removing empty source directory: ${sourceDir}";
-				sourceDir.delete();
+				println "Removing empty source directory: ${sourceDir}"
+				sourceDir.delete()
 			}
 		}
 	}
 }
 
 tasks.register("openProjectDir") {
-	group = "Project";
-	description = "Open the project directory in the system file manager.";
+	group = "Project"
+	description = "Open the project directory in the system file manager."
 
 	doLast {
-		def projectDir = layout.projectDirectory.asFile;
-		println("Opening: " + projectDir);
-		java.awt.Desktop.getDesktop().open(projectDir);
+		def projectDir = layout.projectDirectory.asFile
+		println("Opening: " + projectDir)
+		java.awt.Desktop.getDesktop().open(projectDir)
 	}
 }
 
 tasks.register("openBuildDir") {
-	group = "Project";
-	description = "Open the project build directory in the system file manager.";
+	group = "Project"
+	description = "Open the project build directory in the system file manager."
 
 	doLast {
-		def buildDir = layout.buildDirectory.get().asFile;
-		println("Opening: " + buildDir);
-		java.awt.Desktop.getDesktop().open(buildDir);
+		def buildDir = layout.buildDirectory.get().asFile
+		println("Opening: " + buildDir)
+		java.awt.Desktop.getDesktop().open(buildDir)
 	}
 }
 
 tasks.register("openInTerminal") {
-	group = "Project";
-	description = "Open the project directory in a terminal.";
+	group = "Project"
+	description = "Open the project directory in a terminal."
 
-	def execSvc = services.get(ExecOperations);
-
-	def projectDir = layout.projectDirectory.asFile;
+	def execSvc = services.get(ExecOperations)
+	def projectDir = layout.projectDirectory.asFile
 
 	doLast {
-		def osName = System.getProperty("os.name").toLowerCase();
+		def osName = System.getProperty("os.name").toLowerCase()
 
 		if (osName.contains("mac")) {
 			execSvc.exec {
-				commandLine 'open', '-a', 'Terminal', '.' workingDir projectDir
+				commandLine 'open', '-a', 'Terminal', '.'
+				workingDir projectDir
 			}
 		} else if (osName.contains("win")) {
 			execSvc.exec {
-				commandLine 'cmd', '/c', 'start', 'powershell' workingDir projectDir
+				commandLine 'cmd', '/c', 'start', 'powershell'
+				workingDir projectDir
 			}
 		}
 	}
 }
 
 tasks.register("createGitIgnore") {
-	group = "Project";
-	description = "Create the project's .gitignore file.";
+	group = "Project"
+	description = "Create the project's .gitignore file."
 
-	def gitIgnored=
+	def gitIgnored =
 			"""
 			.gradle/
 			.nb-gradle/
@@ -142,22 +153,22 @@ tasks.register("createGitIgnore") {
 			*.orig
 			.DS_Store
 			!gradle-wrapper.jar
-			""";
+			!libs/*.jar
+			"""
 
 	doLast {
-		def projectDir = layout.projectDirectory.asFile;
-		def file = new File(projectDir, ".gitignore");
-		if ( !file.exists() ) {
-			println("Creating .gitignore");
+		def projectDir = layout.projectDirectory.asFile
+		def file = new File(projectDir, ".gitignore")
+		if (!file.exists()) {
+			println("Creating .gitignore")
 
 			gitIgnored.lines().each { f ->
-				if(!f.trim().isBlank()) {
-					file.append(f.trim()+"\n");
+				if (!f.trim().isBlank()) {
+					file.append(f.trim() + "\n")
 				}
 			}
-
 		} else {
-			println(".gitignore already exists");
+			println(".gitignore already exists")
 		}
 	}
 }
@@ -166,36 +177,50 @@ tasks.register("info") {
 	group = "Project"
 	description = "Show version and location information for Java, Gradle, and project."
 
-	def javaVersion = System.getProperty("java.version");
-	def javaHome = System.getProperty("java.home");
-	def gradleVersion = gradle.gradleVersion;
-	def gradleHome = gradle.gradleHomeDir;
-	def gradleUserHome = gradle.gradleUserHomeDir;
-	def projectDir = layout.projectDirectory.asFile;
-	def buildDir = layout.buildDirectory.get().asFile;
+	def javaVersion = System.getProperty("java.version")
+	def javaHome = System.getProperty("java.home")
+	def gradleVersion = gradle.gradleVersion
+	def gradleHome = gradle.gradleHomeDir
+	def gradleUserHome = gradle.gradleUserHomeDir
+	def projectDir = layout.projectDirectory.asFile
+	def buildDir = layout.buildDirectory.get().asFile
 
 	doLast {
-		// Use only the captured local variables here
-		println "--------------------------------------------------------------";
-		println "Java Version:      ${javaVersion}";
-		println "Java Home:         ${javaHome}";
-		println "Gradle Version:    ${gradleVersion}";
-		println "Gradle Home:       ${gradleHome}";
-		println "Gradle User Home:  ${gradleUserHome}";
-		println "Project Location:  ${projectDir}";
-		println "Build Location:    ${buildDir}";
-		println "--------------------------------------------------------------";
+		println "--------------------------------------------------------------"
+		println "Java Version:      ${javaVersion}"
+		println "Java Home:         ${javaHome}"
+		println "Gradle Version:    ${gradleVersion}"
+		println "Gradle Home:       ${gradleHome}"
+		println "Gradle User Home:  ${gradleUserHome}"
+		println "Project Location:  ${projectDir}"
+		println "Build Location:    ${buildDir}"
+		println "--------------------------------------------------------------"
 	}
 }
 
 tasks.register("generateWrapper", Wrapper) {
-	group = "Project";
-	description = "Generate a specific version of the Gradle wrapper in the project.";
-	
+	group = "Project"
+	description = "Generate a specific version of the Gradle wrapper in the project."
+
 	gradleVersion = "9.2.1"
-	distributionType = Wrapper.DistributionType.BIN;
+	distributionType = Wrapper.DistributionType.BIN
 
 	doLast {
-		println "Generated wrapper for Gradle ${gradleVersion}";
+		println "Generated wrapper for Gradle ${gradleVersion}"
 	}
+}
+
+javadoc {
+	options.author = true
+	options.version = true
+	options.windowTitle = "${project.name} API Documentation"
+}
+
+tasks.register("zipProject", Zip) {
+	group = "Project"
+	description = "Create a ZIP of the project source."
+	archiveFileName = "project.zip"
+	destinationDirectory = file("$buildDir")
+	from projectDir
+	exclude 'build', '.gradle', '.git'
 }
