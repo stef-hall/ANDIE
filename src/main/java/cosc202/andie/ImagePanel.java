@@ -155,6 +155,37 @@ public class ImagePanel extends JPanel {
     }
     
     /**
+     * Convert a point from panel coordinates into image coordinates, accounting
+     * for fit scaling and centering offsets.
+     *
+     * @param panelPoint Point in panel-space.
+     * @return Corresponding clamped point in image-space.
+     */
+    public Point panelToImage(Point panelPoint) {
+        if (!image.hasImage()) {
+            return new Point(0, 0);
+        }
+
+        int imageWidth = image.getCurrentImage().getWidth();
+        int imageHeight = image.getCurrentImage().getHeight();
+        double fitScale = Math.min(1.0,
+                Math.min((double) getWidth() / imageWidth, (double) getHeight() / imageHeight));
+        double drawScale = Math.max(0.0001, scale * fitScale);
+
+        int drawWidth = (int) Math.round(imageWidth * drawScale);
+        int drawHeight = (int) Math.round(imageHeight * drawScale);
+        int offsetX = (getWidth() - drawWidth) / 2;
+        int offsetY = (getHeight() - drawHeight) / 2;
+
+        int imageX = (int) Math.floor((panelPoint.x - offsetX) / drawScale);
+        int imageY = (int) Math.floor((panelPoint.y - offsetY) / drawScale);
+
+        imageX = Math.max(0, Math.min(imageX, imageWidth - 1));
+        imageY = Math.max(0, Math.min(imageY, imageHeight - 1));
+        return new Point(imageX, imageY);
+    }
+    
+    /**
      * Update the current selection preview rectangle.
      *
      * @param selectionRectangle The selection rectangle to display.
@@ -187,8 +218,26 @@ public class ImagePanel extends JPanel {
     @Override
     public Dimension getPreferredSize() {
         if (image.hasImage()) {
-            return new Dimension((int) Math.round(image.getCurrentImage().getWidth() * scale),
-                    (int) Math.round(image.getCurrentImage().getHeight() * scale));
+            int imageWidth = image.getCurrentImage().getWidth();
+            int imageHeight = image.getCurrentImage().getHeight();
+
+            int availableWidth = getWidth() > 0 ? getWidth() : 450;
+            int availableHeight = getHeight() > 0 ? getHeight() : 450;
+            if (getParent() != null) {
+                if (getParent().getWidth() > 0) {
+                    availableWidth = getParent().getWidth();
+                }
+                if (getParent().getHeight() > 0) {
+                    availableHeight = getParent().getHeight();
+                }
+            }
+
+            double fitScale = Math.min(1.0,
+                    Math.min((double) availableWidth / imageWidth, (double) availableHeight / imageHeight));
+            double drawScale = scale * fitScale;
+
+            return new Dimension((int) Math.round(imageWidth * drawScale),
+                    (int) Math.round(imageHeight * drawScale));
         } else {
             return new Dimension(450, 450);
         }
@@ -206,23 +255,53 @@ public class ImagePanel extends JPanel {
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g.create();
         if (image.hasImage()) {
-            g2.scale(scale, scale);
+            // Automatically Scaling Image to application size.
+            // Won't expand the image past its inherit pixel size
+            int imageWidth = image.getCurrentImage().getWidth();
+            int imageHeight = image.getCurrentImage().getHeight();
+            double fitScale = Math.min(1.0,
+                    Math.min((double) getWidth() / imageWidth, (double) getHeight() / imageHeight));
+            double drawScale = Math.max(0.0001, scale * fitScale);
+            int drawWidth = (int) Math.round(imageWidth * drawScale);
+            int drawHeight = (int) Math.round(imageHeight * drawScale);
+            int offsetX = (getWidth() - drawWidth) / 2;
+            int offsetY = (getHeight() - drawHeight) / 2;
+
+            // Transparent Checker Pattern drawn behind, to differentiate png image
+            int tile = 12; // checker size
+            Color c1 = new Color(210, 210, 210, 80);
+            Color c2 = new Color(170, 170, 170, 80);
+            for (int y = offsetY; y < offsetY + drawHeight; y += tile) {
+                for (int x = offsetX; x < offsetX + drawWidth; x += tile) {
+                    boolean alt = (((x - offsetX) / tile) + ((y - offsetY) / tile)) % 2 == 0;
+                    g2.setColor(alt ? c1 : c2);
+                    int w = Math.min(tile, offsetX + drawWidth - x);
+                    int h = Math.min(tile, offsetY + drawHeight - y);
+                    g2.fillRect(x, y, w, h);
+                }
+            }
+            
+            // Draw Image
+            g2.translate(offsetX, offsetY);
+            g2.scale(drawScale, drawScale);
             g2.drawImage(image.getCurrentImage(), null, 0, 0);
+            
+            // Selection Rectangle drawings
             if (selectionRectangle != null) {
                 g2.setColor(new Color(255, 255, 255, 80));
                 g2.fill(selectionRectangle);
-                g2.setColor(new Color(0, 102, 204));
-                g2.setStroke(new BasicStroke((float) (2.0 / scale)));
+                g2.setColor(new Color(122, 184, 245));
+                g2.setStroke(new BasicStroke((float) (1.2 / drawScale)));
                 g2.draw(selectionRectangle);
             }
         } else {
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 
+            // Drag and Drop dotted Border
             int margin = 15;
             int width = Math.max(120, getWidth() - margin * 2);
             int height = Math.max(120, getHeight() - margin * 2);
-            
             boolean isDark = FlatLaf.isLafDark();
             Color borderColor = isDropHover ? new Color(51, 67, 245) : new Color(100, 100, 100);
             Color textColor = isDropHover ? new Color(51, 67, 245) : new Color(50, 50, 50);
@@ -230,14 +309,13 @@ public class ImagePanel extends JPanel {
                 borderColor = isDropHover ? new Color(150, 195, 245) : new Color(150, 150, 150);
                 textColor = isDropHover ? new Color(150, 195, 245) : new Color(150, 150, 150);
             }
-            
             g2.setColor(borderColor);
             g2.setStroke(new BasicStroke(2f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_ROUND, 6f, new float[]{8f, 8f}, 0f));
             g2.drawRoundRect(margin, margin, width, height, 16, 16);
 
+            // Drag and Drop center Text
             String line1 = bundle.getString("drag.and.drop.title");
             String line2 = bundle.getString("drag.and.drop.subtitle");
-
             Font base = g2.getFont();
             Font titleFont = base.deriveFont(Font.PLAIN, 18f);
             Font subFont = base.deriveFont(Font.PLAIN, 12f);
@@ -245,7 +323,6 @@ public class ImagePanel extends JPanel {
             FontMetrics fm2 = g2.getFontMetrics(subFont);
             int centerX = getWidth() / 2;
             int centerY = getHeight() / 2;
-
             g2.setColor(textColor);
             g2.setFont(titleFont);
             g2.drawString(line1, centerX - fm1.stringWidth(line1) / 2, centerY - 6);

@@ -68,6 +68,27 @@ public class Andie {
         JScrollPane scrollPane = new JScrollPane(imagePanel);
         frame.add(scrollPane, BorderLayout.CENTER);
 
+        // Footer bar with information on it
+        JPanel footerPanel = new JPanel(new BorderLayout());
+        footerPanel.setBorder(BorderFactory.createEmptyBorder(4, 10, 4, 10));
+        JLabel imageInfoLabel = new JLabel("No image loaded");
+        footerPanel.add(imageInfoLabel, BorderLayout.WEST);
+        frame.add(footerPanel, BorderLayout.SOUTH);
+        final Runnable updateImageInfo = () -> {
+            if (imagePanel.getImage().hasImage()) {
+                int w = imagePanel.getImage().getCurrentImage().getWidth();
+                int h = imagePanel.getImage().getCurrentImage().getHeight();
+                // String type = imagePanel.getImage().getCurrentFileType();
+                String dir = imagePanel.getImage().getCurrentFileDir();
+                imageInfoLabel.setText(w + " x " + h  + " | " + dir);
+            } else {
+                imageInfoLabel.setText("No image loaded");
+            }
+        };
+        updateImageInfo.run();
+        Timer footerTimer = new Timer(200, e -> updateImageInfo.run());
+        footerTimer.start();
+
         // Add in menus for various types of action the user may perform.
         JMenuBar menuBar = new JMenuBar();
 
@@ -100,55 +121,60 @@ public class Andie {
         frame.addWindowListener(new java.awt.event.WindowAdapter() {
             @Override
             public void windowClosing(java.awt.event.WindowEvent e) {
-                
-                if (!imagePanel.checkSaved()) {
+                boolean shouldClose = imagePanel.checkSaved();
+                if (!shouldClose) {
                     int result = javax.swing.JOptionPane.showConfirmDialog(
                         frame,
-                        "You have unsaved changes. Exit anyway?",
-                        "Confirm Exit",
-                        javax.swing.JOptionPane.YES_NO_OPTION
+                            "You have unsaved changes. Exit anyway?",
+                            "Confirm Exit",
+                            javax.swing.JOptionPane.YES_NO_OPTION
                     );
-
-                    if (result == javax.swing.JOptionPane.YES_OPTION) {
-                        frame.dispose();
+                    shouldClose = (result == javax.swing.JOptionPane.YES_OPTION);
+                }
+                if (shouldClose) {
+                    if (footerTimer != null) {
+                        footerTimer.stop();
                     }
-                } else {
                     frame.dispose();
                 }
-                
             }
         });
 
         JToolBar toolBar = new JToolBar();
 
         JButton openBtn = toolBar.add(fileActions.actions.getFirst());
-        openBtn.setIcon(new ImageIcon(Objects.requireNonNull(Andie.class.getClassLoader().getResource("openFile.png"))));
+        openBtn.setIcon(loadIcon("openFile.png", 24, 24));
         openBtn.setHideActionText(true);
 
         JButton saveBtn = toolBar.add(fileActions.actions.get(1));
-        saveBtn.setIcon(new ImageIcon(Objects.requireNonNull(Andie.class.getClassLoader().getResource("saveFile.png"))));
+        saveBtn.setIcon(loadIcon("openFile.png", 24, 24));
         saveBtn.setHideActionText(true);
 
         JButton saveAsBtn = toolBar.add(fileActions.actions.get(2));
-        saveAsBtn.setIcon(new ImageIcon(Objects.requireNonNull(Andie.class.getClassLoader().getResource("saveFileAs.png"))));
+        saveAsBtn.setIcon(loadIcon("saveFileAs.png", 24, 24));
         saveAsBtn.setHideActionText(true);
 
         JButton undoBtn = toolBar.add(editActions.actions.getFirst());
-        undoBtn.setIcon(new ImageIcon(Objects.requireNonNull(Andie.class.getClassLoader().getResource("undo.png"))));
+        undoBtn.setIcon(loadIcon("undo.png", 24, 24));
         undoBtn.setHideActionText(true);
 
         JButton redoBtn = toolBar.add(editActions.actions.get(1));
-        redoBtn.setIcon(new ImageIcon(Objects.requireNonNull(Andie.class.getClassLoader().getResource("redo.png"))));
+        redoBtn.setIcon(loadIcon("redo.png", 24, 24));
         redoBtn.setHideActionText(true);
 
         JButton zoomInBtn = toolBar.add(viewActions.actions.getFirst());
-        zoomInBtn.setIcon(new ImageIcon(Objects.requireNonNull(Andie.class.getClassLoader().getResource("zoomIn.png"))));
+        zoomInBtn.setIcon(loadIcon("zoomIn.png", 24, 24));
         zoomInBtn.setHideActionText(true);
 
         JButton zoomOutBtn = toolBar.add(viewActions.actions.get(1));
-        zoomOutBtn.setIcon(new ImageIcon(Objects.requireNonNull(Andie.class.getClassLoader().getResource("zoomOut.png"))));
+        zoomOutBtn.setIcon(loadIcon("zoomOut.png", 24, 24));
         zoomOutBtn.setHideActionText(true);
+        
+        JButton zoomFitBtn = toolBar.add(viewActions.actions.get(2));
+        zoomFitBtn.setIcon(loadIcon("zoomFit.png", 24, 24));
+        zoomFitBtn.setHideActionText(true);
 
+        
         // Draw actions allow the user to create lines and shapes using their mouse
         DrawActions drawActions = new DrawActions();
         menuBar.add(drawActions.createMenu());
@@ -162,6 +188,21 @@ public class Andie {
 
         frame.pack();
         frame.setVisible(true);
+    }
+    
+    /** Shortcut for resizing icon images
+     * 
+     * @param path path to file
+     * @param w width
+     * @param h height
+     * @return 
+     */
+    private static ImageIcon loadIcon(String path, int w, int h) {
+        ImageIcon icon = new ImageIcon(Objects.requireNonNull(
+                Andie.class.getClassLoader().getResource(path)
+        ));
+        Image scaled = icon.getImage().getScaledInstance(w, h, Image.SCALE_SMOOTH);
+        return new ImageIcon(scaled);
     }
 
     /**
@@ -191,4 +232,6 @@ public class Andie {
             }
         });
     }
+    
+    
 }

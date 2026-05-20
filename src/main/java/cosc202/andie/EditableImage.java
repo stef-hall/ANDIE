@@ -423,6 +423,16 @@ class EditableImage {
     public BufferedImage getCurrentImage() {
         return current;
     }
+    
+    public String getCurrentFileType() {
+        int lastDot = imageFilename.lastIndexOf('.');
+        String result = (lastDot == -1) ? "" : imageFilename.substring(lastDot + 1);
+        return result;
+    }
+    
+    public String getCurrentFileDir() {
+        return imageFilename;
+    }
 
     public EditableImage Flatten() {
         EditableImage result = new EditableImage();
