@@ -9,7 +9,8 @@ import java.awt.image.WritableRaster;
  *     Image operation to apply a contrast mask to an image
  * </p>
  * <p>
- *     
+ *     A contrast mask is a technique that reduces the contrast of an image by 
+ *     bringing out hard to see details in both the dark and light areas of an image.
  * </p>
  */
 public class ContrastMask implements ImageOperation, java.io.Serializable{
@@ -102,7 +103,8 @@ public class ContrastMask implements ImageOperation, java.io.Serializable{
      * Blends the mask value with the original image value
      * <p>
      * <p>
-     * Uses soft light
+     * Uses soft light blend formula to return the blended value of one colour
+     * channel from one pixel between the original image and the mask.
      * <p>
      * @param baseValue value of the channel from the original image
      * @param maskValue value of the channel from the mask
