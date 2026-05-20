@@ -1,11 +1,20 @@
 # The Docker image that will be used to build your app
 image: altitude.otago.ac.nz:4567/tynsa655/gradle9-temurin25-zip/main:latest
+
 stages:
   - build
   - deploy
+
 build:
   stage: build
   script:
+    - echo 'Checking libs folder...'
+    - |
+      if [ ! -d "libs" ]; then
+        echo "ERROR: libs folder is missing."
+        echo "The JAR build requires the libs/ folder to be present."
+        exit 1
+      fi
     - echo 'Attempting to build JAR...'
     - gradle clean build
     - echo 'Done.'
@@ -13,6 +22,7 @@ build:
     paths:
       - build/libs
       - libs
+
 javadoc:
   stage: build
   script:
@@ -22,6 +32,7 @@ javadoc:
   artifacts:
     paths:
       - build/docs
+
 pages:
   stage: deploy
   dependencies:
@@ -29,6 +40,11 @@ pages:
     - javadoc
   script:
     - set +o pipefail
+    - |
+      if [ ! -d "libs" ]; then
+        echo "ERROR: libs folder is missing, cannot package ANDIE.zip."
+        exit 1
+      fi
     - mkdir public
     - echo "testing 123" > public/test.txt
     - cp -r build/docs/javadoc/ public/docs/
